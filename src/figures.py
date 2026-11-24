@@ -31,7 +31,8 @@ PANELS = [("percentile", "Percentile bootstrap"), ("t", "t on Kish effective cou
 Z = 1.959964
 
 
-def size_map(cells, title, path, lines_key="skew_label", line_values=None, label_fmt="skewness {}"):
+def size_map(cells, title, path, lines_key="skew_label", line_values=None, label_fmt="skewness {}",
+             footer=None):
     line_values = line_values or [lab for lab, _, _ in core.SKEWS]
     cmap = plt.get_cmap("viridis")
     cols = {v: cmap(i / max(1, len(line_values) - 1)) for i, v in enumerate(line_values)}
@@ -43,7 +44,6 @@ def size_map(cells, title, path, lines_key="skew_label", line_values=None, label
             xs, ys, es = [], [], []
             for c in cc:
                 if est == "wild" and c["wild_cannot_reject_by_construction"]:
-                    ax.scatter([c["C"]], [0], marker="x", color=cols[v], s=25, zorder=3)
                     continue
                 if c[f"{est}_rate"] is None or c[f"{est}_verdict_rate"] < 0.5:
                     continue
@@ -52,6 +52,9 @@ def size_map(cells, title, path, lines_key="skew_label", line_values=None, label
                 ax.errorbar(xs, ys, yerr=es, color=cols[v], marker="o", ms=3, lw=1.2, capsize=2,
                             label=label_fmt.format(v))
                 ymax = max(ymax, max(np.array(ys) + np.array(es)))
+        if est == "wild" and any(c["wild_cannot_reject_by_construction"] for c in cells):
+            ax.annotate("C=5: cannot reject\nby construction\n(smallest p = 2/32)", xy=(5, 0.0), xytext=(5, 0.16),
+                        ha="center", fontsize=7, arrowprops=dict(arrowstyle="->", lw=0.6))
         ax.axhline(0.05, ls="--", color="k", lw=0.8)
         ax.axhline(0.10, ls=":", color="k", lw=0.8)
         ax.set_title(name, fontsize=10)
@@ -70,9 +73,9 @@ def size_map(cells, title, path, lines_key="skew_label", line_values=None, label
     h, lab = axes[0, 0].get_legend_handles_labels()
     fig.legend(h, lab, loc="lower center", ncol=min(5, len(lab)), fontsize=8, frameon=False)
     fig.suptitle(title, fontsize=10)
-    fig.text(0.5, 0.075, "Bars: 95% Monte Carlo interval. Dashed 0.05 nominal, dotted 0.10 failure cut. "
-             "Points with verdicts on under half the panels are not drawn (all of C=5 for the first three). "
-             "x at 0: wild test cannot reject by construction (C=5, smallest p 2/32).",
+    footer = footer or ("Points with verdicts on under half the panels are not drawn (all of C=5 for the first "
+                        "three: the Kish count is below 5 on every panel). Wild at C=5 is not a zero rate.")
+    fig.text(0.5, 0.075, "Bars: 95% Monte Carlo interval. Dashed 0.05 nominal, dotted 0.10 failure cut. " + footer,
              ha="center", fontsize=7, wrap=True)
     fig.tight_layout(rect=(0, 0.11, 1, 0.96))
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -99,7 +102,9 @@ def main():
             cc = [c for c in wb if c["rho"] == rho and c["weight_skew"] == ws]
             size_map(cc, f"Weight block: weight skew {ws:g}, rho = {rho:g}",
                      FIG / "supplement" / f"weight_block_ws{ws:g}_rho{rho:g}".replace(".", "p"),
-                     line_values=core.WEIGHT_BLOCK["skew_labels"])
+                     line_values=core.WEIGHT_BLOCK["skew_labels"],
+                     footer=("Points with verdicts on under half the panels are not drawn; at high weight skew the "
+                             "abstention rule withholds most verdicts, see verdict rates in results/cells.csv."))
     print("figures written")
 
 

@@ -1,0 +1,69 @@
+# When do cluster-robust intervals fail together, and can a panel tell before it happens?
+
+Code, results and checks for the project specified on 21 Sep 2026 (`decisions/spec.txt`), started by Abisa Rajasekar (Queen Mary University of London) and finished on 24 Nov 2026. This folder holds everything except the 4-6 page note, which is written separately from these files.
+
+## How it was run
+- Estimators and panel generator: `crypto-adverse-selection` at commit `64334ea`, imported unchanged and hash-checked on import (`src/pinned_files.json`).
+- Gate: the note's Table 1 reproduces exactly (all 95 entries) from commit `7050557`, and HEAD's shipped sweep rebuilds byte-identically (`checks/step1_table1/`).
+- Decisions: Abisa's `decisions/decisions_v2_abisa.md` (with Amendment 1), then `decisions/amendment_2.md` and `decisions/amendment_2a.md`, both hashed and committed before any sweep cell ran (`decisions/HASHES.md`, git log). One deviation, which cannot change any number, is in `decisions/DEVIATIONS.md`.
+- Grid: 474 cells. The main grid is 9 skewness levels {0, 0.5, 1, 2, 4, 6, 8, 11.16, 414.36} x 6 effect-size ratios rho {0.5, 1, 2, 4, 16, 94} x 7 cluster counts {5, 8, 11, 13, 20, 30, 50}, at weight skew 1.0 with 600 replications per cell. A weight block adds 96 cells: weight skew {1.5, 2.5, 3.5} x skewness {0, 4, 11.16, 414.36} x rho {16, 94} x C {8, 13, 20, 50}, at 600 / 1,800 / 3,600 replications. Panels are 12 dates x 12 rows per cluster, true effect zero, no date shock, row-level lognormal weights. rho = SD of cluster effects / (1/sqrt 12), a nominal ratio.
+- Joint failure (fixed before the run): percentile, t, two-way and wild each return a verdict on at least half the panels, and each rejects a true null more than 10% of the time among its verdicts.
+
+## Reproduce
+```
+python src/sweep.py grid                   # writes results/grid.json (already committed)
+python src/sweep.py run --workers 28       # ~1.5 h of wall time at 12-28 workers on this PC; C=20 dominates (exact 2^20 sign enumeration, ~1 s per replication)
+python src/sweep.py calibrate --workers 12
+python src/sweep.py gather
+python src/analyse.py                      # Part 2 tables
+python src/figures.py                      # size maps
+```
+Every replication is seeded with `SeedSequence([20, cell_id, rep])` and every calibration panel with `SeedSequence([10000, C, rho_index, rep])`, so the results do not depend on the worker count. The repo path is set by `CAS_REPO` (default `/mnt/e/STUDIES/crypto-adverse-selection`).
+
+## Files
+| path | what |
+|---|---|
+| `results/cells.csv`, `results/cells.json` | one row per cell. Per estimator (percentile, t, two_way, cgm, wild, wild_gated): verdicts, rejections, rejection rate, MC SE, Wilson 95% bounds, verdict rate, unconditional rate, mean interval width. Also parameters, seed rule, code and repo SHAs, seconds |
+| `results/reps/cell_<id>.npz` | per replication: every estimator's verdict and rejection flags and widths, point estimate, Kish counts, wild p, S1-S4, raw cluster means and weights |
+| `results/calibration.npz` (+ `_meta.json`) | 42 blocks (C x rho) of 600 Gaussian-control panels: signed skew, S1-S4 |
+| `results/thresholds.json` | per-C thresholds, calibration withhold, pooling check (43 material entries) |
+| `results/shape_table.{md,csv,json}`, `results/failing_cells.json` | Part 2 table, sensitivity to the failure definition, per-cell detection |
+| `figures/size_map_rho94.{pdf,png}` | the size map (rho 94 = same cluster-effect SD as the note's 0.42 cell) |
+| `figures/supplement/` | the same map at every other rho, and the weight block |
+| `checks/` | step 0 review of the handover; step 1 Table 1 gate; code fence; timing; step 4 sweep check; step 5 mechanism check; run logs |
+
+## Results
+
+### Part 1: size map (main grid, weight skew 1.0)
+- **Gaussian control:** t, two-way and wild sit within 3 MC SE of 0.05 at every C >= 8. The percentile bootstrap over-rejects even here (0.045-0.134, worst at C <= 13), as in the note.
+- **Joint failure needs both shape and scale.** No cell with skewness <= 2 fails. Failing cells appear only at rho 4 (9 cells), 16 (40) and 94 (45). At rho <= 2 the cluster effects are too small against the row noise to matter, whatever their shape.
+- **At rho 94** the t interval at C = 8 rejects 0.053 (skewness 0), 0.142 (4), 0.200 (11.16) and 0.445 (414.36). At skewness 414.36 all four methods sit at 0.32-0.48 for every C from 8 to 50 (t 0.338 at C = 50). Adding clusters does not cure the most skewed case. At skewness 4 the rates fall to about 0.09-0.12 by C = 50.
+- **The four methods fail together, by about the same amount.** The wild sign-flip test is not a safe harbour: it tracks the t interval closely, with a highest rate of 0.43.
+- **Two-way equals t almost everywhere** (largest gap 0.028), because this design has no date shock. Plain CGM is within 0.05 of two-way and returns a verdict on at least 97% of panels.
+- **C = 5:** percentile, t and two-way never return a verdict. With unequal weights the Kish count is below 5 on every panel; this is a theorem, since Kish <= C with equality only for equal cluster weights. The wild test cannot reject by construction (smallest p = 2/32). So no C = 5 cell can fail, and none can be detected.
+- **Weight block:** at weight skew 2.5 and 3.5 the abstention rule withholds most verdicts (t verdict rate 0.06 / 0.21 / 0.34 at C = 8 / 13 / 20 at 3.5), so those cells cannot qualify as failing under the 50% verdict rule. That is "cannot be scored", not "no failure": among the verdicts that are returned, rates stay high (t 0.38 at C = 50, skewness 414.36, weight skew 3.5). In Gaussian controls at weight skew 2.5-3.5, t / two-way / CGM rise to about 0.07-0.09 among verdicts, while wild stays near 0.05.
+- **Primary failure definition:** 94 failing cells (63 main, 31 weight block). At cutoffs of 0.15 and 0.20: 51 and 24 cells. Under the strict version (rate - 1.96 SE > 0.10): 61.
+
+### Part 2: shape statistics (thresholds per C for a 5% false-withhold on Gaussian controls, pooled over rho)
+
+| candidate | false-withhold (main) | detection, 94 failing cells | skew 4 | 6 | 8 | 11.16 | 414.36 | meets 0.80 / 0.10 bar |
+|---|---|---|---|---|---|---|---|---|
+| S1 \|sample skewness\| | 0.047 | 0.714 (SE 0.002) | 0.580 | 0.677 | 0.709 | 0.754 | 0.765 | no |
+| S2 max/median abs deviation | 0.051 | 0.482 | 0.279 | 0.377 | 0.437 | 0.510 | 0.645 | no |
+| S3 median-side share | 0.015 | 0.475 | 0.263 | 0.420 | 0.475 | 0.517 | 0.577 | no |
+| S4 heavy-side weight share | 0.051 | 0.119 | 0.144 | 0.044 | 0.047 | 0.138 | 0.165 | no |
+
+- **Headline: negative.** No candidate reaches 80% detection at under 10% false-withhold. The best, S1, catches 71%. This holds under every failure definition (S1 0.714-0.743; S2 at most 0.603, at the 0.20 cutoff with 24 cells).
+- **By cluster count, S1 detects 0.38 / 0.55 / 0.63 / 0.84 / 0.93 / 0.98 at C = 8 / 11 / 13 / 20 / 30 / 50.** It clears 0.80 only from C = 20 up. This was not the pre-registered bar, so it is a breakdown, not the result. Detection is weakest where the failure is worst. S2 and S3 approach 0.9 only at C = 50.
+- **Main grid only:** S1 detection is 0.695 (63 cells). The headline uses all 94 failing cells, as fixed in `src/analyse.py` before the results existed.
+- **The rule withholds the wrong panels (exploratory, not pre-registered; `checks/step5_mechanism.txt`).** Pooled over the failing cells, the t interval rejects on 16.2% of the panels S1 withholds and 30.0% of those it lets through. 99.2% of the false rejections have a negative point estimate. Under right-skewed effects a false rejection happens on a panel that drew none of the rare large clusters. Such a panel looks symmetric and passes every shape test, while the panels that look skewed are the ones carrying the large cluster, whose wide intervals do not reject. So withholding on shape makes the verdicts that remain less reliable, not more. This is the main finding of Part 2 and the reason a shape rule cannot repair the failure, however well it detects the condition at the level of the panel population. (The table's `mean_t_rate_let_through` of 0.392 is an unweighted mean of per-cell rates with small denominators; quote the pooled 0.300.)
+- **S4 behaves as predicted before the run:** with weights independent of effects it has no power (0.049 on the main grid, equal to its false-withhold rate). It also fails the transport check, with false-withhold of 0.20 / 0.36 / 0.42 at weight skew 1.5 / 2.5 / 3.5. S1-S3 transport cleanly (0.044 / 0.048 / 0.012 under weight skew).
+- **S3 is discrete,** so its 5% target cannot be met. Its achieved calibration rates are 0 to 0.037, it never withholds at C = 5, and its 0.015 false-withhold reflects that discreteness rather than good calibration.
+- **Pooling across rho is approximate:** 43 (C, statistic, rho) entries fall outside 0.05 +/- 0.02, 31 of them from S3's discreteness. At C >= 20, S1 and S2 thresholds over-withhold at rho 0.5 (up to 0.083 for S1 and 0.092 for S2, at C = 50) and under-withhold at rho 94 (about 0.025). Since failing cells sit at high rho, false-withhold there is below nominal.
+- **Four candidates were compared,** so the best one's numbers carry a selection effect. It is small here, because the bar is missed anyway.
+
+## What these results do not show
+- Everything is synthetic: one DGP family (centred lognormal effects, right skew only, independent row-level weights, no date shock), at one panel size (12 x 12). Effects correlated with weights, left skew, date shocks and other panel sizes are untested.
+- rho is nominal. With row weights the noise in a weighted cluster mean is about 1.65 times the equal-weight value at weight skew 1.0.
+- Rates are among verdicts for percentile, t, two-way and CGM, and over all panels for wild. Read the verdict rates alongside them, above all in the weight block.
+- The note's Table 1 is stale at two two-way entries (weight skew 2.5: 0.051 -> 0.052; 3.5: 0.061 -> 0.049, after the 15 Sep guard fix). Its rows labelled "right-skewed coin effects 0.8 / 1.2 / 2.0" are lognormal sigmas, which correspond to skewness 3.7 / 11.2 / 414.

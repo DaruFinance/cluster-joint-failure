@@ -1,0 +1,3 @@
+failing cells 94
+t rejection, pooled over replications: withheld 0.162 (n=47809), let through 0.300 (n=16573), all 0.198
+share of false rejections with a NEGATIVE point estimate (right-skewed effects): 0.992 of 12726
