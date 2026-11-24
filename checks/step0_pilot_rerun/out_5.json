@@ -1,0 +1,42 @@
+{
+  "cell": {
+    "cluster_effect_skewness": 2.0,
+    "effect_sigma": 0.55,
+    "cluster_count": 5,
+    "periods": 12,
+    "weight_skew": 1.0,
+    "true_effect": 0.0,
+    "cluster_effect_scale": 0.5
+  },
+  "simulation": {
+    "reps": 600,
+    "seed": 20,
+    "bootstrap_reps": 400
+  },
+  "results": {
+    "percentile": null,
+    "percentile_se": null,
+    "t": null,
+    "t_se": null,
+    "two_way": 0.0,
+    "two_way_se": 0.0,
+    "wild": 0.0,
+    "wild_se": 0.0,
+    "percentile_mean_interval_width": null,
+    "t_mean_interval_width": null,
+    "two_way_mean_interval_width": 1.4792141922701283,
+    "verdict_available_frac": 0.0
+  },
+  "ran": {
+    "percentile": 0,
+    "t": 0,
+    "two_way": 272,
+    "wild": 600
+  },
+  "hits": {
+    "percentile": 0,
+    "t": 0,
+    "two_way": 0,
+    "wild": 0
+  }
+}

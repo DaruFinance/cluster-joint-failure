@@ -1,0 +1,35 @@
+  nominal size is 0.05 throughout
+
+  condition                          percentile        t  two-way     wild    mc se    avail
+  8 clusters                              0.123    0.053    0.040    0.052   +/-0.013     1.00
+  11 clusters                             0.092    0.052    0.037    0.052   +/-0.012     1.00
+  13 clusters                             0.095    0.057    0.042    0.055   +/-0.012     1.00
+  20 clusters                             0.075    0.050    0.032      n/a   +/-0.011     1.00
+  8 clusters, 300 rows each               0.113    0.043    0.022    0.042   +/-0.013     1.00
+  13 clusters, weight skew 1.0            0.085    0.055    0.033    0.052   +/-0.011     1.00
+  13 clusters, weight skew 1.5            0.103    0.063    0.042    0.057   +/-0.012     1.00
+  13 clusters, weight skew 2.5            0.130    0.070    0.052    0.067   +/-0.015     0.79
+  13 clusters, weight skew 3.5            0.109    0.083    0.049    0.063   +/-0.021     0.38
+  13 clusters, coin effect 1.0            0.097    0.060    0.060    0.062   +/-0.012     1.00
+  13 clusters, coin effect 2.0            0.097    0.060    0.060    0.062   +/-0.012     1.00
+  20 clusters, coin effect 1.0 and skew 1.5      0.080    0.063    0.055      n/a   +/-0.011     1.00
+  13 clusters, weight at cluster level, skew 1.5      0.098    0.067    0.063    0.055   +/-0.019     0.42
+  13 clusters, heavy clusters are the atypical ones      0.146    0.183    0.183    0.052   +/-0.039     0.14
+  13 clusters, coin effects lognormal sigma 0.44 (skewness 1.5)      0.093    0.053    0.045    0.060   +/-0.012     1.00
+  13 clusters, coin effects lognormal sigma 0.55 (skewness 2.0)      0.100    0.058    0.057    0.058   +/-0.012     1.00
+  13 clusters, coin effects lognormal sigma 0.8 (skewness 3.7)      0.138    0.095    0.093    0.095   +/-0.014     1.00
+  13 clusters, coin effects lognormal sigma 1.2 (skewness 11.2)      0.198    0.172    0.172    0.168   +/-0.016     1.00
+  13 clusters, coin effects lognormal sigma 2.0 (skewness 414)      0.422    0.415    0.415    0.410   +/-0.020     1.00
+  13 clusters, daily shock 1.0            0.802    0.763    0.052    0.762   +/-0.016     1.00
+  20 clusters, daily shock 1.0            0.833    0.822    0.052      n/a   +/-0.015     1.00
+
+  the paper's own configuration: one-way on the calendar month, crossed with the coin
+
+  condition                                       month-only   two-way    mc se
+  29 months x 13 coins, daily shock inside months       0.052     0.052   +/-0.009
+  29 months x 13 coins, coin effect across months       0.867     0.057   +/-0.014
+  11 months x 20 coins, daily shock inside months       0.040     0.040   +/-0.008
+  11 months x 20 coins, coin effect across months       0.777     0.048   +/-0.017
+
+  wrote ../rebuilt_64334ea.json
+rc=0

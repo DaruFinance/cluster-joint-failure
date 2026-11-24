@@ -1,0 +1,25 @@
+  nominal size is 0.05 throughout
+
+  condition                          percentile        t  two-way     wild    mc se    avail
+  8 clusters                              0.123    0.053    0.040    0.052   +/-0.013     1.00
+  11 clusters                             0.092    0.052    0.037    0.052   +/-0.012     1.00
+  13 clusters                             0.095    0.057    0.042    0.055   +/-0.012     1.00
+  20 clusters                             0.075    0.050    0.032      n/a   +/-0.011     1.00
+  8 clusters, 300 rows each               0.113    0.043    0.022    0.042   +/-0.013     1.00
+  13 clusters, weight skew 1.0            0.085    0.055    0.033    0.052   +/-0.011     1.00
+  13 clusters, weight skew 1.5            0.103    0.063    0.042    0.057   +/-0.012     1.00
+  13 clusters, weight skew 2.5            0.130    0.070    0.051    0.067   +/-0.015     0.79
+  13 clusters, weight skew 3.5            0.109    0.083    0.061    0.063   +/-0.021     0.38
+  13 clusters, coin effect 1.0            0.097    0.060    0.060    0.062   +/-0.012     1.00
+  13 clusters, coin effect 2.0            0.097    0.060    0.060    0.062   +/-0.012     1.00
+  20 clusters, coin effect 1.0 and skew 1.5      0.080    0.063    0.055      n/a   +/-0.011     1.00
+  13 clusters, weight at cluster level, skew 1.5      0.098    0.067    0.063    0.055   +/-0.019     0.42
+  13 clusters, heavy clusters are the atypical ones      0.146    0.183    0.183    0.052   +/-0.039     0.14
+  13 clusters, right-skewed coin effects 0.8      0.138    0.095    0.093    0.095   +/-0.014     1.00
+  13 clusters, right-skewed coin effects 1.2      0.198    0.172    0.172    0.168   +/-0.016     1.00
+  13 clusters, right-skewed coin effects 2.0      0.422    0.415    0.415    0.410   +/-0.020     1.00
+  13 clusters, daily shock 1.0            0.802    0.763    0.052    0.762   +/-0.016     1.00
+  20 clusters, daily shock 1.0            0.833    0.822    0.052      n/a   +/-0.015     1.00
+
+  wrote ../rebuilt_7050557.json
+rc=0

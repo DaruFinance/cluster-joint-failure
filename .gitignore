@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+*.tmp
+*.tmp.npz
+checks/step1_table1/src_*/

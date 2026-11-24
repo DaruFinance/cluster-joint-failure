@@ -1,0 +1,19 @@
+sigma 0.832555 rho 94.0 C 13: ok-so-far, 5.7s
+sigma 0.832555 rho 16.0 C 13: ok-so-far, 5.4s
+sigma 2.0 rho 94.0 C 13: ok-so-far, 8.2s
+sigma 0.832555 rho 4.0 C 13: ok-so-far, 5.7s
+sigma 1.2 rho 16.0 C 13: ok-so-far, 5.5s
+sigma 2.0 rho 4.0 C 13: ok-so-far, 5.7s
+sigma 0.0 rho 4.0 C 13: ok-so-far, 5.9s
+sigma 1.2 rho 4.0 C 13: ok-so-far, 6.0s
+sigma 0.0 rho 16.0 C 13: ok-so-far, 7.5s
+sigma 2.0 rho 16.0 C 13: ok-so-far, 5.6s
+sigma 0.0 rho 94.0 C 13: ok-so-far, 5.6s
+sigma 1.2 rho 94.0 C 13: ok-so-far, 5.5s
+sigma 0.832555 rho 4.0 C 5: ok-so-far, 3.9s
+sigma 0.832555 rho 4.0 C 8: ok-so-far, 4.2s
+sigma 0.832555 rho 4.0 C 11: ok-so-far, 5.1s
+sigma 0.832555 rho 4.0 C 20: ok-so-far, 61.9s
+sigma 0.832555 rho 4.0 C 30: ok-so-far, 8.8s
+sigma 0.832555 rho 4.0 C 50: ok-so-far, 9.2s
+cells 18 mismatches 0
