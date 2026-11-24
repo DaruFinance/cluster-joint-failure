@@ -112,6 +112,7 @@ def _work_inner(cell):
     t0 = time.time()
     summ, arr = core.run_cell(cell)
     summ["seconds"] = round(time.time() - t0, 2)
+    assert HEAD, "project_git_head unset in worker"
     summ["code_sha256"] = CODE_SHA
     summ["project_git_head"] = HEAD
     summ["repo_commit"] = core.REPO_COMMIT
@@ -193,6 +194,7 @@ def _calib_job(args):
 
 
 def calibrate(workers):
+    require_clean()
     path = RES / "calibration.npz"
     if path.exists():
         raise SystemExit("results/calibration.npz exists; refusing to overwrite")
@@ -204,6 +206,10 @@ def calibrate(workers):
     tmp = path.with_name("calibration.tmp.npz")
     np.savez_compressed(tmp, **out)
     os.replace(tmp, path)
+    _atomic_write(RES / "calibration_meta.json", json.dumps(dict(
+        code_sha256=CODE_SHA, project_git_head=git_head(), repo_commit=core.REPO_COMMIT,
+        seed_rule="default_rng(SeedSequence([10000, C, rho_index, rep])), Gaussian control, weight skew 1.0",
+        columns=["skew_signed"] + core.STATS, reps_per_block=core.MAIN_REPS), indent=1).encode())
     print(f"calibration: {len(out)} blocks x {core.MAIN_REPS} panels -> {path}")
 
 
