@@ -1,0 +1,7 @@
+C= 5 0.006 s/rep -> 0.1 min per 600-rep cell (t rate None, verdict 0.00)
+C= 8 0.007 s/rep -> 0.1 min per 600-rep cell (t rate 0.4, verdict 1.00)
+C=11 0.008 s/rep -> 0.1 min per 600-rep cell (t rate 0.4166666666666667, verdict 1.00)
+C=13 0.010 s/rep -> 0.1 min per 600-rep cell (t rate 0.31666666666666665, verdict 1.00)
+C=20 0.092 s/rep -> 0.9 min per 600-rep cell (t rate 0.2833333333333333, verdict 1.00)
+C=30 0.013 s/rep -> 0.1 min per 600-rep cell (t rate 0.3, verdict 1.00)
+C=50 0.018 s/rep -> 0.2 min per 600-rep cell (t rate 0.2833333333333333, verdict 1.00)

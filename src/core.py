@@ -210,7 +210,7 @@ def one_replication(cell, rep, seed_mode="amendment2"):
     extra = dict(point=float(one["point"]), kish_clusters=float(neff_a), kish_dates=float(neff_b),
                  wild_p=float(wp["p"]), wild_min_p=float(wp["smallest_attainable_p"]),
                  skew_signed=skew, s1_abs_skew=s1, s2_max_median=s2, s3_median_side=s3,
-                 s4_heavy_weight=s4)
+                 s4_heavy_weight=s4, m=m, W=W)
     return out, extra
 
 
@@ -233,6 +233,9 @@ def run_cell(cell, seed_mode="amendment2", reps=None):
                "skew_signed"] + STATS
     for kx in ex_keys:
         arr[kx] = np.zeros(reps)
+    arr["cluster_means"] = np.zeros((reps, cell["C"]))
+    arr["cluster_weights"] = np.zeros((reps, cell["C"]))
+    arr["percentile_zero_width"] = np.zeros(reps, dtype=bool)
     for r in range(reps):
         out, extra = one_replication(cell, r, seed_mode)
         for e, (a, rj, wd) in out.items():
@@ -241,6 +244,9 @@ def run_cell(cell, seed_mode="amendment2", reps=None):
             arr[f"{e}_width"][r] = wd
         for kx in ex_keys:
             arr[kx][r] = extra[kx]
+        arr["cluster_means"][r] = extra["m"]
+        arr["cluster_weights"][r] = extra["W"]
+        arr["percentile_zero_width"][r] = out["percentile"][0] and not out["percentile"][2] > 0
     summ = dict(cell)
     summ["reps_run"] = reps
     for e in ESTIMATORS:
@@ -254,9 +260,12 @@ def run_cell(cell, seed_mode="amendment2", reps=None):
         summ[f"{e}_se"] = math.sqrt(p * (1 - p) / n) if n else None
         summ[f"{e}_wilson_lo"] = lo if n else None
         summ[f"{e}_wilson_hi"] = hi if n else None
+        if n and e not in ("wild", "wild_gated"):
+            assert np.isfinite(wd[a]).all(), (cell["cell_id"], e, "NaN width on a verdict")
         summ[f"{e}_verdict_rate"] = n / reps
         summ[f"{e}_uncond_rate"] = k / reps
         summ[f"{e}_mean_width"] = float(np.nanmean(wd[a])) if n and e not in ("wild", "wild_gated") else None
+    summ["percentile_zero_width_verdicts"] = int(arr["percentile_zero_width"].sum())
     summ["wild_smallest_attainable_p"] = float(np.nanmax(arr["wild_min_p"]))
     summ["wild_cannot_reject_by_construction"] = bool(np.nanmin(arr["wild_min_p"]) >= NOMINAL)
     return summ, arr
