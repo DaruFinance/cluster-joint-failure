@@ -35,7 +35,7 @@ def size_map(cells, title, path, lines_key="skew_label", line_values=None, label
     line_values = line_values or [lab for lab, _, _ in core.SKEWS]
     cmap = plt.get_cmap("viridis")
     cols = {v: cmap(i / max(1, len(line_values) - 1)) for i, v in enumerate(line_values)}
-    fig, axes = plt.subplots(2, 2, figsize=(10, 7.5), sharex=True, sharey=True)
+    fig, axes = plt.subplots(2, 2, figsize=(11, 8.5), sharex=True, sharey=True)
     ymax = 0.1
     for ax, (est, name) in zip(axes.flat, PANELS):
         for v in line_values:
@@ -57,7 +57,8 @@ def size_map(cells, title, path, lines_key="skew_label", line_values=None, label
         ax.set_title(name, fontsize=10)
         ax.set_xscale("log")
         ax.set_xticks(core.CS)
-        ax.set_xticklabels([str(c) for c in core.CS])
+        ax.set_xticklabels([str(c) for c in core.CS], fontsize=8)
+        ax.set_xlim(4.5, 56)
         ax.minorticks_off()
         ax.grid(alpha=0.25)
     for ax in axes.flat:
@@ -75,8 +76,8 @@ def size_map(cells, title, path, lines_key="skew_label", line_values=None, label
              ha="center", fontsize=7, wrap=True)
     fig.tight_layout(rect=(0, 0.11, 1, 0.96))
     path.parent.mkdir(parents=True, exist_ok=True)
-    fig.savefig(path.with_suffix(".pdf"))
-    fig.savefig(path.with_suffix(".png"), dpi=160)
+    fig.savefig(str(path) + ".pdf")
+    fig.savefig(str(path) + ".png", dpi=160)
     plt.close(fig)
 
 
@@ -86,17 +87,18 @@ def main():
     for rho in core.RHOS:
         cc = [c for c in main_cells if c["rho"] == rho]
         r = f"{rho:g}"
+        rname = r.replace(".", "p")
         extra = " (same cluster-effect SD as the note's 0.42 cell)" if rho == 94.0 else ""
-        title = (f"Size of four interval methods, true effect zero: rho = {r}{extra}, "
+        title = (f"Size of four interval methods, true effect zero: rho = {r}{extra}\n"
                  f"weight skew 1.0, 12 dates x 12 rows, 600 panels per point")
-        path = FIG / "size_map_rho94" if rho == 94.0 else FIG / "supplement" / f"size_map_rho{r}"
+        path = FIG / "size_map_rho94" if rho == 94.0 else FIG / "supplement" / f"size_map_rho{rname}"
         size_map(cc, title, path)
     wb = [c for c in cells if c["block"] == "weight"]
     for rho in core.WEIGHT_BLOCK["rhos"]:
         for ws in core.WEIGHT_BLOCK["weight_skews"]:
             cc = [c for c in wb if c["rho"] == rho and c["weight_skew"] == ws]
             size_map(cc, f"Weight block: weight skew {ws:g}, rho = {rho:g}",
-                     FIG / "supplement" / f"weight_block_ws{ws:g}_rho{rho:g}",
+                     FIG / "supplement" / f"weight_block_ws{ws:g}_rho{rho:g}".replace(".", "p"),
                      line_values=core.WEIGHT_BLOCK["skew_labels"])
     print("figures written")
 

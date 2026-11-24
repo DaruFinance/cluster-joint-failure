@@ -1,0 +1,14 @@
+{
+ "code_sha256": "4aab58e5ab88bb3e62169e740e4c42440bcbe09c157e7dd5ef93f911f28330ff",
+ "project_git_head": "562b875f926b61d7fade4340f596d803a27d39d2",
+ "repo_commit": "64334eabc9ce9418a0146a667e9ec4a11b54c042",
+ "seed_rule": "default_rng(SeedSequence([10000, C, rho_index, rep])), Gaussian control, weight skew 1.0",
+ "columns": [
+  "skew_signed",
+  "s1_abs_skew",
+  "s2_max_median",
+  "s3_median_side",
+  "s4_heavy_weight"
+ ],
+ "reps_per_block": 600
+}
