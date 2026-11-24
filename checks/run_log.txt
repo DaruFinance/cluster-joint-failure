@@ -1,0 +1,99 @@
+474 cells to run with 12 workers
+[1/474] cell 429 1333.13s elapsed 1333s
+[2/474] cell 427 1341.32s elapsed 1342s
+[3/474] cell 428 1342.85s elapsed 1343s
+[4/474] cell 426 1362.19s elapsed 1362s
+[5/474] cell 462 2673.77s elapsed 2674s
+[6/474] cell 463 2675.1s elapsed 2675s
+[7/474] cell 460 2678.43s elapsed 2679s
+[8/474] cell 464 2678.5s elapsed 2679s
+[9/474] cell 458 2680.17s elapsed 2680s
+[10/474] cell 430 1347.53s elapsed 2681s
+[11/474] cell 459 2684.46s elapsed 2685s
+[12/474] cell 465 2685.09s elapsed 2688s
+[13/474] cell 432 1346.04s elapsed 2689s
+[14/474] cell 431 1351.69s elapsed 2693s
+[15/474] cell 461 2694.41s elapsed 2695s
+[16/474] cell 433 1335.84s elapsed 2698s
+[17/474] cell 466 79.59s elapsed 2754s
+[18/474] cell 467 83.56s elapsed 2759s
+[19/474] cell 469 83.73s elapsed 2763s
+[20/474] cell 470 82.82s elapsed 2763s
+[21/474] cell 471 82.97s elapsed 2764s
+[22/474] cell 468 85.95s elapsed 2765s
+[23/474] cell 473 79.93s elapsed 2768s
+[24/474] cell 472 85.63s elapsed 2771s
+[25/474] cell 216 331.56s elapsed 3021s
+[26/474] cell 217 351.31s elapsed 3045s
+[27/474] cell 218 354.35s elapsed 3049s
+[28/474] cell 219 360.55s elapsed 3059s
+[29/474] cell 220 484.41s elapsed 3238s
+[30/474] cell 221 498.71s elapsed 3258s
+[31/474] cell 223 497.33s elapsed 3261s
+[32/474] cell 226 499.21s elapsed 3268s
+[33/474] cell 225 503.31s elapsed 3268s
+[34/474] cell 227 501.23s elapsed 3272s
+[35/474] cell 224 514.78s elapsed 3279s
+[36/474] cell 222 527.34s elapsed 3290s
+[37/474] cell 228 526.01s elapsed 3547s
+[38/474] cell 230 526.85s elapsed 3576s
+[39/474] cell 229 531.76s elapsed 3577s
+[40/474] cell 231 522.02s elapsed 3581s
+[41/474] cell 232 498.75s elapsed 3737s
+[42/474] cell 235 490.12s elapsed 3758s
+[43/474] cell 234 499.43s elapsed 3760s
+[44/474] cell 237 488.45s elapsed 3760s
+[45/474] cell 233 508.33s elapsed 3766s
+[46/474] cell 236 501.82s elapsed 3770s
+[47/474] cell 238 529.33s elapsed 3808s
+[48/474] cell 239 524.86s elapsed 3815s
+[49/474] cell 240 508.84s elapsed 4056s
+[50/474] cell 243 515.11s elapsed 4096s
+[51/474] cell 241 526.3s elapsed 4102s
+[52/474] cell 242 530.73s elapsed 4107s
+[53/474] cell 245 471.81s elapsed 4230s
+[54/474] cell 244 492.89s elapsed 4230s
+[55/474] cell 247 485.19s elapsed 4246s
+[56/474] cell 248 484.29s elapsed 4251s
+[57/474] cell 246 491.98s elapsed 4252s
+[58/474] cell 249 493.35s elapsed 4264s
+[59/474] cell 250 506.22s elapsed 4315s
+[60/474] cell 251 518.55s elapsed 4334s
+[61/474] cell 252 492.77s elapsed 4549s
+[62/474] cell 253 501.71s elapsed 4598s
+[63/474] cell 254 512.92s elapsed 4615s
+[64/474] cell 255 521.54s elapsed 4629s
+[65/474] cell 257 476.47s elapsed 4707s
+[66/474] cell 256 479.14s elapsed 4709s
+[67/474] cell 258 476.96s elapsed 4723s
+[68/474] cell 260 480.07s elapsed 4733s
+[69/474] cell 259 484.11s elapsed 4735s
+[70/474] cell 261 484.79s elapsed 4748s
+[71/474] cell 262 522.76s elapsed 4838s
+[72/474] cell 263 512.7s elapsed 4846s
+Traceback (most recent call last):
+  File "/usr/lib/python3.10/multiprocessing/pool.py", line 856, in next
+    item = self._items.popleft()
+IndexError: pop from an empty deque
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/mnt/e/STUDIES/cluster-joint-failure/src/sweep.py", line 233, in <module>
+    main()
+  File "/mnt/e/STUDIES/cluster-joint-failure/src/sweep.py", line 225, in main
+    run(None if a.cells is None else {int(x) for x in a.cells.split(",")}, a.workers)
+  File "/mnt/e/STUDIES/cluster-joint-failure/src/sweep.py", line 150, in run
+    _run(cells_arg, workers)
+  File "/mnt/e/STUDIES/cluster-joint-failure/src/sweep.py", line 164, in _run
+    for i, (cid, secs) in enumerate(pool.imap_unordered(_work, todo), 1):
+  File "/usr/lib/python3.10/multiprocessing/pool.py", line 861, in next
+    self._cond.wait(timeout)
+  File "/usr/lib/python3.10/threading.py", line 320, in wait
+    waiter.acquire()
+KeyboardInterrupt
+run rc=130
+calibration: 42 blocks x 600 panels -> /mnt/e/STUDIES/cluster-joint-failure/results/calibration.npz
+calibrate rc=0
+402 cells missing, e.g. [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+gather rc=1

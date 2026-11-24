@@ -1,0 +1,3 @@
+# Deviations from locked decisions (written down as they happen)
+
+1. **24 Nov ~19:17, B11 worker count.** B11 says at most 12 worker processes. The first run (12 workers) was stopped with SIGINT after 72 of 474 cells, because the 20-cluster cells cost about 1 s per replication (exact 2^20 sign enumeration), ten times the pre-run timing, and resumed with 28 workers on Daniel's prompt that the PC has 32 threads. Every replication is seeded independently (SeedSequence([20, cell_id, rep])), so the worker count cannot change any number; the step 4 check reproduced cells from both runs bit for bit. The 72 first-run cells carry project HEAD 2e62da4, the 402 others 562b875; the only difference between the two commits is src/figures.py, and all 474 carry the same code SHA-256.
