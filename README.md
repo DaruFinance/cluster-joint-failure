@@ -1,6 +1,6 @@
 # When do cluster-robust intervals fail together, and can a panel tell before it happens?
 
-Code, results and checks for the project specified on 21 Sep 2026 (`decisions/spec.txt`), started by Abisa Rajasekar (Queen Mary University of London) and finished on 24 Nov 2026. This folder holds everything except the 4-6 page note, which is written separately from these files.
+Code, results and checks for the project specified on 21 Sep 2026 (`decisions/spec.txt`), started by Abisa Rajasekar (Queen Mary University of London) and finished on 24 Nov 2026. The research note is in `note/` (`note/note.tex`).
 
 ## How it was run
 - Estimators and panel generator: `crypto-adverse-selection` at commit `64334ea`, imported unchanged and hash-checked on import (`src/pinned_files.json`).
