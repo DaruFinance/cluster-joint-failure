@@ -191,12 +191,12 @@ def tab_shape(shape, thr):
 
 
 def tab_screens(shape, mech):
-    """S1 (pre-registered) next to the two exploratory influence screens (Amendment 3)."""
+    """S1 (pre-specified) next to the two exploratory influence screens (Amendment 3)."""
     ex = json.loads((RES / "exploratory_influence.json").read_text())
     d1 = shape["detection"]["primary_0.10"]["s1_abs_skew"]
     wn = sum(m["wh_n"] for m in mech.values()); wk = sum(m["wh_k"] for m in mech.values())
     ln = sum(m["lt_n"] for m in mech.values()); lk = sum(m["lt_k"] for m in mech.values())
-    rows = [(r"S1 $|$sample skewness$|$ (pre-registered)", shape["false_withhold"]["s1_abs_skew"]["main"]["rate"],
+    rows = [(r"S1 $|$sample skewness$|$ (pre-specified)", shape["false_withhold"]["s1_abs_skew"]["main"]["rate"],
              d1["detection"], wn, wk, ln, lk)]
     for s, name in (("e1a_max_score_share", "E1a largest score share"),
                     ("e1b_max_loo_shift", "E1b largest leave-one-out shift")):

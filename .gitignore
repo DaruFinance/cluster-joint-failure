@@ -3,3 +3,11 @@ __pycache__/
 *.tmp
 *.tmp.npz
 checks/step1_table1/src_*/
+note/*.aux
+note/*.bbl
+note/*.blg
+note/*.fdb_latexmk
+note/*.fls
+note/*.log
+note/*.out
+note/*.toc
