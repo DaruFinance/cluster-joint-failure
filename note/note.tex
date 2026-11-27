@@ -1,0 +1,307 @@
+\documentclass[12pt]{article}
+\usepackage[a4paper,left=1.25in,right=1.15in,top=1in,bottom=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage{graphicx,booktabs,amsmath,amssymb,caption,microtype,array}
+\usepackage{float}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage{authblk}
+\usepackage{url}
+\setlength{\emergencystretch}{3em}
+\captionsetup{font=small,labelfont=bf}
+\DeclareRobustCommand{\file}[1]{\texttt{\detokenize{#1}}}
+\graphicspath{{figs/}}
+\makeatletter\newcommand\tabinput[1]{\@@input #1 }\makeatother
+\setcounter{tocdepth}{1}
+
+\title{\bf When Cluster-Robust Intervals Fail Together:\\[5pt]
+{\large A Size Map Under Skewed Cluster Effects, and Why the Panel's\\[2pt]
+Shape Does Not Warn in Time}}
+\author[1]{Abisa Rajasekar}
+\author[2]{Daniel Gatto\thanks{Correspondence: \texttt{daniel@daru.finance}. Code, decision record and result files: \url{REPOSITORY-LINK}.}}
+\affil[1]{Queen Mary University of London}
+\affil[2]{Universidade Paulista (UNIP)}
+\date{November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent An earlier note found that four standard interval methods for clustered data reject a true null about 42 percent of the time at a nominal 5 percent under strongly right-skewed cluster effects, while returning a verdict on every panel. This note maps that failure over the number of clusters, the skewness of the cluster effects and their size relative to within-cluster noise, using 474 synthetic designs and 418,800 replications, and then asks whether a statistic computed from the panel alone can flag the failure before a verdict is read. The percentile cluster bootstrap, the cluster-robust $t$ interval with Kish effective-count degrees of freedom, the two-way Cameron--Gelbach--Miller interval and the wild cluster sign-flip test fail together and by similar amounts, only where the skewness is 4 or more and the cluster effects are at least four times the noise in a cluster mean, and at the most skewed level all four still reject 31 to 48 percent of the time with 50 clusters.
+
+\smallskip\noindent The answer to the second question is negative. The best of four pre-registered shape statistics, the absolute sample skewness of the cluster means, flags 71 percent of panels from failing designs at a 4.7 percent false-withhold rate against a bar of 80 percent fixed in advance, and the panels it lets through are worse than those it withholds: the $t$ interval rejects on 30 percent of the former and 16 percent of the latter. Two influence diagnostics added after the results show the same pattern, because the panels that reject falsely are those that drew none of the rare large clusters and therefore look well behaved.
+
+\smallskip\noindent\textbf{Keywords:} cluster-robust inference, wild cluster bootstrap, few clusters, skewness, effective number of clusters, pre-testing, abstention, Monte Carlo.
+
+\smallskip\noindent\textbf{JEL classification:} C12, C15, C23.
+\end{abstract}
+
+\tableofcontents
+
+\section{Question and contribution}\label{sec:question}
+
+A companion note \citep{gatto2026note} ran four interval methods for clustered data on synthetic panels with a known zero effect: a percentile cluster bootstrap, a $t$ interval on the cluster-robust standard error with degrees of freedom taken from the Kish effective cluster count \citep{Kish1965}, the two-way standard error of Cameron, Gelbach and Miller \citep{CameronGelbachMiller2011,Thompson2011} and a wild cluster bootstrap on cluster signs with the null imposed \citep{CameronGelbachMiller2008}. Under right-skewed cluster effects all four rejected a true null about 42 percent of the time against a nominal 5 percent. They returned a verdict on every replication while doing so, since the note's abstention rule withholds a verdict only when the Kish count falls below five and that count depends on cluster weights alone.
+
+That note reported a single skewness level at a single cluster count, leaving two questions open. The first is how the joint failure scales, measured as each method's rejection rate across the number of clusters, the skewness of the cluster effects and, as it turned out, their size relative to the noise inside a cluster. The second is whether the panel can warn the analyst, which the companion note suggested it could through a right-skewed set of cluster means with most of the mass on one side of the median.
+
+Nobody had built a rule on that warning sign or measured how well it works, so the second part does both under a bar fixed before any result existed. A candidate counts as a result if it catches the joint failure four times in five while withholding on fewer than one healthy panel in ten.
+
+\subsection{What is already known}
+
+Most of the mechanism has been described before. A $t$ statistic computed from a right-skewed population is itself skewed the opposite way, which makes its errors one-sided \citep{Hall1992book} and motivated the skewness-corrected $t$ tests of \citet{Johnson1978} and \citet{Chen1995}; the percentile bootstrap, for its part, is only first-order accurate \citep{Hall1988}. Rademacher sign flips impose symmetry and carry no skewness correction \citep{Liu1988,Mammen1993,DavidsonFlachaire2008,DjogbenouMacKinnonNielsen2019}, while the theory behind sign-flip and wild bootstrap tests with few clusters assumes approximately symmetric or homogeneous cluster-level estimates \citep{CanayRomanoShaikh2017,CanaySantosShaikh2021}.
+
+Two results bound the problem from above. No test of a mean can hold its size uniformly over distributions that differ only by a rarely sampled mass \citep{BahadurSavage1956,Romano2004}. Closest to this note, \citet{ChiangSasakiWang2025} show that the cluster-robust $t$ test, the pairs cluster bootstrap and the Rademacher wild cluster bootstrap fail together under heavy-tailed cluster scores, and that more clusters do not repair them.
+
+On the diagnostic side, the standard warnings are the effective number of clusters \citep{CarterSchnepelSteigerwald2017,LeeSteigerwald2018} and the leverage and leave-one-cluster-out checks of \citet{MacKinnonNielsenWebb2023Summclust,MacKinnonNielsenWebb2023Guide}. Cochran's rule, formalised by \citet{SugdenSmithJones2000}, ties the adequacy of a normal interval for a mean to the population skewness. Screening a sample for normality before a $t$ test is also known to leave the test worse on the samples that pass \citep{SchucanyNg2006,RochonKieser2011}.
+
+\subsection{What this note adds}
+
+The contribution is a set of measurements. Part 1 maps the four methods together over cluster count, skewness and effect size, with cluster weights as unequal as fill counts and at skewness levels far beyond the near-unit skewness in the designs of \citet{DjogbenouMacKinnonNielsen2019}. Part 2 is a pre-registered and calibrated test of whether shape statistics of the cluster means can flag the failure in advance, giving the false-withhold and detection rates that the diagnostic literature leaves unmeasured.
+
+Part 2 also finds that such a screen, used as a withholding rule, makes the verdicts it lets through less reliable than reporting every verdict. That result carries the pre-test finding of \citet{SchucanyNg2006} over from normality tests on raw data to shape and influence screens on cluster means.
+
+\section{Design}\label{sec:design}
+
+\subsection{Panels}
+
+Every panel has a true effect of zero and crosses $C$ clusters, standing in for coins, with $M=12$ dates standing in for months, with one row per cluster and date. Row $i$ of cluster $c$ carries a value and a weight,
+\begin{equation}
+y_{ci}=\alpha_c+\varepsilon_{ci},\quad \varepsilon_{ci}\sim N(0,1),\qquad w_{ci}=e^{\lambda Z_{ci}},\quad Z_{ci}\sim N(0,1),
+\end{equation}
+where the weight plays the role of a fill count, is drawn independently of everything else and has the companion note's weight skew $\lambda$, set to 1.0 in the main grid. Every method targets the weighted mean $\hat\beta=\sum w_{ci}y_{ci}/\sum w_{ci}$ with population value zero, and no shock is common to every cluster on a date.
+
+Cluster effects are a centred and standardised lognormal,
+\begin{equation}
+\alpha_c=\frac{\rho}{\sqrt{12}}\cdot\frac{e^{\sigma U_c}-e^{\sigma^2/2}}{\sqrt{(e^{\sigma^2}-1)\,e^{\sigma^2}}},\qquad U_c\sim N(0,1),
+\end{equation}
+in which $\sigma$ sets the shape and $\rho$ the scale. Solving the population skewness $(e^{\sigma^2}+2)\sqrt{e^{\sigma^2}-1}$ for $\sigma$ gives each target level, while the Gaussian control replaces the lognormal factor with $U_c$.
+
+The scale $\rho$ is the standard deviation of the cluster effects divided by that of an equally weighted mean of 12 unit-variance rows. It is nominal, because under the row weights above the noise in a weighted cluster mean is about 1.65 times the equal-weight value. A skewness of 414 (lognormal $\sigma=2$) with $\rho=94$ reproduces the cluster-effect standard deviation of the companion note's 42-percent cell, though not its panel of equal weights, 40 rows per cluster and 10 dates.
+
+\subsection{Methods and the abstention rule}
+
+All four methods are imported unchanged from the companion note's code \citep{gatto2026crypto} at a fixed commit and hash-checked on import.
+\begin{enumerate}
+\item[(i)] \emph{Percentile}: resample whole clusters with replacement 400 times and read the interval from the 2.5 and 97.5 percentiles.
+\item[(ii)] \emph{$t$}: the cluster-robust standard error with a $t$ critical value on degrees of freedom from the Kish effective cluster count.
+\item[(iii)] \emph{Two-way}: the two-way standard error on clusters and dates with a $t$ critical value on the smaller of the two effective counts, falling back to the wider one-way error when the two-way variance is not positive.
+\item[(iv)] \emph{Wild}: the wild cluster bootstrap with Rademacher signs and the null imposed, enumerating all $2^C$ sign vectors for $C\le 24$ and drawing 4,096 random ones at $C=30$ and 50, with $p=(1+\text{exceedances})/4097$ there.
+\end{enumerate}
+A plain Cameron--Gelbach--Miller interval and a wild test gated by the abstention rule were run as secondary arms.
+
+With $W_c=\sum_i w_{ci}$ the weight of cluster $c$, the Kish count is
+\begin{equation}
+n_{\text{eff}}=\frac{\left(\sum_c W_c\right)^2}{\sum_c W_c^2}.\label{eq:kish}
+\end{equation}
+For an intercept-only weighted regression, \eqref{eq:kish} equals the effective number of clusters $G^*(0)$ of \citet{CarterSchnepelSteigerwald2017} computed from cluster leverages, as reported by \texttt{summclust} \citep{MacKinnonNielsenWebb2023Summclust}. Survey statistics has long used effective counts as degrees of freedom \citep{PotthoffWoodburyManton1992}, an idea close to the Bell--McCaffrey adjustment \citep{BellMcCaffrey2002,ImbensKolesar2016,PustejovskyTipton2018}.
+
+The abstention rule withholds a verdict from methods (i) to (iii) when $n_{\text{eff}}<5$ or the interval has zero width. As in the companion note the wild test is ungated, so its rates are over all panels while the other three are over panels with a verdict, and verdict rates are reported throughout.
+
+\subsection{Grid, replications and the failure definition}
+
+Nine skewness levels $\{0, 0.5, 1, 2, 4, 6, 8, 11.16, 414.36\}$, six scales $\rho\in\{0.5,1,2,4,16,94\}$ and seven cluster counts $C\in\{5,8,11,13,20,30,50\}$ make up the main grid at weight skew 1.0, crossed into 378 cells of 600 replications. A weight block of 96 cells crosses weight skew $\{1.5,2.5,3.5\}$ with skewness $\{0,4,11.16,414.36\}$, $\rho\in\{16,94\}$ and $C\in\{8,13,20,50\}$ at 600, 1,800 and 3,600 replications, since the abstention rule thins the verdicts as weight skew rises.
+
+Each replication draws its panel from its own seeded stream, so none of the 418,800 replications depends on how the run was split across processes. Rates carry Monte Carlo standard errors and Wilson intervals \citep{Wilson1927,MorrisWhiteCrowther2019,KoehlerBrownHaneuse2009}, with a standard error of 0.009 near 0.05 at 600 replications.
+
+A cell \emph{fails jointly} when each of the four methods returns a verdict on at least half its panels and rejects the true null more than 10 percent of the time among its verdicts, twice the nominal rate. Sensitivity checks use cutoffs of 0.15 and 0.20 and a strict version requiring each rate minus 1.96 standard errors to exceed 0.10.
+
+\subsection{What was decided when}
+
+Changing the design after seeing results is allowed if the change is written down, and Table~\ref{tab:record} lists every decision with its date, two of which matter for reading the results.
+
+On 20 November the skewness and scale axes were extended upward after corner runs of the original grid showed its most extreme cell (skewness 4, $\rho=4$) staying below 10 percent for the $t$ interval at every cluster count tried. Without the extension no cell would have failed and Part 2 would have had nothing to detect; the decision was informed by pilot runs, then made and recorded before the full sweep. The influence statistics of Section~\ref{sec:influence}, by contrast, were defined after all results existed and are reported as exploratory.
+
+\begin{table}[H]\centering\footnotesize
+\caption{The decision record. Every file is in the repository's \file{decisions/} folder, and files from 24 November onward were hashed (SHA-256) and committed before the step they govern.}\label{tab:record}
+\begin{tabular}{p{2.6cm}p{11cm}}\toprule
+date (2026) & decision\\\midrule
+21 Sep & Specification: four methods, skewness $\{0,0.5,1,2,4\}$, $C$ from 5 to 50, weight skew $\{1.0,1.5,2.5,3.5\}$, at least 600 replications, the 80/10 bar for Part 2\\
+28 Sep & Joint failure defined as all four methods above 0.10\\
+before 20 Nov & Design document: lognormal effects standardised before scaling, the scale axis $\rho$, 12 dates $\times$ 12 rows, no date shock, a 140-cell main grid\\
+20 Nov & Amendment 1, after corner runs: skewness extended to 11.16 and 414.36 and $\rho$ to 16 and 94; shape statistics and calibration fixed\\
+24 Nov 17:47 & Amendment 2: the 474-cell grid, seeds, estimator counting, failure definition and sensitivity cutoffs, shape statistics S1 to S4 with a recorded prediction that S4 has no power, calibration, the 80/10 criterion\\
+24 Nov 17:53 & Amendment 2a: provenance rules and stored per-replication arrays\\
+24 Nov 17:54 & Part 2 analysis code committed before any cell had run\\
+24 Nov & Sweep run, with one deviation: the worker count rose from 12 to 28 mid-run, which cannot change any number because every replication is seeded on its own\\
+27 Nov & Amendment 3, after the results: two exploratory influence statistics\\\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Departures from the specification.} Three were made, all recorded before the sweep. Cluster effects are lognormal only, with no gamma family; the panels carry no date shock, following the companion note's skew conditions (without a date shock the two-way interval is expected to match $t$, and it does); and the grid has 474 cells instead of 140, since the original 140 contained no failing cell.
+
+\paragraph{The reproduction gate.} The specification required the companion note's Table 1 to be reproduced to two digits before anything changed, and all 95 entries reproduce exactly from the code commit the note was built on. The code used here also rebuilds its own shipped results byte for byte, differing from Table 1 only in two two-way entries at weight skew 2.5 and 3.5 (0.051 to 0.052 and 0.061 to 0.049) after a later fix to the abstention guard, so the companion note's Table 1 is out of date in those two places.
+
+\section{Part 1: where the four methods fail together}\label{sec:part1}
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{fig1_size_map_rho94.pdf}
+\caption{Rejection rate of a true null against the number of clusters, one panel per method and one line per skewness level of the cluster effects, at $\rho=94$ and weight skew 1.0 with 600 panels per point; bars are 95 percent Monte Carlo intervals, the dashed line is the nominal 0.05 and the dotted line the 0.10 failure cutoff. Points where a method returns a verdict on fewer than half the panels are omitted, which removes $C=5$ for the first three methods (their Kish count is below 5 on every panel), and the exact sign-flip test cannot reject at $C=5$ because its smallest attainable $p$ is $2/32$. The repository's \file{figures/supplement/} holds the same figure at every other $\rho$ and for the weight block.}\label{fig:size}
+\end{figure}
+
+\paragraph{Controls.} With Gaussian cluster effects, the $t$ interval, the two-way interval and the wild test stay within three Monte Carlo standard errors of 0.05 at every $C\ge 8$ and every $\rho$, with ranges of 0.037--0.070, 0.025--0.068 and 0.037--0.067. The percentile bootstrap over-rejects even here, at 0.045--0.134 and worst at $C\le 13$, matching the known small-cluster behaviour of the pairs bootstrap \citep{CameronGelbachMiller2008,MacKinnonNielsenWebb2023Guide}.
+
+\paragraph{Shape and scale together.} Table~\ref{tab:failing} counts the failing cells, none of which has a skewness of 2 or less or a scale of $\rho\le 2$. On the main grid failing cells appear only at $\rho=4$ (9 cells), 16 (26) and 94 (28), because at small $\rho$ the cluster means consist mostly of Gaussian row noise and the rare large effects that drive the failure (Section~\ref{sec:why}) are small against it. Including the weight block, 94 cells fail under the primary definition, against 51 and 24 at cutoffs of 0.15 and 0.20 and 61 under the strict version.
+
+\begin{table}[H]\centering\footnotesize
+\caption{Jointly failing cells on the main grid (weight skew 1.0), by $\rho$ and skewness of the cluster effects, out of seven cluster counts per entry; no $C=5$ cell can fail. Source: \file{results/failing_cells.json}.}\label{tab:failing}
+\begin{tabular}{l*{9}{r}r}\toprule
+& \multicolumn{9}{c}{population skewness}&\\\cmidrule(lr){2-10}
+$\rho$ & 0 & 0.5 & 1 & 2 & 4 & 6 & 8 & 11.16 & 414.36 & total\\\midrule
+\tabinput{tables/tab_failing.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Four methods, one failure.} Figure~\ref{fig:size} and Table~\ref{tab:size} show the map at $\rho=94$, where the $t$ interval at $C=8$ rejects 0.053, 0.142, 0.200 and 0.445 at skewness 0, 4, 11.16 and 414.36. Without a date shock the two-way interval should equal $t$, and the largest gap between them is 0.028; the plain Cameron--Gelbach--Miller interval stays within 0.05 of the two-way one.
+
+The wild sign-flip test tracks $t$ closely, reaching 0.43 at its highest, as its symmetry requirement predicts \citep{CanaySantosShaikh2021,DjogbenouMacKinnonNielsen2019}. In this design it gives no protection against the skewed-effect failure.
+
+\paragraph{More clusters.} At skewness 4 the rates fall to about 0.12 at $C=20$ and 0.09--0.10 at $C=50$. At skewness 414.36 all four methods sit between 0.31 and 0.48 at every cluster count from 8 to 50, with $t$ at 0.338 at $C=50$.
+
+Lognormal effects have finite moments of every order, so standard asymptotics still apply as $C$ grows without bound. The result here is that 50 clusters fall far short of that regime, a finite-sample counterpart of the heavy-tail result of \citet{ChiangSasakiWang2025}.
+
+\begin{table}[H]\centering\footnotesize
+\caption{Rejection rate of a true null at $\rho=94$ and weight skew 1.0, 600 panels per cell, with Monte Carlo standard errors of about 0.009 at 0.05, 0.016 at 0.15 and 0.020 at 0.40. Rates are among verdicts for the first three methods and over all panels for the wild test. Source: \file{results/cells.csv}.}\label{tab:size}
+\begin{tabular}{lrrrrr}\toprule
+& percentile & $t$ & two-way & wild & $t$ verdict rate\\\midrule
+\tabinput{tables/tab_size.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Five clusters.} The Kish count cannot exceed $C$ and equals it only when every cluster carries the same weight, an event of probability zero under continuous weights; the largest count observed at $C=5$ was 4.9997. The abstention rule therefore withholds every verdict from methods (i) to (iii), while the exact sign-flip test cannot reject at 5 percent with a smallest $p$-value of $2/32$, leaving no $C=5$ cell able to fail or to be detected.
+
+\paragraph{The weight block.} Of the 31 failing weight-block cells, 21 are at weight skew 1.5, 10 at 2.5 (all at $C=20$ and 50) and none at 3.5. At 3.5 the abstention rule withholds most verdicts, with $t$ returning a verdict on 6, 21 and 34 percent of panels at $C=8$, 13 and 20 and on 55 percent at $C=50$, where two-way returns one on only 37--39 percent. No cell at 3.5 can meet the half-of-panels condition, yet among the verdicts returned the rates stay high ($t$ at 0.38 at $C=50$ and skewness 414.36), so those cells are unscored rather than healthy.
+
+In Gaussian controls under weight skew 1.5 to 3.5 the $t$, two-way and plain CGM intervals run up to about 0.09 among their verdicts (means 0.068, 0.060 and 0.063), while the wild test stays at 0.044--0.057, in line with the unbalanced-cluster results of \citet{MacKinnonWebb2017}.
+
+\subsection{Why the failure is one-sided and persists}\label{sec:why}
+
+Of the 12,726 false rejections by the $t$ interval in failing cells, 99.2 percent come with a negative point estimate, below the true zero, when the cluster effects are skewed to the right. The Edgeworth term predicts that direction \citep{Hall1992book,Hesterberg2015}, and the lognormal factor $e^{\sigma U}$ makes it concrete: half its mean comes from draws with $U>\sigma$ and half its second moment from draws with $U>2\sigma$, since $\mathrm{E}[e^{k\sigma U}\mathbf{1}\{U>k\sigma\}]=\tfrac12\mathrm{E}[e^{k\sigma U}]$ for $k=1,2$.
+
+At $\sigma=2$ (skewness 414) the first event has probability 0.023 per cluster and the second $3.2\times10^{-5}$. A panel of 8 clusters then contains no draw above $\sigma$ with probability 0.83, a panel of 50 with probability 0.32, and a panel of 50 has no draw above $2\sigma$ with probability 0.998. On such a panel the sample mean sits below the population mean while the spread of the cluster means understates the population spread by a wide margin, leaving an interval that is both too narrow and centred too low.
+
+That is the mechanism of \citet{BahadurSavage1956}, in which a component the sample rarely contains moves the mean while leaving the sample statistics almost unchanged. At skewness 4 ($\sigma=0.83$) the same probabilities are 0.20 and 0.048 per cluster, so a few dozen clusters do eventually sample the tail and the rates fall with $C$, whereas at 414 they stay high.
+
+\section{Part 2: whether the panel can warn}\label{sec:part2}
+
+\subsection{Four pre-registered candidates}
+
+Each candidate uses the observed cluster means $m_c$ (the weighted mean of cluster $c$'s rows) and the cluster weights $W_c$, with $d_c=m_c-\bar m$ and $\bar m$ the unweighted mean of the $m_c$.
+\begin{itemize}
+\item \textbf{S1}, the absolute sample skewness $\left|\tfrac1C\sum_c d_c^3\right|/s^3$, with $s$ the standard deviation on $C-1$ degrees of freedom.
+\item \textbf{S2}, $\max_c|d_c|/\operatorname{median}_c|d_c|$.
+\item \textbf{S3}, the share of clusters on the same side of $\bar m$ as the median of the $d_c$, the companion note's ``mass on one side of the median''.
+\item \textbf{S4}, the share of total weight in clusters on the heavy side of the median, taken as above the median when $\bar m$ is at or above it; because weights are drawn independently of effects, Amendment 2 recorded before the run that S4 should have little or no power.
+\end{itemize}
+
+For each candidate and cluster count, the threshold is the smallest value exceeded by at most 5 percent of 25,200 fresh Gaussian-control panels at weight skew 1.0, pooled over the six values of $\rho$ since a panel does not reveal its $\rho$; a verdict is withheld whenever the statistic exceeds it. False-withhold is then measured on the main grid's Gaussian cells, which are separate panels, and detection as the share of panels withheld per failing cell, pooled over the 94 failing cells with a standard error from independent cells.
+
+\subsection{A negative result}
+
+\begin{table}[H]\centering\footnotesize
+\caption{Shape statistics as withholding rules under the primary failure definition (94 failing cells, 63 on the main grid and 31 in the weight block), with the threshold shown at $C=13$ and one threshold per $C$ in use (Appendix Table~\ref{tab:thresholds}). False-withhold is the share of the main grid's 25,200 Gaussian-control panels withheld (standard error about 0.001); detection is the share of panels withheld in failing cells, overall with its standard error and by skewness level, since no cell below skewness 4 fails. The bar is detection of at least 0.80 at a false-withhold rate below 0.10. Source: \file{results/shape_table.json}.}\label{tab:shape}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lrrrrrrrrl}\toprule
+& & & & \multicolumn{5}{c}{detection by skewness} &\\\cmidrule(lr){5-9}
+candidate & thr. & false-w. & detection & 4 & 6 & 8 & 11.16 & 414.36 & bar\\\midrule
+\tabinput{tables/tab_shape.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+No candidate reaches the bar (Table~\ref{tab:shape}), with the best, S1, catching 71.4 percent of panels in failing cells at a false-withhold rate of 4.7 percent. The shortfall survives every failure definition, as S1's detection ranges from 0.714 to 0.743 across the four and the best of the others, S2, reaches at most 0.603 (at the 0.20 cutoff, with 24 failing cells), while on the main grid alone S1 detects 0.695.
+
+Detection rises steeply with the number of clusters (Figure~\ref{fig:part2}a): S1 detects 0.38, 0.55, 0.63, 0.84, 0.93 and 0.98 at $C=8$, 11, 13, 20, 30 and 50, clearing 0.80 from 20 clusters up. That breakdown was not the pre-registered criterion, and it runs against what a practitioner needs, since detection is weakest at $C=8$ where the failure is worst.
+
+Part of the reason is arithmetic. With $C$ points and the standard deviation on $C-1$ degrees of freedom, S1 cannot exceed $(C-2)(C-1)/C^{3/2}$ \citep{Wilkins1944}, which is 1.86 at $C=8$ and 6.65 at $C=50$, so a small panel has no way to display a population skewness of 4 or 414; the calibrated thresholds sit near 1.0 at $C\le 13$ and fall to 0.67 at $C=50$, and S2 and S3 approach 0.9 only at $C=50$.
+
+S4 behaved as predicted. With weights independent of effects it has no power (0.049 on the main grid, equal to its false-withhold rate), and under the weight-1.0 thresholds it withholds 20, 36 and 42 percent of Gaussian panels at weight skew 1.5, 2.5 and 3.5, whereas S1 to S3 transport cleanly (0.044, 0.048 and 0.012 under weight skew).
+
+Because S3 is discrete its 5 percent target cannot be hit, its achieved calibration rates being 0 to 0.037, and its 0.015 false-withhold reflects that discreteness. Pooling thresholds over $\rho$ is an approximation, with 43 of the (cluster count, statistic, $\rho$) combinations outside $0.05\pm0.02$, 34 of them for S3. At $C=50$ the S1 and S2 thresholds over-withhold at $\rho=0.5$ (0.083 and 0.092) and under-withhold at $\rho=94$ (0.025 and 0.027), so in the high-$\rho$ region where failures occur the false-withhold rate runs at or below nominal.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{fig2_part2.pdf}
+\caption{(a) Share of panels withheld in failing cells by cluster count for each pre-registered candidate, with the 0.80 bar dashed. (b) Rejection rate of the $t$ interval in failing cells, pooled over cells, among panels with a $t$ verdict that S1 withholds and that it lets through, with 0.05 dashed. Bars are 95 percent intervals, from independent cells in (a) and binomial in (b), the latter ignoring clustering of panels within cells; sources are \file{results/shape_table.json} and \file{note/tables/mechanism_by_C.json}.}\label{fig:part2}
+\end{figure}
+
+\subsection{Withholding the wrong panels}\label{sec:wrong}
+
+Amendment 2 asked, as a secondary output, for the $t$ rejection rate among the panels a rule lets through. Pooled over the failing cells, the $t$ interval rejects on 16.2 percent of the panels S1 withholds (7,756 of 47,809) and on 30.0 percent of the panels it lets through (4,970 of 16,573). Screening therefore raises the rate among reported verdicts from 19.8 percent, its value over all panels with a $t$ verdict, to 30.0 percent.
+
+S1 withholds 74.3 percent of those panels but only 60.9 percent of the false rejections, doing worse than a random withholding of the same share. The pattern holds at every cluster count (Figure~\ref{fig:part2}b) and for S2 and S3, at 16 and 15 percent on withheld panels against 24 and 25 percent on panels let through. These rates pool panels, so a weight-block cell of 1,800 replications counts three times as much as one of 600, whereas detection rates are unweighted means over cells as fixed before the run.
+
+Section~\ref{sec:why} supplies the reason. Under right-skewed effects a false rejection happens on a panel that drew none of the rare large clusters, whose cluster means are then close to symmetric and whose interval is too narrow, while the panels that look skewed are those that did draw a large cluster and have intervals wide enough to cover it. A screen on the shape of the cluster means thus removes the panels where the methods do comparatively well and keeps those where they fail.
+
+In this design, withholding on shape leaves the reported verdicts less reliable than reporting all of them. The same result is known for raw data, where passing a normality pre-test raises the type I error of the one-sample $t$ test under skewed populations \citep{SchucanyNg2006,RochonKieser2011}, and it is one case of the general point that inference after a data-dependent choice departs from its nominal level \citep{LeebPotscher2005}; \citet{Hesterberg2015} describes the same sampling mechanism for a single mean.
+
+\subsection{Exploratory: influence diagnostics}\label{sec:influence}
+
+The literature's standard outcome-based warnings are influence measures. \citet{MacKinnonNielsenWebb2023Summclust,MacKinnonNielsenWebb2023Guide} recommend inspecting the leave-one-cluster-out estimates for a cluster that moves the estimate a lot, and the failure in \citet{ChiangSasakiWang2025} turns on whether the largest cluster score dominates the sum of squared scores.
+
+Neither was among the pre-registered candidates, so both were defined in Amendment 3 after the results and calibrated by the same rule. With $b=\sum_c W_cm_c/\sum_c W_c$ and scores $s_c=W_c(m_c-b)$,
+\begin{equation}
+\text{E1a}=\frac{\max_c s_c^2}{\sum_c s_c^2},\qquad
+\text{E1b}=\frac{\max_c|b_{(-c)}-b|}{\sqrt{\sum_c s_c^2}\,\big/\sum_c W_c},
+\end{equation}
+where $b_{(-c)}$ is the weighted mean without cluster $c$ and the denominator of E1b is the cluster-robust standard error of $b$ without a small-sample factor. Since $b_{(-c)}-b=-s_c/(\sum_k W_k-W_c)$, E1b is the largest $|s_c|$ scaled by a weight factor, roughly the square root of E1a, making the two close relatives.
+
+\begin{table}[H]\centering\footnotesize
+\caption{S1 next to the two exploratory influence screens of Amendment 3, in failing cells under the primary definition. Panels withheld and false rejections withheld are shares of panels with a $t$ verdict and of the $t$ interval's 12,726 false rejections on them; the last two columns give the $t$ rejection rate among withheld panels and among panels let through. Source: \file{results/exploratory_influence.json}.}\label{tab:screens}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrr}\toprule
+& false- & & panels & false rej. & \multicolumn{2}{c}{$t$ rate among}\\\cmidrule(lr){6-7}
+screen & withhold & detection & withheld & withheld & withheld & let through\\\midrule
+\tabinput{tables/tab_screens.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+Both influence screens detect less than S1 (0.41 and 0.36) and withhold the wrong panels in the same way (Table~\ref{tab:screens}), each removing about 40 percent of panels but only 25 percent of the false rejections. They are built to catch a cluster that dominates the estimate, whereas the danger here is a panel in which no cluster dominates because the dominant one was never drawn. Both were chosen after the results, so they count only as a check on that explanation.
+
+\section{Scope of the results}\label{sec:limits}
+
+\paragraph{Shown.} On these designs the four standard methods fail together under strongly right-skewed cluster effects of large size, by similar amounts and in the same direction, with neither two-way clustering nor the wild sign-flip test protecting against it and 50 clusters not enough to repair the most skewed case. A withholding rule on the shape of the observed cluster means, calibrated to a 5 percent false-withhold rate, falls short of 80 percent detection and lets through panels that are worse than those it withholds. Existing theory predicts the failure; what this note adds is its size across the grid and the measured performance of the screens.
+
+\paragraph{Not shown.} Everything here is synthetic and comes from one family of designs, with centred lognormal cluster effects skewed to the right only, row weights independent of the effects, no shock common to a date and one panel size of 12 dates by 12 rows. Effects correlated with weights, left skew, other tail shapes, date shocks and larger panels are untested; with weights correlated to effects in particular, S4 and the influence statistics could behave quite differently. The scale $\rho$ is nominal, and $\rho=94$ matches the companion note's 42-percent cell in cluster-effect standard deviation only.
+
+Rates are among verdicts for three methods and over all panels for the wild test, so verdict rates need reading alongside them, above all in the weight block, where the zero count of failing cells at weight skew 3.5 reflects cells that could not be scored; five clusters fall outside both parts by construction.
+
+Four candidates were compared and two more examined after the results, which gives the best candidate's numbers a selection effect that does not matter here because the bar is missed. The finding that the screen withholds the wrong panels was not part of the pre-registered headline, and its explanation is an interpretation supported by the tail calculation of Section~\ref{sec:why} without a separate test.
+
+\paragraph{For a reported interval.} An analyst with a few dozen clusters whose effects may be strongly right-skewed gains nothing from a second method agreeing, since these four agree when they fail, and the panel's own shape is no guide to when to stop, since the dangerous panels look calm. Alternatives that correct for skewness were not tested here, among them the skewness-adjusted $t$ of \citet{Johnson1978}, a skewness-based critical value for few clusters \citep{GafarovUra2026} and a pre-test of the moment conditions themselves \citep{SasakiWang2023}.
+
+Prior knowledge about the cross-sectional distribution of effects is the other alternative, and in finance that distribution is often right-skewed with a few units carrying the total \citep{Bessembinder2018,IbragimovIbragimovWalden2015}. Comparing these approaches with withholding on the same designs is the natural next step.
+
+\section{Reproducibility}\label{sec:repro}
+
+The code, the decision record with its hashes, the per-cell results and the per-replication arrays are in the repository named in the first footnote. Every replication is seeded with \texttt{SeedSequence([20, cell, rep])} and every calibration panel with \texttt{SeedSequence([10000, C, rho\_index, rep])}, so results do not depend on how the run is split across processes. From the repository root:
+
+\begin{small}\begin{verbatim}
+python src/sweep.py grid && python src/sweep.py run --workers 28
+python src/sweep.py calibrate && python src/sweep.py gather
+python src/analyse.py                    # Part 2 tables
+python src/exploratory_influence.py      # Amendment 3
+python note/make_note_assets.py          # figures and tables of this note
+python note/text_numbers.py              # numbers quoted in the text
+\end{verbatim}\end{small}
+
+The sweep took about an hour and a half on 28 processes, most of it in the 20-cluster cells where the exact test enumerates $2^{20}$ sign vectors per replication, and every later step reads only the stored results.
+
+\appendix
+\section{Thresholds}
+
+\begin{table}[H]\centering\footnotesize
+\caption{Withholding thresholds per cluster count, calibrated to 5 percent false-withhold on 3,600 Gaussian panels per $C$ pooled over $\rho$; a verdict is withheld when the statistic exceeds the threshold. Source: \file{results/thresholds.json}.}\label{tab:thresholds}
+\begin{tabular}{l*{7}{r}}\toprule
+candidate & $C=5$ & 8 & 11 & 13 & 20 & 30 & 50\\\midrule
+\tabinput{tables/tab_thresholds.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

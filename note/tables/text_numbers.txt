@@ -1,0 +1,27 @@
+1. Lognormal X = exp(sigma Z). Half of E[X] comes from Z > sigma; half of E[X^2] from Z > 2 sigma.
+  skew    0.5: sigma 0.1641  P(Z>sigma) 0.4348  P(Z>2sigma) 3.71e-01  C=8: none above sigma 0.010, none above 2sigma 0.0244  C=20: none above sigma 0.000, none above 2sigma 0.0001  C=50: none above sigma 0.000, none above 2sigma 0.0000
+  skew      1: sigma 0.3143  P(Z>sigma) 0.3767  P(Z>2sigma) 2.65e-01  C=8: none above sigma 0.023, none above 2sigma 0.0853  C=20: none above sigma 0.000, none above 2sigma 0.0021  C=50: none above sigma 0.000, none above 2sigma 0.0000
+  skew      2: sigma 0.5514  P(Z>sigma) 0.2907  P(Z>2sigma) 1.35e-01  C=8: none above sigma 0.064, none above 2sigma 0.3132  C=20: none above sigma 0.001, none above 2sigma 0.0549  C=50: none above sigma 0.000, none above 2sigma 0.0007
+  skew      4: sigma 0.8326  P(Z>sigma) 0.2025  P(Z>2sigma) 4.79e-02  C=8: none above sigma 0.164, none above 2sigma 0.6750  C=20: none above sigma 0.011, none above 2sigma 0.3743  C=50: none above sigma 0.000, none above 2sigma 0.0857
+  skew      6: sigma 0.9889  P(Z>sigma) 0.1614  P(Z>2sigma) 2.40e-02  C=8: none above sigma 0.245, none above 2sigma 0.8235  C=20: none above sigma 0.030, none above 2sigma 0.6154  C=50: none above sigma 0.000, none above 2sigma 0.2971
+  skew      8: sigma 1.0911  P(Z>sigma) 0.1376  P(Z>2sigma) 1.46e-02  C=8: none above sigma 0.306, none above 2sigma 0.8894  C=20: none above sigma 0.052, none above 2sigma 0.7459  C=50: none above sigma 0.001, none above 2sigma 0.4805
+  skew  11.16: sigma 1.2000  P(Z>sigma) 0.1151  P(Z>2sigma) 8.20e-03  C=8: none above sigma 0.376, none above 2sigma 0.9363  C=20: none above sigma 0.087, none above 2sigma 0.8482  C=50: none above sigma 0.002, none above 2sigma 0.6626
+  skew 414.36: sigma 2.0000  P(Z>sigma) 0.0228  P(Z>2sigma) 3.17e-05  C=8: none above sigma 0.832, none above 2sigma 0.9997  C=20: none above sigma 0.631, none above 2sigma 0.9994  C=50: none above sigma 0.316, none above 2sigma 0.9984
+2. Largest attainable |S1| with sd at ddof=1: (C-2)(C-1)/C^1.5, versus the C threshold
+  C=5: max 1.073  threshold 0.884
+  C=8: max 1.856  threshold 1.013
+  C=11: max 2.467  threshold 0.996
+  C=13: max 2.816  threshold 0.982
+  C=20: max 3.824  threshold 0.889
+  C=30: max 4.942  threshold 0.814
+  C=50: max 6.652  threshold 0.673
+3. Failing cells, t verdict panels, S1 screen (pooled)
+  panels with a t verdict 64382, withheld 47809 (0.743); false rejections 12726, on withheld panels 7756 (0.609); t rate before screen 0.198, after 0.300
+  e1a_max_score_share: withheld share of t-verdict panels 0.437; share of false rejections on withheld panels 0.248 (3162 of 12726)
+  e1b_max_loo_shift: withheld share of t-verdict panels 0.402; share of false rejections on withheld panels 0.248 (3159 of 12726)
+4. Total replications
+   418800 over 474 cells
+  Gaussian control C>=8, t: range 0.037-0.070, max |rate-0.05| in null SEs 2.25
+  Gaussian control C>=8, wild: range 0.037-0.067, max |rate-0.05| in null SEs 1.87
+  Gaussian control C>=8, two_way: range 0.025-0.068, max |rate-0.05| in null SEs 2.81
+  Gaussian control C>=8, percentile: range 0.045-0.134, max |rate-0.05| in null SEs 9.40

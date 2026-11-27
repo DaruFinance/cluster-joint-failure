@@ -3,6 +3,7 @@
     python note/make_note_assets.py
 
 Reads results/cells.json, results/shape_table.json, results/failing_cells.json,
+results/exploratory_influence.json (Amendment 3, for tab_screens.tex only),
 results/thresholds.json and results/reps/*.npz. Writes note/figs/*.pdf and
 note/tables/*.tex. Nothing here is simulated; every number comes from the files.
 """
@@ -179,13 +180,35 @@ def tab_shape(shape, thr):
         by = d["by"]["skew_label"]
         sk = " & ".join(f3(by[k]["detection"]) for k in ["4", "6", "8", "11.16", "414.36"])
         th = f"{thr['thresholds']['13'][s]['threshold']:.2f}"
-        lines.append(f"{names[s]} & {th} & {fw[s]['main']['rate']:.3f} & {d['detection']:.3f} & {sk}\\\\")
+        bar = "yes" if d["meets_spec_bar"] else "no"
+        lines.append(f"{names[s]} & {th} & {fw[s]['main']['rate']:.3f} & {d['detection']:.3f} ({d['detection_se']:.3f}) & {sk} & {bar}\\\\")
     (TAB / "tab_shape.tex").write_text("\n".join(lines) + "\n")
     lines = []
     for s in core.STATS:
         lines.append(f"{names[s]} & " + " & ".join(f"{thr['thresholds'][str(C)][s]['threshold']:.3f}"
                                                   for C in core.CS) + r"\\")
     (TAB / "tab_thresholds.tex").write_text("\n".join(lines) + "\n")
+
+
+def tab_screens(shape, mech):
+    """S1 (pre-registered) next to the two exploratory influence screens (Amendment 3)."""
+    ex = json.loads((RES / "exploratory_influence.json").read_text())
+    d1 = shape["detection"]["primary_0.10"]["s1_abs_skew"]
+    wn = sum(m["wh_n"] for m in mech.values()); wk = sum(m["wh_k"] for m in mech.values())
+    ln = sum(m["lt_n"] for m in mech.values()); lk = sum(m["lt_k"] for m in mech.values())
+    rows = [(r"S1 $|$sample skewness$|$ (pre-registered)", shape["false_withhold"]["s1_abs_skew"]["main"]["rate"],
+             d1["detection"], wn, wk, ln, lk)]
+    for s, name in (("e1a_max_score_share", "E1a largest score share"),
+                    ("e1b_max_loo_shift", "E1b largest leave-one-out shift")):
+        o = ex[s]
+        wn_, ln_ = o["n_withheld_with_t_verdict"], o["n_let_through_with_t_verdict"]
+        rows.append((name, o["false_withhold_main"], o["detection"], wn_, round(o["t_rate_withheld"] * wn_),
+                     ln_, round(o["t_rate_let_through"] * ln_)))
+    lines = []
+    for name, fwr, det, wn_, wk_, ln_, lk_ in rows:
+        n, k = wn_ + ln_, wk_ + lk_
+        lines.append(f"{name} & {fwr:.3f} & {det:.3f} & {wn_ / n:.3f} & {wk_ / k:.3f} & {wk_ / wn_:.3f} & {lk_ / ln_:.3f}\\\\")
+    (TAB / "tab_screens.tex").write_text("\n".join(lines) + "\n")
 
 
 def main():
@@ -198,6 +221,7 @@ def main():
     tab_size(cells)
     tab_failing(cells, failing)
     tab_shape(shape, thr)
+    tab_screens(shape, mech)
     tot = {k: sum(m[k] for m in mech.values()) for k in ("wh_n", "wh_k", "lt_n", "lt_k")}
     print("mechanism pooled:", tot, tot["wh_k"] / tot["wh_n"], tot["lt_k"] / tot["lt_n"])
     for C, m in mech.items():
