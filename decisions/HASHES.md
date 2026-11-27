@@ -4,3 +4,4 @@
 |---|---|---|---|
 | 2026-11-24 17:47 | decisions/amendment_2.md | 9b687722bde24f272555a43d03f2468af559323e4f379576d089dc464afd659d | grid, seeds, estimators, failure cutoff, shape statistics, calibration, figure; before any sweep cell |
 | 2026-11-24 17:53 | decisions/amendment_2a.md | d83c1c087329061e7ec5f5d75f56fb3102f823641be95c701ada18a9bdfd1f39 | provenance, stored per-rep arrays, caption wording; before any sweep cell |
+| 2026-11-27 16:48 | decisions/amendment_3.md | 703952a51e5bfd446823382c7f1f045ae1b9e34cde1e59ffacf9ccea40ad43e1 | exploratory influence statistics E1a/E1b (after results, labelled exploratory); before they are computed |
