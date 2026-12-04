@@ -136,49 +136,41 @@ def fig_heatmap():
     plt.close(fig)
 
 
-LABEL = {"wild_webb": "$t$, CR1, CR2-BM, Wild Webb", "wild_mammen": "Wild, Mammen", "pct_t": "Percentile-$t$",
-         "johnson": "Johnson, unweighted", "johnson_w": "Johnson, weighted"}
-OFF = {"wild_webb": (-40, 8), "wild_mammen": (-28, 7), "pct_t": (5, -3), "johnson": (5, -9), "johnson_w": (5, 2)}
-
-
 def fig_repair():
+    """One path per method through the cluster counts, skewness 4 to 11.16: mean null rate against mean power at -3s."""
     t3 = json.loads((RES / "amendment4" / "t3.json").read_text())["cells"]
     x1 = {r["cell_id"]: r for r in json.loads((RES / "amendment5" / "x1.json").read_text())["cells"]}
     fc = set(json.loads((RES / "failing_cells.json").read_text())["primary_0.10"])
-    F = [dict(r, **x1[r["cell_id"]]) for r in t3 if r["cell_id"] in fc]
-    names = [("note_t", "$t$ (Section 3)"), ("cr1_g1", "CR1"), ("cr2_bm", "CR2-BM"), ("wild_webb", "Wild, Webb"),
-             ("wild_mammen", "Wild, Mammen"), ("pct_t", "Percentile-$t$"), ("johnson", "Johnson, unweighted"),
-             ("johnson_w", "Johnson, weighted")]
-    fig, ax = plt.subplots(figsize=(5.2, 3.6))
+    F = [dict(r, **x1[r["cell_id"]]) for r in t3 if r["cell_id"] in fc and r["skew_label"] != "414.36"]
+    names = [("note_t", "$t$ (CR1, CR2-BM and Webb lie close to it)", "0.45"), ("wild_mammen", "Wild, Mammen", "#1f77b4"),
+             ("pct_t", "Percentile-$t$", "#ff7f0e"), ("johnson", "Johnson, unweighted", "#2ca02c"),
+             ("johnson_w", "Johnson, weighted", "#9467bd")]
+    Cs = sorted({r["C"] for r in F})
+    fig, ax = plt.subplots(figsize=(5.6, 3.9))
     ax.add_patch(Rectangle((0, 0.5), 0.10, 0.52, color="#2ca02c", alpha=0.08, lw=0))
     ax.axvline(0.10, color="k", lw=0.8, ls="--")
     ax.axhline(0.50, color="k", lw=0.8, ls="--")
-    for k, name in names:
-        pts = []
-        for grp in (lambda r: r["skew_label"] != "414.36", lambda r: r["skew_label"] == "414.36"):
-            rs = [r for r in F if grp(r) and r.get(f"{k}_null") is not None and r.get(f"{k}_minus") is not None]
-            pts.append((np.mean([r[f"{k}_null"] for r in rs]), np.mean([r[f"{k}_minus"] for r in rs])))
-        (x0, y0), (x1_, y1) = pts
-        ax.plot([x0, x1_], [y0, y1], color="0.6", lw=0.6, zorder=1)
-        ax.plot(x0, y0, "o", color="k", ms=4, zorder=2)
-        ax.plot(x1_, y1, "o", mfc="white", mec="k", ms=4, zorder=2)
-        if k in LABEL:
-            ax.annotate(LABEL[k], (x0, y0), xytext=OFF[k], textcoords="offset points", fontsize=7)
-    ax.plot([], [], "o", color="k", ms=4, label="skewness 4 to 11.16 (70 cells)")
-    ax.plot([], [], "o", mfc="white", mec="k", ms=4, label="skewness 414.36 (24 cells)")
-    ax.legend(loc="lower right", frameon=False)
-    ax.set_xlim(0, 0.38)
-    ax.set_ylim(0.3, 1.0)
+    for k, name, col in names:
+        xs, ys = [], []
+        for C in Cs:
+            rs = [r for r in F if r["C"] == C and r.get(f"{k}_null") is not None and r.get(f"{k}_minus") is not None]
+            xs.append(np.mean([r[f"{k}_null"] for r in rs]))
+            ys.append(np.mean([r[f"{k}_minus"] for r in rs]))
+        ax.plot(xs, ys, "-o", color=col, ms=3.5, lw=1.0, label=name)
+        for C, x, y in zip(Cs, xs, ys):
+            if C in (8, 50):
+                ax.annotate(f"{C}", (x, y), xytext=(3, -8 if C == 8 else 3), textcoords="offset points", fontsize=6.5, color=col)
+        print(k, [(C, round(x, 3), round(y, 3)) for C, x, y in zip(Cs, xs, ys)])
+    ax.legend(loc="lower right", frameon=False, fontsize=7)
+    ax.set_xlim(-0.005, 0.25)
+    ax.set_ylim(-0.03, 1.0)
     ax.set_xlabel("mean rejection rate of a true null")
     ax.set_ylabel("mean power against $-3s$ (opposite the tail)")
-    ax.text(0.005, 0.985, "repair region", fontsize=7, color="#2ca02c", va="top")
+    ax.text(0.003, 0.985, "repair region", fontsize=7, color="#2ca02c", va="top")
     ax.grid(alpha=0.2, lw=0.5)
     fig.tight_layout()
     fig.savefig(FIG / "fig4_repair.pdf")
     plt.close(fig)
-    for k, name in names:
-        print(k, [round(float(np.mean([r[f'{k}_{a}'] for r in F if g(r) and r.get(f'{k}_{a}') is not None])), 3)
-                  for g in (lambda r: r["skew_label"] != "414.36", lambda r: r["skew_label"] == "414.36") for a in ("null", "minus")])
 
 
 if __name__ == "__main__":
