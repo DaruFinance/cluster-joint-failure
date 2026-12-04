@@ -23,7 +23,10 @@ python src/amendment4.py t3 --workers 24  # Amendment 4: six alternative methods
 python src/amendment4.py t5 --workers 24  # Amendment 4: regression slope (~1.5 min)
 python src/precision.py --workers 24      # 2,400-replication extension (~2.3 CPU-hours)
 python src/anchor.py                      # real-panel anchor
-python note/make_note_assets.py && python note/make_a4_assets.py
+python src/amendment5.py x1 --workers 24  # Amendment 5: weighted Johnson, stricter power bars
+python src/amendment5.py x2               # Amendment 5: slope split by treated tail draws
+python src/amendment5.py x3               # Amendment 5: fill-count subsets (~2 min)
+python note/make_note_assets.py && python note/make_a4_assets.py && python note/make_a5_assets.py
 ```
 Every replication is seeded with `SeedSequence([20, cell_id, rep])` and every calibration panel with `SeedSequence([10000, C, rho_index, rep])`, so the results do not depend on the worker count. The path to a checkout of `crypto-adverse-selection` is set by the `CAS_REPO` environment variable.
 
@@ -78,7 +81,14 @@ Spec `decisions/amendment_4.md`, proof `decisions/timestamps/`, code `src/amendm
 
 ### Descriptive additions (not hashed)
 - **Precision (`src/precision.py`, `results/precision/`).** 290 cells with any joint-method rate in [0.07, 0.15] extended to 2,400 replications (500,400 new); percentile recomputed with 999 resamples everywhere. Every recomputed verdict matched all 418,800 stored replications. The failing set stays at 94 cells (4 out, 4 in, all near 0.10); the 999-resample percentile moves rates by -0.003 on average, at most 0.020.
-- **Real-panel anchor (`src/anchor.py`, `results/anchor.json`).** The three per-symbol markout panels of `crypto-adverse-selection` sit at rho 0.67-2.9 with |sample skewness| <= 1.14 (a lower bound); the fitted lognormal sigma is 0.04-0.41 but its 95% interval reaches 6.3 and 15 for two panels, so shape is not identified at 13-20 clusters.
+- **Real-panel anchor (`src/anchor.py`, `results/anchor.json`).** rho is now effect SD over the sampling SD of a cluster mean (the earlier sqrt(12) x effect SD / row noise ignored that real clusters hold 79-319 rows and understated rho 1.6-3.3x; kept as `rho_row_scale`). The three markout panels sit at rho 7.8 / 7.0 / 1.1 with |sample skewness| <= 1.14 (a lower bound), so their shape is undetermined. Daily fill counts across 48 markets (venue x symbol) sit at rho 16.7 with lognormal sigma 1.90 (95% interval 1.59-2.12), inside the failing region.
+- **Proposition (note Section 5).** P(no draw above sigma) = Phi(sigma)^C; on that event the mean is mu / (2 Phi(sigma)) < mu, and t / sqrt(C) converges to a negative kappa. The noncentral-t prediction of the no-draw rejection rate is within 0.03-0.11 of the simulation at skewness 4 and 11.16 and off by up to 0.30 at 414.36.
+
+### Amendment 5 (4 Dec 2026, evening; exploratory, locked, pushed and OpenTimestamped before any of it was computed)
+Spec `decisions/amendment_5.md`, code `src/amendment5.py`, results `results/amendment5/`.
+- **X1, Johnson like for like and stricter power bars.** Johnson's t on the weighted mean (CR1 SE) repairs 30 of 70 cells at skewness 4-11.16 (31 with abstention) against 52 unweighted, with Gaussian size up to 0.087. With power required in the weaker direction (-3s), Johnson repairs at most 8 at the 0.50 bar and at most 1 at 0.60; percentile-t keeps 35 at 0.50 and 0 at 0.70; Mammen wild keeps 22 / 19 / 14 at 0.50 / 0.60 / 0.70. No method repairs any cell at 414.36 except Johnson (at most 4).
+- **X2, slope with a fifth treated.** Panels whose treated group drew a tail cluster almost never reject (0-0.072; the CR1 SE is 1.8-11.5x larger); panels whose treated group drew none reject at 0.07-0.38 with negative sign. Skewness lowers the average by moving panels into the first group. The expectation held only in part: at 414.36 neither group holds a tail cluster in 29-83% of panels and their low rate is unexplained.
+- **X3, real panel.** On 2,000 random subsets of C of the 48 fill-count markets, testing the full-panel mean: t rejects 0.149 / 0.110 / 0.059 at C = 8 / 13 / 20 (all below the truth); percentile 0.274 / 0.142 / 0.072; S1 withholds 33 / 65 / 90% of subsets, and t rejects 3 / 2 / 2% of withheld against 21 / 28 / 40% of let-through subsets. Percentile-t (0.099 at C = 8) and weighted Johnson (0.049) hold 10%. Subsets of a finite population of 48 vary less than independent draws, which is part of why the rates fall with C.
 
 ## What these results do not show
 - Everything is synthetic: one DGP family (centred lognormal effects, right skew only, independent row-level weights, no date shock), at one panel size (12 x 12). Effects correlated with weights, left skew, date shocks and other panel sizes are untested.

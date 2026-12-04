@@ -169,12 +169,10 @@ def t5():
 def anchor():
     d = json.loads((RES / "anchor.json").read_text())
     lines = []
-    for v in ("bybit_perp", "binance_um", "hyperliquid"):
+    for v in ("bybit_perp", "binance_um", "hyperliquid", "fills"):
         a = d[v]
-        lo, hi = a["lognormal_sigma_ci95"]
-        hi_s = f"{hi:.2f}" if hi < 10 else f"{hi:.1f}"
-        lines.append(f"{a['venue']} & {a['coins']} & {a['kish_coins']:.1f} & {a['rho']:.2f} & {a['sample_skewness']:+.2f} & "
-                     f"{a['skewness_cap_at_C']:.2f} & {a['lognormal_sigma']:.2f} [{lo:.2f}, {hi_s}]\\\\")
+        lines.append(f"{a['venue']} & {a['coins']} & {a['kish_coins']:.1f} & {a['rho']:.1f} & {a['sample_skewness']:+.2f} & "
+                     f"{a['skewness_cap_at_C']:.2f} & {a['lognormal_sigma']:.2f} & {a['implied_skewness']:+.1f}\\\\")
         say("anchor", json.dumps(a))
     (TAB / "tab_anchor.tex").write_text("\n".join(lines) + "\n")
 
@@ -185,11 +183,14 @@ def failing_marked():
     ids = set(json.loads((RES / "failing_cells.json").read_text())["primary_0.10"])
     an = json.loads((RES / "anchor.json").read_text())
     marks = {}
-    for v, sym in (("bybit_perp", "a"), ("binance_um", "b"), ("hyperliquid", "c")):
+    for v, sym in (("bybit_perp", "a"), ("binance_um", "b"), ("hyperliquid", "c"), ("fills", "d")):
         rho = an[v]["rho"]
         row = min(core.RHOS, key=lambda r: abs(math.log(r / rho)))
-        sk = abs(an[v]["sample_skewness"])
-        col = min([lab for lab, _, _ in core.SKEWS[:5]], key=lambda lab: abs(float(lab) - sk))
+        if v == "fills":  # shape identified at 48 clusters: nearest fitted lognormal sigma
+            col = min([(lab, sg) for lab, _, sg in core.SKEWS[1:]], key=lambda x: abs(x[1] - an[v]["lognormal_sigma"]))[0]
+        else:  # |sample skewness|, a lower bound
+            sk = abs(an[v]["sample_skewness"])
+            col = min([lab for lab, _, _ in core.SKEWS[:5]], key=lambda lab: abs(float(lab) - sk))
         marks.setdefault((row, col), []).append(sym)
     main = [c for c in cells if c["block"] == "main"]
     skews = [lab for lab, _, _ in core.SKEWS]

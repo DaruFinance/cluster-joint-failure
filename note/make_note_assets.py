@@ -49,8 +49,8 @@ def fig_size_map(cells):
     labels = [lab for lab, _, _ in core.SKEWS]
     cmap = plt.get_cmap("viridis")
     cols = {v: cmap(i / (len(labels) - 1)) for i, v in enumerate(labels)}
-    fig, axes = plt.subplots(2, 2, figsize=(6.3, 5.4), sharex=True, sharey=True)
-    for ax, (est, name) in zip(axes.flat, METHODS):
+    fig, axes = plt.subplots(1, 3, figsize=(6.6, 3.3), sharex=True, sharey=True)
+    for ax, (est, name) in zip(axes.flat, [m for m in METHODS if m[0] != "two_way"]):
         for v in labels:
             rows = sorted([c for c in cc if c["skew_label"] == v], key=lambda c: c["C"])
             xs, ys, es = [], [], []
@@ -72,16 +72,15 @@ def fig_size_map(cells):
         ax.minorticks_off()
         ax.set_ylim(0, 0.52)
         ax.grid(alpha=0.2, lw=0.5)
-    axes[1, 1].annotate("$C=5$: cannot\nreject (min $p=2/32$)", xy=(5, 0.0), xytext=(5.25, 0.27),
+    axes[2].annotate("$C=5$: cannot\nreject (min $p=2/32$)", xy=(5, 0.0), xytext=(5.25, 0.27),
                         fontsize=7, ha="left", arrowprops=dict(arrowstyle="->", lw=0.5))
-    for ax in axes[1]:
+    for ax in axes:
         ax.set_xlabel("clusters $C$ (log scale)")
-    for ax in axes[:, 0]:
-        ax.set_ylabel("rejection rate of a true null")
-    h, lab = axes[0, 0].get_legend_handles_labels()
+    axes[0].set_ylabel("rejection rate of a true null")
+    h, lab = axes[0].get_legend_handles_labels()
     fig.legend(h, lab, loc="lower center", ncol=9, frameon=False, title="population skewness of the cluster effects",
                title_fontsize=8, handlelength=1.2, columnspacing=0.9)
-    fig.tight_layout(rect=(0, 0.08, 1, 1))
+    fig.tight_layout(rect=(0, 0.13, 1, 1))
     FIG.mkdir(parents=True, exist_ok=True)
     fig.savefig(FIG / "fig1_size_map_rho94.pdf")
     plt.close(fig)
@@ -150,10 +149,10 @@ def tab_size(cells):
     cc = {(c["skew_label"], c["C"]): c for c in cells if c["block"] == "main" and c["rho"] == 94.0}
     lines = []
     for sk in ["0", "4", "11.16", "414.36"]:
-        lines.append(r"\multicolumn{6}{l}{\emph{population skewness " + sk + r"}}\\")
+        lines.append(r"\multicolumn{5}{l}{\emph{population skewness " + sk + r"}}\\")
         for C in [8, 13, 20, 50]:
             c = cc[(sk, C)]
-            vals = " & ".join(f"{c[f'{e}_rate']:.3f}" for e, _ in METHODS)
+            vals = " & ".join(f"{c[f'{e}_rate']:.3f}" for e, _ in METHODS if e != "two_way")
             lines.append(f"\\quad $C={C}$ & {vals} & {c['t_verdict_rate']:.2f}\\\\")
     (TAB / "tab_size.tex").write_text("\n".join(lines) + "\n")
 
