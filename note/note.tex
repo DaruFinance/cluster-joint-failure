@@ -32,7 +32,7 @@ Makes the Reported Verdicts Worse}}
 
 \smallskip\noindent The setting is a size map over 474 designs that vary the number of clusters, the skewness of the cluster effects and their size against within-cluster noise. The percentile cluster bootstrap, the $t$ interval on the Kish effective count and the wild cluster sign-flip test fail together where the skewness is 4 or more and the effects are large, and at skewness 414 they still reject a true null 33 to 36 percent of the time with 50 clusters. The best of four pre-specified shape statistics flags 71 percent of panels from failing designs at a 4.7 percent false-withhold rate, short of an 80 percent bar.
 
-\smallskip\noindent Johnson's skewness-adjusted $t$ brings the null rate to 0.10 or below in 52 of 70 failing designs at skewness 4 to 11 but in only 4 of 24 at skewness 414, and no other method tested does as well. For a slope on a binary cluster-level treatment the failure largely cancels, and with few treated clusters the over-rejection already present under Gaussian effects does not grow with skewness.
+\smallskip\noindent Johnson's skewness-adjusted $t$ repairs 52 of 70 failing designs at skewness 4 to 11 (null rate at most 0.10 with adequate power) but only 4 of 24 at skewness 414, where no other method tested repairs any. For a slope on a binary cluster-level treatment the failure largely cancels, and with few treated clusters the over-rejection already present under Gaussian effects does not grow with skewness.
 
 \smallskip\noindent\textbf{Keywords:} cluster-robust inference, wild cluster bootstrap, few clusters, skewness, effective number of clusters, pre-testing, abstention, Monte Carlo.
 
@@ -53,7 +53,7 @@ The question itself comes from an earlier analysis by the first author \citep{ga
 
 Most of the mechanism has been described before. A $t$ statistic computed from a right-skewed population is itself skewed the opposite way, which makes its errors one-sided \citep{Hall1992book} and motivated the skewness-corrected $t$ tests of \citet{Johnson1978} and \citet{Chen1995}; the percentile bootstrap is only first-order accurate \citep{Hall1988}. Rademacher sign flips impose symmetry and carry no skewness correction \citep{Liu1988,Mammen1993,DavidsonFlachaire2008,DjogbenouMacKinnonNielsen2019}, and the theory behind sign-flip and wild bootstrap tests with few clusters assumes approximately symmetric or homogeneous cluster-level estimates \citep{CanayRomanoShaikh2017,CanaySantosShaikh2021}.
 
-Over any family rich enough to contain rarely sampled contaminations that move the mean anywhere, no level-$\alpha$ test of a mean has power above $\alpha$ against any alternative \citep{BahadurSavage1956}; in most nonparametric families the size of the $t$ test is one at every sample size \citep{Romano2004}. \citet{ChiangSasakiWang2025} show that the cluster-robust $t$ test, the pairs cluster bootstrap and the Rademacher wild cluster bootstrap fail together under heavy-tailed cluster scores and that more clusters do not repair them. Surveys of inference with few clusters are \citet{CameronMiller2015} and \citet{MacKinnonNielsenWebb2023Guide}, which cover these and related results.
+Over any family rich enough to contain rarely sampled contaminations that move the mean anywhere, no level-$\alpha$ test of a mean has power above $\alpha$ against any alternative \citep{BahadurSavage1956}; in most nonparametric families the size of the $t$ test is one at every sample size \citep{Romano2004}. \citet{ChiangSasakiWang2025} show that the cluster-robust $t$ test, the pairs cluster bootstrap and the Rademacher wild cluster bootstrap fail together under heavy-tailed (infinite-variance) cluster scores and that more clusters do not repair them. Surveys of inference with few clusters are \citet{CameronMiller2015} and \citet{MacKinnonNielsenWebb2023Guide}, which cover these and related results.
 
 On the diagnostic side the standard warnings are the effective number of clusters \citep{CarterSchnepelSteigerwald2017,LeeSteigerwald2018} and the leverage and leave-one-cluster-out checks of \citet{MacKinnonNielsenWebb2023Summclust,MacKinnonNielsenWebb2023Guide}. Cochran's rule \citep[][p.~41]{Cochran1977}, formalised by \citet{SugdenSmithJones2000}, ties the adequacy of a normal interval for a mean to the population skewness \citep[see also][]{BoosHughesOliver2000}.
 
@@ -107,7 +107,7 @@ Nine skewness levels $\{0, 0.5, 1, 2, 4, 6, 8, 11.16, 414.36\}$, six scales $\rh
 
 A cell \emph{fails jointly} when the percentile, $t$, two-way and wild methods each return a verdict on at least half its panels and reject the true null more than 10 percent of the time, twice the nominal rate. Sensitivity checks use cutoffs of 0.15 and 0.20 and a strict version requiring each rate minus 1.96 standard errors to exceed 0.10.
 
-After the main results, every cell with any of the four rates between 0.07 and 0.15 was extended to 2,400 replications (290 cells, 500,400 new replications), and the percentile interval was recomputed on every replication with 999 resamples. Recomputed verdicts matched all 418,800 stored replications exactly; the effect of the longer runs is reported in Section~\ref{sec:fail}.
+After the main results, every cell with any of the four rates between 0.07 and 0.15 and fewer than 2,400 replications was extended to 2,400 (290 cells, 500,400 new replications; 23 such cells already held 3,600), and the percentile interval was recomputed on every replication with 999 resamples. Recomputed verdicts matched all 418,800 stored replications exactly; the effect of the longer runs is reported in Section~\ref{sec:fail}.
 
 \subsection{Decision record}
 
@@ -125,7 +125,7 @@ With Gaussian cluster effects on the main grid, the $t$ interval, the two-way in
 Table~\ref{tab:failing} counts the failing cells, none of which has a skewness of 2 or less or a scale of $\rho\le 2$. Failing cells appear only at $\rho=4$ (9 cells), 16 (26) and 94 (28), because at small $\rho$ the cluster means consist mostly of row noise and the rare large effects that drive the failure are small against it. Including the weight block, 94 cells fail under the primary definition, against 51 and 24 at cutoffs of 0.15 and 0.20 and 61 under the strict version.\footnote{At $C=5$ the Kish count is below 5 on every panel (it equals $C$ only under exactly equal weights; the largest observed was 4.9997), so the abstention rule withholds every verdict from the percentile, $t$ and two-way methods. The exact sign-flip test cannot reject at 5 percent with a smallest $p$-value of $2/32$ \citep[see][]{Webb2023,MacKinnonWebb2018}, so no $C=5$ cell can fail or be detected.}
 
 \begin{table}[H]\centering\footnotesize
-\caption{Jointly failing cells on the main grid (weight skew 1.0), by $\rho$ and skewness of the cluster effects, out of seven cluster counts per entry. Superscripts mark where the three real panels of Section~\ref{sec:anchor} fall, by nearest $\rho$ and observed $|$sample skewness$|$, which is a lower bound on the population value: (a) Bybit perpetuals, $\rho=2.9$; (b) Binance USD-M, $\rho=2.2$; (c) Hyperliquid, $\rho=0.67$. Source: \file{results/failing_cells.json}, \file{results/anchor.json}.}\label{tab:failing}
+\caption{Jointly failing cells on the main grid (weight skew 1.0), by $\rho$ and skewness of the cluster effects, out of seven cluster counts per entry. Superscripts mark where the three real panels of Section~\ref{sec:anchor} fall, by nearest $\rho$ on a log scale and observed $|$sample skewness$|$, which tends to understate the population value: (a) Bybit perpetuals, $\rho=2.9$; (b) Binance USD-M, $\rho=2.2$; (c) Hyperliquid, $\rho=0.67$. Source: \file{results/failing_cells.json}, \file{results/anchor.json}.}\label{tab:failing}
 \begin{tabular}{l*{9}{r}r}\toprule
 & \multicolumn{9}{c}{population skewness}&\\\cmidrule(lr){2-10}
 $\rho$ & 0 & 0.5 & 1 & 2 & 4 & 6 & 8 & 11.16 & 414.36 & total\\\midrule
@@ -147,7 +147,7 @@ At skewness 4 the rates fall to about 0.12 at $C=20$ and 0.09--0.10 at $C=50$. A
 \end{tabular}
 \end{table}
 
-The longer runs leave this picture in place. Across the 290 extended cells the $t$ rate at 2,400 replications differs from its 600-replication value by 0.007 on average (at most 0.044), and the failing set still holds 94 cells: four leave, each with one method between 0.086 and 0.099, and four enter with all four methods between 0.101 and 0.170. Raising the percentile bootstrap to 999 resamples moves its rates by $-0.003$ on average and by at most 0.020.
+The longer runs leave this picture in place. Across the 290 extended cells the $t$ rate at 2,400 replications differs from its 600-replication value by 0.007 on average (at most 0.044), and the failing set still holds 94 cells: four leave, each with at least one method between 0.086 and 0.099, and four enter with all four methods between 0.101 and 0.170. Raising the percentile bootstrap to 999 resamples moves its rates by $-0.003$ on average and by at most 0.020.
 
 \section{Whether the panel can warn}\label{sec:warn}
 
@@ -163,7 +163,7 @@ Each candidate uses the observed cluster means $m_c$ (the weighted mean of clust
 
 For each candidate and cluster count, the threshold is the smallest value exceeded by at most 5 percent of 3,600 fresh Gaussian-control panels at weight skew 1.0, pooled over the six values of $\rho$ since a panel does not reveal its $\rho$; a verdict is withheld whenever the statistic exceeds it. False-withhold is then measured on the main grid's Gaussian cells and detection as the share of panels withheld per failing cell, averaged over the 94 failing cells.
 
-The bar, fixed in the original specification, is detection of at least 80 percent at a false-withhold rate below 10 percent. The 80 percent mirrors the conventional power target in study design and the 10 percent allows twice the calibration level, so a rule passes only if it catches most failures without discarding many healthy panels.
+The bar, fixed in the original specification, is detection of at least 80 percent at a false-withhold rate below 10 percent. The 80 percent mirrors the conventional power target in study design \citep{Cohen1988} and the 10 percent allows twice the calibration level, so a rule passes only if it catches most failures without discarding many healthy panels.
 
 \subsection{A negative result}
 
@@ -212,7 +212,7 @@ At $\sigma=2$ (skewness 414) the first event has probability 0.023 per cluster, 
 Amendment 4 turned this account into a test before it was run. The latent normal draws $U_c$ of every panel in the 94 failing cells were replayed from the sweep's seeds, and each panel was flagged as a tail draw when any $U_c>\sigma$; the predictions were that the $t$ rate on no-draw panels is at least twice the rate on tail-draw panels and higher in at least 80 percent of eligible cells, that S1 withholds tail-draw panels at the higher rate with more than half its withheld panels tail draws, and that the one-sided test in the tail direction holds its size.
 
 \begin{table}[H]\centering\footnotesize
-\caption{The mechanism test of Amendment 4 in the 94 failing cells: panels split by whether any cluster drew $U_c>\sigma$. The $t$ rate is among panels with a verdict, pooled with a standard error clustered by cell and as a mean over cells; ``negative'' is the share of false rejections with a negative estimate; the one-sided column is the size of the 5 percent $t$ test of a positive mean; the S1 column is the share of panels withheld. Source: \file{results/amendment4/t2.json}.}\label{tab:mech}
+\caption{The mechanism test of Amendment 4 in the 94 failing cells: panels split by whether any cluster drew $U_c>\sigma$. The $t$ rate is among panels with a verdict, pooled with a standard error clustered by cell and as a mean over the cells where the group has verdicts (85 for no-draw panels, 94 for tail-draw panels); ``negative'' is the share of false rejections with a negative estimate; the one-sided column is the size of the 5 percent $t$ test of a positive mean; the S1 column is the share of panels withheld. Source: \file{results/amendment4/t2.json}.}\label{tab:mech}
 \setlength{\tabcolsep}{4pt}
 \begin{tabular}{lrrrrrr}\toprule
 & & \multicolumn{2}{c}{$t$ rejection rate} & & one- & S1\\\cmidrule(lr){3-4}
@@ -224,7 +224,7 @@ panels with & panels & pooled & cell mean & negative & sided & withheld\\\midrul
 
 All three predictions hold (Table~\ref{tab:mech}). No-draw panels are 24 percent of the panels and carry 64 percent of the false rejections: the $t$ interval rejects on 53.6 percent of them against 9.4 percent of tail-draw panels, and the no-draw rate is the higher one in all 68 cells where both groups hold 30 or more verdicts. S1 withholds 82.7 percent of tail-draw panels against 48.4 percent of no-draw panels (higher in 66 of 68 cells); of the panels it withholds, 84.6 percent are tail draws.
 
-Of the false rejections on no-draw panels, 99.95 percent have a negative estimate, and the one-sided test of a positive mean rejects on 0.7 percent of panels, at most 2.5 percent in any cell. The gap holds at every cluster count, with the no-draw rate between 0.48 and 0.67 and the tail-draw rate rising from 0.02 at $C=8$ to 0.14 at $C=50$ as tail draws become common. The same pattern is known for raw data, where passing a normality pre-test raises the type I error of the one-sample $t$ test under skewed populations \citep{SchucanyNg2006,RochonKieser2011}, and it is one case of the general point that inference after a data-dependent choice departs from its nominal level \citep{LeebPotscher2005}.
+Of the false rejections on no-draw panels, 99.95 percent have a negative estimate, while the one-sided test of a positive mean rejects on 0.04 percent of no-draw and 0.9 percent of tail-draw panels (0.7 percent overall, at most 2.5 percent in any cell). The gap holds at every cluster count, with the no-draw rate between 0.48 and 0.67 and the tail-draw rate rising from 0.02 at $C=8$ to 0.14 at $C=50$ as tail draws become common. The same pattern is known for raw data, where passing a normality pre-test raises the type I error of the one-sample $t$ test under skewed populations \citep{SchucanyNg2006,RochonKieser2011}, and it is one case of the general point that inference after a data-dependent choice departs from its nominal level \citep{LeebPotscher2005}.
 
 \subsection{Influence screens}\label{sec:influence}
 
@@ -250,7 +250,7 @@ Both influence screens detect less than S1 (0.41 and 0.36) and withhold the wron
 
 \section{What repairs the failure}\label{sec:repair}
 
-Amendment 4 also fixed six alternatives, run on the same panels with no abstention rule: the cluster-robust $t$ (CR1) with $G-1$ degrees of freedom; CR2 with Bell--McCaffrey degrees of freedom \citep{BellMcCaffrey2002,ImbensKolesar2016,PustejovskyTipton2018}; the studentized (percentile-$t$) pairs cluster bootstrap \citep{Hall1992book}; the restricted wild cluster bootstrap-$t$ with Mammen \citep{Mammen1993} and with Webb six-point weights \citep{Webb2023}; and Johnson's skewness-adjusted $t$ \citep{Johnson1978} on the cluster means, with 999 draws for each bootstrap.
+Amendment 4 also fixed six alternatives, run on the same panels with no abstention rule: the cluster-robust $t$ (CR1) with $G-1$ degrees of freedom; CR2 with Bell--McCaffrey degrees of freedom \citep{BellMcCaffrey2002,ImbensKolesar2016,PustejovskyTipton2018}; the studentized (percentile-$t$) pairs cluster bootstrap \citep{Hall1992book}; the restricted wild cluster bootstrap-$t$ with Mammen \citep{Mammen1993} and with Webb six-point weights \citep{Webb2023}; and Johnson's skewness-adjusted $t$ \citep{Johnson1978} on the unweighted cluster means, with 999 draws for each bootstrap.
 
 So that no method passes by widening its interval, a power arm adds $\pm3s$ to every observation, where $s$ is the standard deviation of the weighted mean over the cell's null panels. A method \emph{repairs} a failing cell when its null rate is at most 0.10 and its power, averaged over the two signs, is at least 0.50; the prediction was that some method repairs a majority of failing cells at skewness 4 to 11.16 and none does at 414.36.
 
@@ -267,9 +267,11 @@ method & size & 4--11.16 & 414.36 & power & 4--11.16 & 414.36\\\midrule
 
 Both predictions hold (Table~\ref{tab:repair}). Johnson's $t$ repairs 52 of the 70 failing cells at skewness 4 to 11.16 and keeps its size on Gaussian cells, the percentile-$t$ bootstrap repairs 35 and the Mammen wild bootstrap 22, while CR1, CR2 with Bell--McCaffrey degrees of freedom and the Webb wild bootstrap repair none. Degrees-of-freedom corrections and symmetric weights leave the one-sided error in place; only methods that let the reference distribution be skewed move it.
 
-At skewness 414.36 Johnson's $t$ repairs 4 of 24 cells (all at $C\ge30$ and $\rho=94$) while no other method repairs any. Its null rate there falls from 0.24 at $C=8$ to 0.12 at $C=50$, so the boundary of what a skewness correction can fix lies between skewness 11 and 414 for the cluster counts studied.
+At skewness 414.36 Johnson's $t$ repairs 4 of 24 cells (all at $C\ge30$ and $\rho=94$) while no other method repairs any. Its null rate there falls from 0.24 at $C=8$ to 0.11 at $C=50$, so the boundary of what a skewness correction can fix lies between skewness 11 and 414 for the cluster counts studied.
 
-The repair has a price that the power bar averages away. Johnson's $t$ has power 0.996 against effects in the direction of the long tail but 0.523 against effects in the opposite direction, the direction in which the uncorrected interval rejects falsely; the $t$ interval's figures are 0.968 and 0.849. The Mammen wild bootstrap, for its part, is conservative with Gaussian effects (0.000 to 0.050) and cannot reject at $C=8$, where ties at the observed statistic take most of the bootstrap mass.
+The repair has a price that the power bar averages away. Johnson's $t$ has power 0.996 against effects in the direction of the long tail but 0.523 against effects in the opposite direction, the direction in which the uncorrected interval rejects falsely; the $t$ interval's figures are 0.968 and 0.849.
+
+For its part, the Mammen wild bootstrap is conservative with Gaussian effects (0.000 to 0.050) and almost never rejects at $C=8$ (at most 0.005 in any arm), where ties at the observed statistic take much of the bootstrap mass. Counting those ties correctly was a change made after the first run of these tests (Appendix~\ref{app:record}); it changed no verdict but raised the Mammen repair count from 17 to 22.
 
 \section{Beyond a weighted mean}\label{sec:beyond}
 
@@ -278,7 +280,7 @@ The repair has a price that the power bar averages away. Johnson's $t$ has power
 A size map is only useful if real panels can be placed on it, and the three per-symbol daily panels of passive-quote markouts in the replication package of \citet{gatto2026crypto} are the anchors here: the value is the 10-second net markout in basis points, the weight the day's fill count and the cluster the trading symbol. For each panel the cluster-effect variance is the variance of the symbol means minus their mean sampling variance, and $\rho$ is $\sqrt{12}$ times its square root over the within-symbol noise. A three-parameter lognormal is also fitted to the symbol means by maximum likelihood.
 
 \begin{table}[H]\centering\footnotesize
-\caption{Real panels on the scale of the size map. The sample skewness of the symbol means is capped at $(C-2)(C-1)/C^{3/2}$ and is therefore a lower bound on a long-tailed population's skewness; the lognormal $\sigma$ is fitted to the symbol means (mirrored when the skew is negative), with a 95 percent interval from 2,000 resamples of symbols. Source: \file{results/anchor.json}.}\label{tab:anchor}
+\caption{Real panels on the scale of the size map. The sample skewness of the symbol means is capped at $(C-2)(C-1)/C^{3/2}$ and tends to understate a long-tailed population's skewness; the lognormal $\sigma$ is fitted to the symbol means (mirrored when the skew is negative), with a 95 percent interval from 2,000 resamples of symbols. Source: \file{results/anchor.json}.}\label{tab:anchor}
 \setlength{\tabcolsep}{4pt}
 \begin{tabular}{lrrrrrl}\toprule
 panel & $C$ & Kish & $\rho$ & skewness & cap & lognormal $\sigma$ [95\% interval]\\\midrule
@@ -291,7 +293,7 @@ All three panels sit at $\rho$ between 0.67 and 2.9 (Table~\ref{tab:anchor}), wh
 
 \subsection{A regression slope}
 
-To ask whether the failure matters outside a weighted mean, Amendment 4 fixed a regression block: $y=\gamma+\beta D_c+\alpha_c+\varepsilon$ with $\beta=0$, a binary treatment $D_c$ on the first $\mathrm{round}(\pi C)$ clusters plus the same skewed cluster effects and row weights, with the slope estimated by weighted least squares. The grid crosses $C\in\{8,20,50\}$, skewness $\{0,4,414.36\}$, treated share $\pi\in\{0.5,0.2\}$ and $\rho\in\{16,94\}$ at 600 panels each; the predictions were that CR1 with $G-1$ degrees of freedom holds 0.10 at $\pi=0.5$ for skewness 4 and 414.36, and that at $\pi=0.2$ skewness 414.36 raises its rate over the Gaussian rate by at least 0.05.
+To ask whether the failure matters outside a weighted mean, Amendment 4 fixed a regression block: $y=\gamma+\beta D_c+\alpha_c+\varepsilon$ with $\beta=0$, a binary treatment $D_c$ on the first $\mathrm{round}(\pi C)$ clusters plus the same skewed cluster effects and row weights, with the slope estimated by weighted least squares. The grid crosses $C\in\{8,20,50\}$, skewness $\{0,4,414.36\}$, treated share $\pi\in\{0.5,0.2\}$ and $\rho\in\{16,94\}$ at 600 panels each; the predictions were that CR1 with $G-1$ degrees of freedom holds 0.10 at $\pi=0.5$ for skewness 4 and 414.36, and that at $\pi=0.2$ skewness 414.36 raises its rate over the Gaussian rate by at least 0.05 at every $C$ and $\rho$.
 
 \begin{table}[H]\centering\footnotesize
 \caption{Rejection rate of a true null for the slope on a binary cluster-level treatment, $\rho=94$ in the first four columns and $\rho=16$ in the last, 600 panels per cell. The first column is the $t$ interval of Section~\ref{sec:fail} (Kish degrees of freedom, abstention below 5), among its verdicts; the wild bootstrap-$t$ uses Rademacher weights. Source: \file{results/amendment4/t5.json}.}\label{tab:slope}
@@ -316,7 +318,7 @@ In this design, then, the skewed-effect failure is a problem of estimating a lev
 
 Four candidates were compared and two more examined after the results, a selection effect that does not matter because the bar is missed. The first comparison of withheld and let-through panels was computed after the results; its explanation was then tested under a prediction timestamped before the test, and the alternative methods and regression block were fixed the same way.
 
-\paragraph{For a reported interval.} An analyst with a few dozen clusters whose effects may be strongly right-skewed gains nothing from a second standard method agreeing, since these methods agree when they fail, and the panel's own shape is no guide to when to stop. Of the methods tested, Johnson's skewness-adjusted $t$ is the one that helps, with weak power against effects opposite the tail; a skewness-based critical value for few clusters \citep{GafarovUra2026} was not tested. Prior knowledge about the cross-sectional distribution of effects is the other route, and in finance that distribution is often heavy-tailed \citep{IbragimovIbragimovWalden2015} and right-skewed, with a few units carrying the total \citep{Bessembinder2018}.
+\paragraph{For a reported interval.} An analyst with a few dozen clusters whose effects may be strongly right-skewed gains nothing from a second standard method agreeing, since these methods agree when they fail, and the panel's own shape is no guide to when to stop. Of the methods tested, Johnson's skewness-adjusted $t$ is the one that helps, with weak power against effects opposite the tail; a critical value based on the skewness and kurtosis of the scores \citep{GafarovUra2026} was not tested. Prior knowledge about the cross-sectional distribution of effects is the other route, and in finance that distribution is often heavy-tailed \citep{IbragimovIbragimovWalden2015} and right-skewed, with a few units carrying the total \citep{Bessembinder2018}.
 
 \section{Reproducibility}\label{sec:repro}
 
@@ -346,7 +348,7 @@ Changing the design after seeing results is allowed if the change is written dow
 The commitments up to Amendment 3 are internal to the project: hashes and commits sit in its own git history, the design document and the 20 November amendment survive as copies first committed on 24 November, and the 28 September definition only as a citation in Amendment 2. Amendment 4 was also pushed to GitHub and its SHA-256 submitted to three OpenTimestamps calendars before any of its code ran; the proof is in \file{decisions/timestamps/}.
 
 \begin{table}[H]\centering\footnotesize
-\caption{The decision record. Every entry except the 28 September definition (cited in Amendment 2) is a file in the repository's \file{decisions/} folder; Amendments 2 to 4 were hashed (SHA-256) and committed before the step they govern, and the one deviation is recorded in \file{decisions/DEVIATIONS.md}.}\label{tab:record}
+\caption{The decision record. Every entry except the 28 September definition (cited in Amendment 2) is a file in the repository's \file{decisions/} folder; Amendments 2 to 4 were hashed (SHA-256) and committed before the step they govern, and the two deviations are recorded in \file{decisions/DEVIATIONS.md}.}\label{tab:record}
 \begin{tabular}{p{2.6cm}p{11cm}}\toprule
 date (2026) & decision\\\midrule
 21 Sep & Specification: four methods, skewness $\{0,0.5,1,2,4\}$, $C$ from 5 to 50, weight skew $\{1.0,1.5,2.5,3.5\}$, at least 600 replications, the 80/10 bar\\
@@ -357,7 +359,7 @@ before 20 Nov & Design document: lognormal effects standardised before scaling, 
 24 Nov 17:53 & Amendment 2a: provenance rules and stored per-replication arrays\\
 24 Nov & Sweep run, with one deviation: the worker count rose from 12 to 28 mid-run, which cannot change any number because every replication is seeded on its own\\
 27 Nov & Amendment 3, after the results: two exploratory influence statistics\\
-4 Dec 16:32 & Amendment 4, after the first draft: the mechanism test, six alternative methods with a power arm and the regression block, with predictions and pass bars; pushed and timestamped externally before any of its code ran\\
+4 Dec 16:32 & Amendment 4, after the first draft: the mechanism test, six alternative methods with a power arm and the regression block, with predictions and pass bars; pushed and timestamped externally before any of its code ran; deviation after the first run: bootstrap ties at the observed statistic counted with the library's $10^{-9}$ slack, which moved Mammen counts but no verdict\\
 4 Dec & Descriptive additions not covered by any amendment: the 2,400-replication extension, the 999-resample percentile interval and the real-panel anchor\\\bottomrule
 \end{tabular}
 \end{table}
