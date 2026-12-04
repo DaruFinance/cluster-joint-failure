@@ -1,0 +1,2582 @@
+{
+ "summary": {
+  "pooled": {
+   "tail": {
+    "n_panels": 52204,
+    "n_verdict": 49282,
+    "t_reject": 4638,
+    "t_reject_neg": 4534,
+    "t_reject_pos": 104,
+    "one_sided_reject": 442,
+    "s1_withheld": 43147
+   },
+   "none": {
+    "n_panels": 16196,
+    "n_verdict": 15100,
+    "t_reject": 8088,
+    "t_reject_neg": 8084,
+    "t_reject_pos": 4,
+    "one_sided_reject": 6,
+    "s1_withheld": 7836
+   }
+  },
+  "t_rate_none": 0.5356291390728477,
+  "t_rate_tail": 0.09411144028245606,
+  "s1_rate_tail": 0.826507547314382,
+  "s1_rate_none": 0.48382316621388,
+  "a_eligible_cells": 68,
+  "a_cells_none_higher": 68,
+  "b_eligible_cells": 68,
+  "b_cells_tail_higher": 66,
+  "withheld_share_tail": 0.8463017084126081,
+  "one_sided_pooled": 0.0069584666521698615,
+  "one_sided_max_cell": 0.025167785234899327,
+  "one_sided_cells_above_0_10": 0,
+  "t_recompute_mismatches": 0,
+  "verdict": {
+   "a": true,
+   "b": true,
+   "c": true
+  }
+ },
+ "cells": [
+  {
+   "cell_id": 82,
+   "C": 8,
+   "skew_label": "4",
+   "rho": 16.0,
+   "block": "main",
+   "n": 600,
+   "t_recompute_mismatches": 0,
+   "tail": {
+    "n_panels": 500,
+    "n_verdict": 499,
+    "t_reject": 12,
+    "t_reject_neg": 12,
+    "t_reject_pos": 0,
+    "one_sided_reject": 2,
+    "s1_withheld": 175
+   },
+   "none": {
+    "n_panels": 100,
+    "n_verdict": 99,
+    "t_reject": 60,
+    "t_reject_neg": 60,
+    "t_reject_pos": 0,
+    "one_sided_reject": 0,
+    "s1_withheld": 2
+   }
+  },
+  {
+   "cell_id": 83,
+   "C": 8,
+   "skew_label": "4",
+   "rho": 94.0,
+   "block": "main",
+   "n": 600,
+   "t_recompute_mismatches": 0,
+   "tail": {
+    "n_panels": 503,
+    "n_verdict": 502,
+    "t_reject": 17,
+    "t_reject_neg": 13,
+    "t_reject_pos": 4,
+    "one_sided_reject": 6,
+    "s1_withheld": 177
+   },
+   "none": {
+    "n_panels": 97,
+    "n_verdict": 97,
+    "t_reject": 68,
+    "t_reject_neg": 68,
+    "t_reject_pos": 0,
+    "one_sided_reject": 0,
+    "s1_withheld": 2
+   }
+  },
+  {
+   "cell_id": 87,
+   "C": 8,
+   "skew_label": "6",
+   "rho": 4.0,
+   "block": "main",
+   "n": 600,
+   "t_recompute_mismatches": 0,
+   "tail": {
+    "n_panels": 455,
+    "n_verdict": 452,
+    "t_reject": 7,
+    "t_reject_neg": 6,
+    "t_reject_pos": 1,
+    "one_sided_reject": 4,
+    "s1_withheld": 132
+   },
+   "none": {
+    "n_panels": 145,
+    "n_verdict": 145,
+    "t_reject": 60,
+    "t_reject_neg": 60,
+    "t_reject_pos": 0,
+    "one_sided_reject": 0,
+    "s1_withheld": 10
+   }
+  },
+  {
+   "cell_id": 88,
+   "C": 8,
+   "skew_label": "6",
+   "rho": 16.0,
+   "block": "main",
+   "n": 600,
+   "t_recompute_mismatches": 0,
+   "tail": {
+    "n_panels": 438,
+    "n_verdict": 436,
+    "t_reject": 9,
+    "t_reject_neg": 8,
+    "t_reject_pos": 1,
+    "one_sided_reject": 3,
+    "s1_withheld": 232
+   },
+   "none": {
+    "n_panels": 162,
+    "n_verdict": 160,
+    "t_reject": 90,
+    "t_reject_neg": 90,
+    "t_reject_pos": 0,
+    "one_sided_reject": 0,
+    "s1_withheld": 17
+   }
+  },
+  {
+   "cell_id": 89,
+   "C": 8,
+   "skew_label": "6",
+   "rho": 94.0,
+   "block": "main",
+   "n": 600,
+   "t_recompute_mismatches": 0,
+   "tail": {
+    "n_panels": 445,
+    "n_verdict": 445,
+    "t_reject": 12,
+    "t_reject_neg": 11,
+    "t_reject_pos": 1,
+    "one_sided_reject": 2,
+    "s1_withheld": 227
+   },
+   "none": {
+    "n_panels": 155,
+    "n_verdict": 155,
+    "t_reject": 100,
+    "t_reject_neg": 100,
+    "t_reject_pos": 0,
+    "one_sided_reject": 0,
+    "s1_withheld": 19
+   }
+  },
+  {
+   "cell_id": 94,
+   "C": 8,
+   "skew_label": "8",
+   "rho": 16.0,
+   "block": "main",
+   "n": 600,
+   "t_recompute_mismatches": 0,
+   "tail": {
+    "n_panels": 414,
+    "n_verdict": 412,
+    "t_reject": 6,
+    "t_reject_neg": 6,
+    "t_reject_pos": 0,
+    "one_sided_reject": 3,
+    "s1_withheld": 204
+   },
+   "none": {
+    "n_panels": 186,
+    "n_verdict": 186,
+    "t_reject": 106,
+    "t_reject_neg": 106,
+    "t_reject_pos": 0,
+    "one_sided_reject": 0,
+    "s1_withheld": 13
+   }
+  },
+  {
+   "cell_id": 95,
+   "C": 8,
+   "skew_label": "8",
+   "rho": 94.0,
+   "block": "main",
+   "n": 600,
+   "t_recompute_mismatches": 0,
+   "tail": {
+    "n_panels": 429,
+    "n_verdict": 429,
+    "t_reject": 5,
+    "t_reject_neg": 3,
+    "t_reject_pos": 2,
+    "one_sided_reject": 5,
+    "s1_withheld": 246
+   },
+   "none": {
+    "n_panels": 171,
+    "n_verdict": 170,
+    "t_reject": 123,
+    "t_reject_neg": 123,
+    "t_reject_pos": 0,
+    "one_sided_reject": 0,
+    "s1_withheld": 23
+   }
+  },
+  {
+   "cell_id": 99,
+   "C": 8,
+   "skew_label": "11.16",
+   "rho": 4.0,
+   "block": "main",
+   "n": 600,
+   "t_recompute_mismatches": 0,
+   "tail": {
+    "n_panels": 354,
+    "n_verdict": 353,
+    "t_reject": 4,
+    "t_reject_neg": 4,
+    "t_reject_pos": 0,
+    "one_sided_reject": 4,
+    "s1_withheld": 140
+   },
+   "none": {
+    "n_panels": 246,
+    "n_verdict": 246,
+    "t_reject": 67,
+    "t_reject_neg": 67,
+    "t_reject_pos": 0,
+    "one_sided_reject": 0,
+    "s1_withheld": 16
+   }
+  },
+  {
+   "cell_id": 100,
+   "C": 8,
+   "skew_label": "11.16",
+   "rho": 16.0,
+   "block": "main",
+   "n": 600,
+   "t_recompute_mismatches": 0,
+   "tail": {
+    "n_panels": 376,
+    "n_verdict": 375,
+    "t_reject": 6,
+    "t_reject_neg": 5,
+    "t_reject_pos": 1,
+    "one_sided_reject": 1,
+    "s1_withheld": 223
+   },
+   "none": {
+    "n_panels": 224,
+    "n_verdict": 224,
+    "t_reject": 104,
+    "t_reject_neg": 104,
+    "t_reject_pos": 0,
+    "one_sided_reject": 0,
+    "s1_withheld": 33
+   }
+  },
+  {
+   "cell_id": 101,
+   "C": 8,
+   "skew_label": "11.16",
+   "rho": 94.0,
+   "block": "main",
+   "n": 600,
+   "t_recompute_mismatches": 0,
+   "tail": {
+    "n_panels": 378,
+    "n_verdict": 374,
+    "t_reject": 1,
+    "t_reject_neg": 1,
+    "t_reject_pos": 0,
+    "one_sided_reject": 0,
+    "s1_withheld": 240
+   },
+   "none": {
+    "n_panels": 222,
+    "n_verdict": 221,
+    "t_reject": 118,
+    "t_reject_neg": 118,
+    "t_reject_pos": 0,
+    "one_sided_reject": 0,
+    "s1_withheld": 44
+   }
+  },
+  {
+   "cell_id": 106,
+   "C": 8,
+   "skew_label": "414.36",
+   "rho": 16.0,
+   "block": "main",
+   "n": 600,
+   "t_recompute_mismatches": 0,
+   "tail": {
+    "n_panels": 107,
+    "n_verdict": 107,
+    "t_reject": 0,
+    "t_reject_neg": 0,
+    "t_reject_pos": 0,
+    "one_sided_reject": 0,
+    "s1_withheld": 99
+   },
+   "none": {
+    "n_panels": 493,
+    "n_verdict": 490,
+    "t_reject": 160,
+    "t_reject_neg": 160,
+    "t_reject_pos": 0,
+    "one_sided_reject": 0,
+    "s1_withheld": 124
+   }
+  },
+  {
+   "cell_id": 107,
+   "C": 8,
+   "skew_label": "414.36",
+   "rho": 94.0,
+   "block": "main",
+   "n": 600,
+   "t_recompute_mismatches": 0,
+   "tail": {
+    "n_panels": 92,
+    "n_verdict": 91,
+    "t_reject": 0,
+    "t_reject_neg": 0,
+    "t_reject_pos": 0,
+    "one_sided_reject": 1,
+    "s1_withheld": 88
+   },
+   "none": {
+    "n_panels": 508,
+    "n_verdict": 507,
+    "t_reject": 266,
+    "t_reject_neg": 266,
+    "t_reject_pos": 0,
+    "one_sided_reject": 0,
+    "s1_withheld": 255
+   }
+  },
+  {
+   "cell_id": 137,
+   "C": 11,
+   "skew_label": "4",
+   "rho": 94.0,
+   "block": "main",
+   "n": 600,
+   "t_recompute_mismatches": 0,
+   "tail": {
+    "n_panels": 552,
+    "n_verdict": 552,
+    "t_reject": 38,
+    "t_reject_neg": 35,
+    "t_reject_pos": 3,
+    "one_sided_reject": 5,
+    "s1_withheld": 293
+   },
+   "none": {
+    "n_panels": 48,
+    "n_verdict": 48,
+    "t_reject": 39,
+    "t_reject_neg": 39,
+    "t_reject_pos": 0,
+    "one_sided_reject": 0,
+    "s1_withheld": 3
+   }
+  },
+  {
+   "cell_id": 142,
+   "C": 11,
+   "skew_label": "6",
+   "rho": 16.0,
+   "block": "main",
+   "n": 600,
+   "t_recompute_mismatches": 0,
+   "tail": {
+    "n_panels": 519,
+    "n_verdict": 519,
+    "t_reject": 15,
+    "t_reject_neg": 13,
+    "t_reject_pos": 2,
+    "one_sided_reject": 6,
+    "s1_withheld": 307
+   },
+   "none": {
+    "n_panels": 81,
+    "n_verdict": 81,
+    "t_reject": 61,
+    "t_reject_neg": 61,
+    "t_reject_pos": 0,
+    "one_sided_reject": 0,
+    "s1_withheld": 4
+   }
+  },
+  {
+   "cell_id": 143,
+   "C": 11,
+   "skew_label": "6",
+   "rho": 94.0,
+   "block": "main",
+   "n": 600,
+   "t_recompute_mismatches": 0,
+   "tail": {
+    "n_panels": 525,
+    "n_verdict": 525,
+    "t_reject": 21,
+    "t_reject_neg": 20,
+    "t_reject_pos": 1,
+    "one_sided_reject": 7,
+    "s1_withheld": 322
+   },
+   "none": {
+    "n_panels": 75,
+    "n_verdict": 75,
+    "t_reject": 49,
+    "t_reject_neg": 49,
+    "t_reject_pos": 0,
+    "one_sided_reject": 0,
+    "s1_withheld": 11
+   }
+  },
+  {
+   "cell_id": 147,
+   "C": 11,
+   "skew_label": "8",
+   "rho": 4.0,
+   "block": "main",
+   "n": 600,
+   "t_recompute_mismatches": 0,
+   "tail": {
+    "n_panels": 492,
+    "n_verdict": 492,
+    "t_reject": 18,
+    "t_reject_neg": 17,
+    "t_reject_pos": 1,
+    "one_sided_reject": 4,
+    "s1_withheld": 214
+   },
+   "none": {
+    "n_panels": 108,
+    "n_verdict": 108,
+    "t_reject": 57,
+    "t_reject_neg": 57,
+    "t_reject_pos": 0,
+    "one_sided_reject": 0,
+    "s1_withheld": 6
+   }
+  },
+  {
+   "cell_id": 148,
+   "C": 11,
+   "skew_label": "8",
+   "rho": 16.0,
+   "block": "main",
+   "n": 600,
+   "t_recompute_mismatches": 0,
+   "tail": {
+    "n_panels": 478,
+    "n_verdict": 478,
+    "t_reject": 19,
+    "t_reject_neg": 19,
+    "t_reject_pos": 0,
+    "one_sided_reject": 3,
+    "s1_withheld": 324
+   },
+   "none": {
+    "n_panels": 122,
+    "n_verdict": 122,
+    "t_reject": 91,
+    "t_reject_neg": 91,
+    "t_reject_pos": 0,
+    "one_sided_reject": 0,
+    "s1_withheld": 14
+   }
+  },
+  {
+   "cell_id": 149,
+   "C": 11,
+   "skew_label": "8",
+   "rho": 94.0,
+   "block": "main",
+   "n": 600,
+   "t_recompute_mismatches": 0,
+   "tail": {
+    "n_panels": 492,
+    "n_verdict": 492,
+    "t_reject": 37,
+    "t_reject_neg": 36,
+    "t_reject_pos": 1,
+    "one_sided_reject": 6,
+    "s1_withheld": 348
+   },
+   "none": {
+    "n_panels": 108,
+    "n_verdict": 108,
+    "t_reject": 76,
+    "t_reject_neg": 76,
+    "t_reject_pos": 0,
+    "one_sided_reject": 0,
+    "s1_withheld": 25
+   }
+  },
+  {
+   "cell_id": 153,
+   "C": 11,
+   "skew_label": "11.16",
+   "rho": 4.0,
+   "block": "main",
+   "n": 600,
+   "t_recompute_mismatches": 0,
+   "tail": {
+    "n_panels": 455,
+    "n_verdict": 455,
+    "t_reject": 15,
+    "t_reject_neg": 13,
+    "t_reject_pos": 2,
+    "one_sided_reject": 5,
+    "s1_withheld": 220
+   },
+   "none": {
+    "n_panels": 145,
+    "n_verdict": 145,
+    "t_reject": 61,
+    "t_reject_neg": 61,
+    "t_reject_pos": 0,
+    "one_sided_reject": 0,
+    "s1_withheld": 9
+   }
+  },
+  {
+   "cell_id": 154,
+   "C": 11,
+   "skew_label": "11.16",
+   "rho": 16.0,
+   "block": "main",
+   "n": 600,
+   "t_recompute_mismatches": 0,
+   "tail": {
+    "n_panels": 440,
+    "n_verdict": 440,
+    "t_reject": 14,
+    "t_reject_neg": 12,
+    "t_reject_pos": 2,
+    "one_sided_reject": 4,
+    "s1_withheld": 336
+   },
+   "none": {
+    "n_panels": 160,
+    "n_verdict": 160,
+    "t_reject": 103,
+    "t_reject_neg": 103,
+    "t_reject_pos": 0,
+    "one_sided_reject": 0,
+    "s1_withheld": 34
+   }
+  },
+  {
+   "cell_id": 155,
+   "C": 11,
+   "skew_label": "11.16",
+   "rho": 94.0,
+   "block": "main",
+   "n": 600,
+   "t_recompute_mismatches": 0,
+   "tail": {
+    "n_panels": 460,
+    "n_verdict": 460,
+    "t_reject": 19,
+    "t_reject_neg": 19,
+    "t_reject_pos": 0,
+    "one_sided_reject": 1,
+    "s1_withheld": 379
+   },
+   "none": {
+    "n_panels": 140,
+    "n_verdict": 140,
+    "t_reject": 90,
+    "t_reject_neg": 90,
+    "t_reject_pos": 0,
+    "one_sided_reject": 0,
+    "s1_withheld": 37
+   }
+  },
+  {
+   "cell_id": 160,
+   "C": 11,
+   "skew_label": "414.36",
+   "rho": 16.0,
+   "block": "main",
+   "n": 600,
+   "t_recompute_mismatches": 0,
+   "tail": {
+    "n_panels": 124,
+    "n_verdict": 124,
+    "t_reject": 0,
+    "t_reject_neg": 0,
+    "t_reject_pos": 0,
+    "one_sided_reject": 0,
+    "s1_withheld": 123
+   },
+   "none": {
+    "n_panels": 476,
+    "n_verdict": 476,
+    "t_reject": 191,
+    "t_reject_neg": 191,
+    "t_reject_pos": 0,
+    "one_sided_reject": 0,
+    "s1_withheld": 139
+   }
+  },
+  {
+   "cell_id": 161,
+   "C": 11,
+   "skew_label": "414.36",
+   "rho": 94.0,
+   "block": "main",
+   "n": 600,
+   "t_recompute_mismatches": 0,
+   "tail": {
+    "n_panels": 127,
+    "n_verdict": 127,
+    "t_reject": 0,
+    "t_reject_neg": 0,
+    "t_reject_pos": 0,
+    "one_sided_reject": 0,
+    "s1_withheld": 126
+   },
+   "none": {
+    "n_panels": 473,
+    "n_verdict": 473,
+    "t_reject": 257,
+    "t_reject_neg": 257,
+    "t_reject_pos": 0,
+    "one_sided_reject": 0,
+    "s1_withheld": 339
+   }
+  },
+  {
+   "cell_id": 190,
+   "C": 13,
+   "skew_label": "4",
+   "rho": 16.0,
+   "block": "main",
+   "n": 600,
+   "t_recompute_mismatches": 0,
+   "tail": {
+    "n_panels": 570,
+    "n_verdict": 570,
+    "t_reject": 57,
+    "t_reject_neg": 55,
+    "t_reject_pos": 2,
+    "one_sided_reject": 8,
+    "s1_withheld": 334
+   },
+   "none": {
+    "n_panels": 30,
+    "n_verdict": 30,
+    "t_reject": 25,
+    "t_reject_neg": 25,
+    "t_reject_pos": 0,
+    "one_sided_reject": 0,
+    "s1_withheld": 3
+   }
+  },
+  {
+   "cell_id": 191,
+   "C": 13,
+   "skew_label": "4",
+   "rho": 94.0,
+   "block": "main",
+   "n": 600,
+   "t_recompute_mismatches": 0,
+   "tail": {
+    "n_panels": 561,
+    "n_verdict": 561,
+    "t_reject": 51,
+    "t_reject_neg": 49,
+    "t_reject_pos": 2,
+    "one_sided_reject": 6,
+    "s1_withheld": 332
+   },
+   "none": {
+    "n_panels": 39,
+    "n_verdict": 39,
+    "t_reject": 36,
+    "t_reject_neg": 36,
+    "t_reject_pos": 0,
+    "one_sided_reject": 0,
+    "s1_withheld": 2
+   }
+  },
+  {
+   "cell_id": 196,
+   "C": 13,
+   "skew_label": "6",
+   "rho": 16.0,
+   "block": "main",
+   "n": 600,
+   "t_recompute_mismatches": 0,
+   "tail": {
+    "n_panels": 551,
+    "n_verdict": 551,
+    "t_reject": 31,
+    "t_reject_neg": 31,
+    "t_reject_pos": 0,
+    "one_sided_reject": 4,
+    "s1_withheld": 376
+   },
+   "none": {
+    "n_panels": 49,
+    "n_verdict": 49,
+    "t_reject": 36,
+    "t_reject_neg": 36,
+    "t_reject_pos": 0,
+    "one_sided_reject": 0,
+    "s1_withheld": 5
+   }
+  },
+  {
+   "cell_id": 197,
+   "C": 13,
+   "skew_label": "6",
+   "rho": 94.0,
+   "block": "main",
+   "n": 600,
+   "t_recompute_mismatches": 0,
+   "tail": {
+    "n_panels": 541,
+    "n_verdict": 541,
+    "t_reject": 35,
+    "t_reject_neg": 35,
+    "t_reject_pos": 0,
+    "one_sided_reject": 3,
+    "s1_withheld": 397
+   },
+   "none": {
+    "n_panels": 59,
+    "n_verdict": 59,
+    "t_reject": 52,
+    "t_reject_neg": 52,
+    "t_reject_pos": 0,
+    "one_sided_reject": 0,
+    "s1_withheld": 11
+   }
+  },
+  {
+   "cell_id": 201,
+   "C": 13,
+   "skew_label": "8",
+   "rho": 4.0,
+   "block": "main",
+   "n": 600,
+   "t_recompute_mismatches": 0,
+   "tail": {
+    "n_panels": 496,
+    "n_verdict": 496,
+    "t_reject": 23,
+    "t_reject_neg": 21,
+    "t_reject_pos": 2,
+    "one_sided_reject": 4,
+    "s1_withheld": 241
+   },
+   "none": {
+    "n_panels": 104,
+    "n_verdict": 104,
+    "t_reject": 54,
+    "t_reject_neg": 54,
+    "t_reject_pos": 0,
+    "one_sided_reject": 0,
+    "s1_withheld": 11
+   }
+  },
+  {
+   "cell_id": 202,
+   "C": 13,
+   "skew_label": "8",
+   "rho": 16.0,
+   "block": "main",
+   "n": 600,
+   "t_recompute_mismatches": 0,
+   "tail": {
+    "n_panels": 510,
+    "n_verdict": 510,
+    "t_reject": 29,
+    "t_reject_neg": 27,
+    "t_reject_pos": 2,
+    "one_sided_reject": 5,
+    "s1_withheld": 378
+   },
+   "none": {
+    "n_panels": 90,
+    "n_verdict": 90,
+    "t_reject": 70,
+    "t_reject_neg": 70,
+    "t_reject_pos": 0,
+    "one_sided_reject": 0,
+    "s1_withheld": 19
+   }
+  },
+  {
+   "cell_id": 203,
+   "C": 13,
+   "skew_label": "8",
+   "rho": 94.0,
+   "block": "main",
+   "n": 600,
+   "t_recompute_mismatches": 0,
+   "tail": {
+    "n_panels": 510,
+    "n_verdict": 510,
+    "t_reject": 32,
+    "t_reject_neg": 31,
+    "t_reject_pos": 1,
+    "one_sided_reject": 1,
+    "s1_withheld": 395
+   },
+   "none": {
+    "n_panels": 90,
+    "n_verdict": 90,
+    "t_reject": 63,
+    "t_reject_neg": 63,
+    "t_reject_pos": 0,
+    "one_sided_reject": 0,
+    "s1_withheld": 15
+   }
+  },
+  {
+   "cell_id": 207,
+   "C": 13,
+   "skew_label": "11.16",
+   "rho": 4.0,
+   "block": "main",
+   "n": 600,
+   "t_recompute_mismatches": 0,
+   "tail": {
+    "n_panels": 470,
+    "n_verdict": 470,
+    "t_reject": 14,
+    "t_reject_neg": 14,
+    "t_reject_pos": 0,
+    "one_sided_reject": 6,
+    "s1_withheld": 234
+   },
+   "none": {
+    "n_panels": 130,
+    "n_verdict": 130,
+    "t_reject": 62,
+    "t_reject_neg": 62,
+    "t_reject_pos": 0,
+    "one_sided_reject": 0,
+    "s1_withheld": 9
+   }
+  },
+  {
+   "cell_id": 208,
+   "C": 13,
+   "skew_label": "11.16",
+   "rho": 16.0,
+   "block": "main",
+   "n": 600,
+   "t_recompute_mismatches": 0,
+   "tail": {
+    "n_panels": 497,
+    "n_verdict": 497,
+    "t_reject": 16,
+    "t_reject_neg": 15,
+    "t_reject_pos": 1,
+    "one_sided_reject": 2,
+    "s1_withheld": 417
+   },
+   "none": {
+    "n_panels": 103,
+    "n_verdict": 103,
+    "t_reject": 81,
+    "t_reject_neg": 81,
+    "t_reject_pos": 0,
+    "one_sided_reject": 0,
+    "s1_withheld": 28
+   }
+  },
+  {
+   "cell_id": 209,
+   "C": 13,
+   "skew_label": "11.16",
+   "rho": 94.0,
+   "block": "main",
+   "n": 600,
+   "t_recompute_mismatches": 0,
+   "tail": {
+    "n_panels": 491,
+    "n_verdict": 491,
+    "t_reject": 27,
+    "t_reject_neg": 27,
+    "t_reject_pos": 0,
+    "one_sided_reject": 4,
+    "s1_withheld": 411
+   },
+   "none": {
+    "n_panels": 109,
+    "n_verdict": 109,
+    "t_reject": 81,
+    "t_reject_neg": 81,
+    "t_reject_pos": 0,
+    "one_sided_reject": 0,
+    "s1_withheld": 37
+   }
+  },
+  {
+   "cell_id": 214,
+   "C": 13,
+   "skew_label": "414.36",
+   "rho": 16.0,
+   "block": "main",
+   "n": 600,
+   "t_recompute_mismatches": 0,
+   "tail": {
+    "n_panels": 151,
+    "n_verdict": 151,
+    "t_reject": 0,
+    "t_reject_neg": 0,
+    "t_reject_pos": 0,
+    "one_sided_reject": 0,
+    "s1_withheld": 151
+   },
+   "none": {
+    "n_panels": 449,
+    "n_verdict": 449,
+    "t_reject": 181,
+    "t_reject_neg": 181,
+    "t_reject_pos": 0,
+    "one_sided_reject": 0,
+    "s1_withheld": 192
+   }
+  },
+  {
+   "cell_id": 215,
+   "C": 13,
+   "skew_label": "414.36",
+   "rho": 94.0,
+   "block": "main",
+   "n": 600,
+   "t_recompute_mismatches": 0,
+   "tail": {
+    "n_panels": 146,
+    "n_verdict": 146,
+    "t_reject": 0,
+    "t_reject_neg": 0,
+    "t_reject_pos": 0,
+    "one_sided_reject": 0,
+    "s1_withheld": 146
+   },
+   "none": {
+    "n_panels": 454,
+    "n_verdict": 454,
+    "t_reject": 257,
+    "t_reject_neg": 257,
+    "t_reject_pos": 0,
+    "one_sided_reject": 0,
+    "s1_withheld": 362
+   }
+  },
+  {
+   "cell_id": 245,
+   "C": 20,
+   "skew_label": "4",
+   "rho": 94.0,
+   "block": "main",
+   "n": 600,
+   "t_recompute_mismatches": 0,
+   "tail": {
+    "n_panels": 591,
+    "n_verdict": 591,
+    "t_reject": 63,
+    "t_reject_neg": 61,
+    "t_reject_pos": 2,
+    "one_sided_reject": 6,
+    "s1_withheld": 460
+   },
+   "none": {
+    "n_panels": 9,
+    "n_verdict": 9,
+    "t_reject": 9,
+    "t_reject_neg": 9,
+    "t_reject_pos": 0,
+    "one_sided_reject": 0,
+    "s1_withheld": 0
+   }
+  },
+  {
+   "cell_id": 250,
+   "C": 20,
+   "skew_label": "6",
+   "rho": 16.0,
+   "block": "main",
+   "n": 600,
+   "t_recompute_mismatches": 0,
+   "tail": {
+    "n_panels": 584,
+    "n_verdict": 584,
+    "t_reject": 51,
+    "t_reject_neg": 49,
+    "t_reject_pos": 2,
+    "one_sided_reject": 10,
+    "s1_withheld": 521
+   },
+   "none": {
+    "n_panels": 16,
+    "n_verdict": 16,
+    "t_reject": 13,
+    "t_reject_neg": 13,
+    "t_reject_pos": 0,
+    "one_sided_reject": 0,
+    "s1_withheld": 3
+   }
+  },
+  {
+   "cell_id": 251,
+   "C": 20,
+   "skew_label": "6",
+   "rho": 94.0,
+   "block": "main",
+   "n": 600,
+   "t_recompute_mismatches": 0,
+   "tail": {
+    "n_panels": 581,
+    "n_verdict": 581,
+    "t_reject": 55,
+    "t_reject_neg": 55,
+    "t_reject_pos": 0,
+    "one_sided_reject": 3,
+    "s1_withheld": 502
+   },
+   "none": {
+    "n_panels": 19,
+    "n_verdict": 19,
+    "t_reject": 19,
+    "t_reject_neg": 19,
+    "t_reject_pos": 0,
+    "one_sided_reject": 0,
+    "s1_withheld": 7
+   }
+  },
+  {
+   "cell_id": 256,
+   "C": 20,
+   "skew_label": "8",
+   "rho": 16.0,
+   "block": "main",
+   "n": 600,
+   "t_recompute_mismatches": 0,
+   "tail": {
+    "n_panels": 567,
+    "n_verdict": 567,
+    "t_reject": 69,
+    "t_reject_neg": 69,
+    "t_reject_pos": 0,
+    "one_sided_reject": 7,
+    "s1_withheld": 517
+   },
+   "none": {
+    "n_panels": 33,
+    "n_verdict": 33,
+    "t_reject": 32,
+    "t_reject_neg": 32,
+    "t_reject_pos": 0,
+    "one_sided_reject": 0,
+    "s1_withheld": 8
+   }
+  },
+  {
+   "cell_id": 257,
+   "C": 20,
+   "skew_label": "8",
+   "rho": 94.0,
+   "block": "main",
+   "n": 600,
+   "t_recompute_mismatches": 0,
+   "tail": {
+    "n_panels": 572,
+    "n_verdict": 572,
+    "t_reject": 55,
+    "t_reject_neg": 55,
+    "t_reject_pos": 0,
+    "one_sided_reject": 2,
+    "s1_withheld": 524
+   },
+   "none": {
+    "n_panels": 28,
+    "n_verdict": 28,
+    "t_reject": 28,
+    "t_reject_neg": 28,
+    "t_reject_pos": 0,
+    "one_sided_reject": 0,
+    "s1_withheld": 13
+   }
+  },
+  {
+   "cell_id": 261,
+   "C": 20,
+   "skew_label": "11.16",
+   "rho": 4.0,
+   "block": "main",
+   "n": 600,
+   "t_recompute_mismatches": 0,
+   "tail": {
+    "n_panels": 541,
+    "n_verdict": 541,
+    "t_reject": 31,
+    "t_reject_neg": 29,
+    "t_reject_pos": 2,
+    "one_sided_reject": 3,
+    "s1_withheld": 371
+   },
+   "none": {
+    "n_panels": 59,
+    "n_verdict": 59,
+    "t_reject": 36,
+    "t_reject_neg": 36,
+    "t_reject_pos": 0,
+    "one_sided_reject": 0,
+    "s1_withheld": 4
+   }
+  },
+  {
+   "cell_id": 262,
+   "C": 20,
+   "skew_label": "11.16",
+   "rho": 16.0,
+   "block": "main",
+   "n": 600,
+   "t_recompute_mismatches": 0,
+   "tail": {
+    "n_panels": 551,
+    "n_verdict": 551,
+    "t_reject": 54,
+    "t_reject_neg": 54,
+    "t_reject_pos": 0,
+    "one_sided_reject": 3,
+    "s1_withheld": 512
+   },
+   "none": {
+    "n_panels": 49,
+    "n_verdict": 49,
+    "t_reject": 42,
+    "t_reject_neg": 42,
+    "t_reject_pos": 0,
+    "one_sided_reject": 0,
+    "s1_withheld": 22
+   }
+  },
+  {
+   "cell_id": 263,
+   "C": 20,
+   "skew_label": "11.16",
+   "rho": 94.0,
+   "block": "main",
+   "n": 600,
+   "t_recompute_mismatches": 0,
+   "tail": {
+    "n_panels": 550,
+    "n_verdict": 550,
+    "t_reject": 62,
+    "t_reject_neg": 62,
+    "t_reject_pos": 0,
+    "one_sided_reject": 5,
+    "s1_withheld": 526
+   },
+   "none": {
+    "n_panels": 50,
+    "n_verdict": 50,
+    "t_reject": 46,
+    "t_reject_neg": 46,
+    "t_reject_pos": 0,
+    "one_sided_reject": 0,
+    "s1_withheld": 19
+   }
+  },
+  {
+   "cell_id": 268,
+   "C": 20,
+   "skew_label": "414.36",
+   "rho": 16.0,
+   "block": "main",
+   "n": 600,
+   "t_recompute_mismatches": 0,
+   "tail": {
+    "n_panels": 226,
+    "n_verdict": 226,
+    "t_reject": 0,
+    "t_reject_neg": 0,
+    "t_reject_pos": 0,
+    "one_sided_reject": 0,
+    "s1_withheld": 226
+   },
+   "none": {
+    "n_panels": 374,
+    "n_verdict": 374,
+    "t_reject": 188,
+    "t_reject_neg": 188,
+    "t_reject_pos": 0,
+    "one_sided_reject": 0,
+    "s1_withheld": 213
+   }
+  },
+  {
+   "cell_id": 269,
+   "C": 20,
+   "skew_label": "414.36",
+   "rho": 94.0,
+   "block": "main",
+   "n": 600,
+   "t_recompute_mismatches": 0,
+   "tail": {
+    "n_panels": 230,
+    "n_verdict": 230,
+    "t_reject": 1,
+    "t_reject_neg": 1,
+    "t_reject_pos": 0,
+    "one_sided_reject": 1,
+    "s1_withheld": 230
+   },
+   "none": {
+    "n_panels": 370,
+    "n_verdict": 370,
+    "t_reject": 226,
+    "t_reject_neg": 226,
+    "t_reject_pos": 0,
+    "one_sided_reject": 0,
+    "s1_withheld": 351
+   }
+  },
+  {
+   "cell_id": 299,
+   "C": 30,
+   "skew_label": "4",
+   "rho": 94.0,
+   "block": "main",
+   "n": 600,
+   "t_recompute_mismatches": 0,
+   "tail": {
+    "n_panels": 600,
+    "n_verdict": 600,
+    "t_reject": 62,
+    "t_reject_neg": 59,
+    "t_reject_pos": 3,
+    "one_sided_reject": 12,
+    "s1_withheld": 540
+   },
+   "none": {
+    "n_panels": 0,
+    "n_verdict": 0,
+    "t_reject": 0,
+    "t_reject_neg": 0,
+    "t_reject_pos": 0,
+    "one_sided_reject": 0,
+    "s1_withheld": 0
+   }
+  },
+  {
+   "cell_id": 304,
+   "C": 30,
+   "skew_label": "6",
+   "rho": 16.0,
+   "block": "main",
+   "n": 600,
+   "t_recompute_mismatches": 0,
+   "tail": {
+    "n_panels": 599,
+    "n_verdict": 599,
+    "t_reject": 75,
+    "t_reject_neg": 73,
+    "t_reject_pos": 2,
+    "one_sided_reject": 7,
+    "s1_withheld": 570
+   },
+   "none": {
+    "n_panels": 1,
+    "n_verdict": 1,
+    "t_reject": 1,
+    "t_reject_neg": 1,
+    "t_reject_pos": 0,
+    "one_sided_reject": 0,
+    "s1_withheld": 0
+   }
+  },
+  {
+   "cell_id": 309,
+   "C": 30,
+   "skew_label": "8",
+   "rho": 4.0,
+   "block": "main",
+   "n": 600,
+   "t_recompute_mismatches": 0,
+   "tail": {
+    "n_panels": 595,
+    "n_verdict": 595,
+    "t_reject": 66,
+    "t_reject_neg": 65,
+    "t_reject_pos": 1,
+    "one_sided_reject": 11,
+    "s1_withheld": 475
+   },
+   "none": {
+    "n_panels": 5,
+    "n_verdict": 5,
+    "t_reject": 4,
+    "t_reject_neg": 4,
+    "t_reject_pos": 0,
+    "one_sided_reject": 0,
+    "s1_withheld": 0
+   }
+  },
+  {
+   "cell_id": 310,
+   "C": 30,
+   "skew_label": "8",
+   "rho": 16.0,
+   "block": "main",
+   "n": 600,
+   "t_recompute_mismatches": 0,
+   "tail": {
+    "n_panels": 593,
+    "n_verdict": 593,
+    "t_reject": 101,
+    "t_reject_neg": 99,
+    "t_reject_pos": 2,
+    "one_sided_reject": 4,
+    "s1_withheld": 575
+   },
+   "none": {
+    "n_panels": 7,
+    "n_verdict": 7,
+    "t_reject": 7,
+    "t_reject_neg": 7,
+    "t_reject_pos": 0,
+    "one_sided_reject": 0,
+    "s1_withheld": 3
+   }
+  },
+  {
+   "cell_id": 311,
+   "C": 30,
+   "skew_label": "8",
+   "rho": 94.0,
+   "block": "main",
+   "n": 600,
+   "t_recompute_mismatches": 0,
+   "tail": {
+    "n_panels": 592,
+    "n_verdict": 592,
+    "t_reject": 72,
+    "t_reject_neg": 72,
+    "t_reject_pos": 0,
+    "one_sided_reject": 6,
+    "s1_withheld": 584
+   },
+   "none": {
+    "n_panels": 8,
+    "n_verdict": 8,
+    "t_reject": 8,
+    "t_reject_neg": 8,
+    "t_reject_pos": 0,
+    "one_sided_reject": 0,
+    "s1_withheld": 5
+   }
+  },
+  {
+   "cell_id": 316,
+   "C": 30,
+   "skew_label": "11.16",
+   "rho": 16.0,
+   "block": "main",
+   "n": 600,
+   "t_recompute_mismatches": 0,
+   "tail": {
+    "n_panels": 584,
+    "n_verdict": 584,
+    "t_reject": 74,
+    "t_reject_neg": 74,
+    "t_reject_pos": 0,
+    "one_sided_reject": 2,
+    "s1_withheld": 580
+   },
+   "none": {
+    "n_panels": 16,
+    "n_verdict": 16,
+    "t_reject": 16,
+    "t_reject_neg": 16,
+    "t_reject_pos": 0,
+    "one_sided_reject": 0,
+    "s1_withheld": 9
+   }
+  },
+  {
+   "cell_id": 317,
+   "C": 30,
+   "skew_label": "11.16",
+   "rho": 94.0,
+   "block": "main",
+   "n": 600,
+   "t_recompute_mismatches": 0,
+   "tail": {
+    "n_panels": 583,
+    "n_verdict": 583,
+    "t_reject": 79,
+    "t_reject_neg": 78,
+    "t_reject_pos": 1,
+    "one_sided_reject": 2,
+    "s1_withheld": 577
+   },
+   "none": {
+    "n_panels": 17,
+    "n_verdict": 17,
+    "t_reject": 16,
+    "t_reject_neg": 16,
+    "t_reject_pos": 0,
+    "one_sided_reject": 0,
+    "s1_withheld": 10
+   }
+  },
+  {
+   "cell_id": 322,
+   "C": 30,
+   "skew_label": "414.36",
+   "rho": 16.0,
+   "block": "main",
+   "n": 600,
+   "t_recompute_mismatches": 0,
+   "tail": {
+    "n_panels": 285,
+    "n_verdict": 285,
+    "t_reject": 5,
+    "t_reject_neg": 5,
+    "t_reject_pos": 0,
+    "one_sided_reject": 0,
+    "s1_withheld": 285
+   },
+   "none": {
+    "n_panels": 315,
+    "n_verdict": 315,
+    "t_reject": 196,
+    "t_reject_neg": 196,
+    "t_reject_pos": 0,
+    "one_sided_reject": 0,
+    "s1_withheld": 231
+   }
+  },
+  {
+   "cell_id": 323,
+   "C": 30,
+   "skew_label": "414.36",
+   "rho": 94.0,
+   "block": "main",
+   "n": 600,
+   "t_recompute_mismatches": 0,
+   "tail": {
+    "n_panels": 322,
+    "n_verdict": 322,
+    "t_reject": 3,
+    "t_reject_neg": 3,
+    "t_reject_pos": 0,
+    "one_sided_reject": 1,
+    "s1_withheld": 322
+   },
+   "none": {
+    "n_panels": 278,
+    "n_verdict": 278,
+    "t_reject": 186,
+    "t_reject_neg": 186,
+    "t_reject_pos": 0,
+    "one_sided_reject": 0,
+    "s1_withheld": 275
+   }
+  },
+  {
+   "cell_id": 358,
+   "C": 50,
+   "skew_label": "6",
+   "rho": 16.0,
+   "block": "main",
+   "n": 600,
+   "t_recompute_mismatches": 0,
+   "tail": {
+    "n_panels": 600,
+    "n_verdict": 600,
+    "t_reject": 63,
+    "t_reject_neg": 62,
+    "t_reject_pos": 1,
+    "one_sided_reject": 6,
+    "s1_withheld": 600
+   },
+   "none": {
+    "n_panels": 0,
+    "n_verdict": 0,
+    "t_reject": 0,
+    "t_reject_neg": 0,
+    "t_reject_pos": 0,
+    "one_sided_reject": 0,
+    "s1_withheld": 0
+   }
+  },
+  {
+   "cell_id": 359,
+   "C": 50,
+   "skew_label": "6",
+   "rho": 94.0,
+   "block": "main",
+   "n": 600,
+   "t_recompute_mismatches": 0,
+   "tail": {
+    "n_panels": 600,
+    "n_verdict": 600,
+    "t_reject": 71,
+    "t_reject_neg": 68,
+    "t_reject_pos": 3,
+    "one_sided_reject": 13,
+    "s1_withheld": 600
+   },
+   "none": {
+    "n_panels": 0,
+    "n_verdict": 0,
+    "t_reject": 0,
+    "t_reject_neg": 0,
+    "t_reject_pos": 0,
+    "one_sided_reject": 0,
+    "s1_withheld": 0
+   }
+  },
+  {
+   "cell_id": 364,
+   "C": 50,
+   "skew_label": "8",
+   "rho": 16.0,
+   "block": "main",
+   "n": 600,
+   "t_recompute_mismatches": 0,
+   "tail": {
+    "n_panels": 600,
+    "n_verdict": 600,
+    "t_reject": 64,
+    "t_reject_neg": 62,
+    "t_reject_pos": 2,
+    "one_sided_reject": 8,
+    "s1_withheld": 600
+   },
+   "none": {
+    "n_panels": 0,
+    "n_verdict": 0,
+    "t_reject": 0,
+    "t_reject_neg": 0,
+    "t_reject_pos": 0,
+    "one_sided_reject": 0,
+    "s1_withheld": 0
+   }
+  },
+  {
+   "cell_id": 365,
+   "C": 50,
+   "skew_label": "8",
+   "rho": 94.0,
+   "block": "main",
+   "n": 600,
+   "t_recompute_mismatches": 0,
+   "tail": {
+    "n_panels": 600,
+    "n_verdict": 600,
+    "t_reject": 66,
+    "t_reject_neg": 64,
+    "t_reject_pos": 2,
+    "one_sided_reject": 6,
+    "s1_withheld": 600
+   },
+   "none": {
+    "n_panels": 0,
+    "n_verdict": 0,
+    "t_reject": 0,
+    "t_reject_neg": 0,
+    "t_reject_pos": 0,
+    "one_sided_reject": 0,
+    "s1_withheld": 0
+   }
+  },
+  {
+   "cell_id": 369,
+   "C": 50,
+   "skew_label": "11.16",
+   "rho": 4.0,
+   "block": "main",
+   "n": 600,
+   "t_recompute_mismatches": 0,
+   "tail": {
+    "n_panels": 600,
+    "n_verdict": 600,
+    "t_reject": 66,
+    "t_reject_neg": 64,
+    "t_reject_pos": 2,
+    "one_sided_reject": 8,
+    "s1_withheld": 551
+   },
+   "none": {
+    "n_panels": 0,
+    "n_verdict": 0,
+    "t_reject": 0,
+    "t_reject_neg": 0,
+    "t_reject_pos": 0,
+    "one_sided_reject": 0,
+    "s1_withheld": 0
+   }
+  },
+  {
+   "cell_id": 370,
+   "C": 50,
+   "skew_label": "11.16",
+   "rho": 16.0,
+   "block": "main",
+   "n": 600,
+   "t_recompute_mismatches": 0,
+   "tail": {
+    "n_panels": 598,
+    "n_verdict": 598,
+    "t_reject": 72,
+    "t_reject_neg": 71,
+    "t_reject_pos": 1,
+    "one_sided_reject": 4,
+    "s1_withheld": 597
+   },
+   "none": {
+    "n_panels": 2,
+    "n_verdict": 2,
+    "t_reject": 2,
+    "t_reject_neg": 2,
+    "t_reject_pos": 0,
+    "one_sided_reject": 0,
+    "s1_withheld": 2
+   }
+  },
+  {
+   "cell_id": 371,
+   "C": 50,
+   "skew_label": "11.16",
+   "rho": 94.0,
+   "block": "main",
+   "n": 600,
+   "t_recompute_mismatches": 0,
+   "tail": {
+    "n_panels": 599,
+    "n_verdict": 599,
+    "t_reject": 88,
+    "t_reject_neg": 86,
+    "t_reject_pos": 2,
+    "one_sided_reject": 7,
+    "s1_withheld": 599
+   },
+   "none": {
+    "n_panels": 1,
+    "n_verdict": 1,
+    "t_reject": 1,
+    "t_reject_neg": 1,
+    "t_reject_pos": 0,
+    "one_sided_reject": 0,
+    "s1_withheld": 1
+   }
+  },
+  {
+   "cell_id": 376,
+   "C": 50,
+   "skew_label": "414.36",
+   "rho": 16.0,
+   "block": "main",
+   "n": 600,
+   "t_recompute_mismatches": 0,
+   "tail": {
+    "n_panels": 422,
+    "n_verdict": 422,
+    "t_reject": 35,
+    "t_reject_neg": 35,
+    "t_reject_pos": 0,
+    "one_sided_reject": 1,
+    "s1_withheld": 422
+   },
+   "none": {
+    "n_panels": 178,
+    "n_verdict": 178,
+    "t_reject": 124,
+    "t_reject_neg": 124,
+    "t_reject_pos": 0,
+    "one_sided_reject": 0,
+    "s1_withheld": 161
+   }
+  },
+  {
+   "cell_id": 377,
+   "C": 50,
+   "skew_label": "414.36",
+   "rho": 94.0,
+   "block": "main",
+   "n": 600,
+   "t_recompute_mismatches": 0,
+   "tail": {
+    "n_panels": 385,
+    "n_verdict": 385,
+    "t_reject": 32,
+    "t_reject_neg": 32,
+    "t_reject_pos": 0,
+    "one_sided_reject": 0,
+    "s1_withheld": 385
+   },
+   "none": {
+    "n_panels": 215,
+    "n_verdict": 215,
+    "t_reject": 171,
+    "t_reject_neg": 171,
+    "t_reject_pos": 0,
+    "one_sided_reject": 0,
+    "s1_withheld": 215
+   }
+  },
+  {
+   "cell_id": 380,
+   "C": 8,
+   "skew_label": "4",
+   "rho": 16.0,
+   "block": "weight",
+   "n": 600,
+   "t_recompute_mismatches": 0,
+   "tail": {
+    "n_panels": 522,
+    "n_verdict": 451,
+    "t_reject": 21,
+    "t_reject_neg": 19,
+    "t_reject_pos": 2,
+    "one_sided_reject": 6,
+    "s1_withheld": 170
+   },
+   "none": {
+    "n_panels": 78,
+    "n_verdict": 63,
+    "t_reject": 35,
+    "t_reject_neg": 35,
+    "t_reject_pos": 0,
+    "one_sided_reject": 0,
+    "s1_withheld": 5
+   }
+  },
+  {
+   "cell_id": 381,
+   "C": 8,
+   "skew_label": "4",
+   "rho": 94.0,
+   "block": "weight",
+   "n": 600,
+   "t_recompute_mismatches": 0,
+   "tail": {
+    "n_panels": 500,
+    "n_verdict": 443,
+    "t_reject": 18,
+    "t_reject_neg": 17,
+    "t_reject_pos": 1,
+    "one_sided_reject": 6,
+    "s1_withheld": 185
+   },
+   "none": {
+    "n_panels": 100,
+    "n_verdict": 85,
+    "t_reject": 48,
+    "t_reject_neg": 48,
+    "t_reject_pos": 0,
+    "one_sided_reject": 0,
+    "s1_withheld": 5
+   }
+  },
+  {
+   "cell_id": 382,
+   "C": 8,
+   "skew_label": "11.16",
+   "rho": 16.0,
+   "block": "weight",
+   "n": 600,
+   "t_recompute_mismatches": 0,
+   "tail": {
+    "n_panels": 360,
+    "n_verdict": 306,
+    "t_reject": 9,
+    "t_reject_neg": 9,
+    "t_reject_pos": 0,
+    "one_sided_reject": 2,
+    "s1_withheld": 215
+   },
+   "none": {
+    "n_panels": 240,
+    "n_verdict": 202,
+    "t_reject": 98,
+    "t_reject_neg": 98,
+    "t_reject_pos": 0,
+    "one_sided_reject": 0,
+    "s1_withheld": 35
+   }
+  },
+  {
+   "cell_id": 383,
+   "C": 8,
+   "skew_label": "11.16",
+   "rho": 94.0,
+   "block": "weight",
+   "n": 600,
+   "t_recompute_mismatches": 0,
+   "tail": {
+    "n_panels": 357,
+    "n_verdict": 307,
+    "t_reject": 1,
+    "t_reject_neg": 1,
+    "t_reject_pos": 0,
+    "one_sided_reject": 2,
+    "s1_withheld": 212
+   },
+   "none": {
+    "n_panels": 243,
+    "n_verdict": 199,
+    "t_reject": 119,
+    "t_reject_neg": 119,
+    "t_reject_pos": 0,
+    "one_sided_reject": 0,
+    "s1_withheld": 42
+   }
+  },
+  {
+   "cell_id": 384,
+   "C": 8,
+   "skew_label": "414.36",
+   "rho": 16.0,
+   "block": "weight",
+   "n": 600,
+   "t_recompute_mismatches": 0,
+   "tail": {
+    "n_panels": 87,
+    "n_verdict": 76,
+    "t_reject": 0,
+    "t_reject_neg": 0,
+    "t_reject_pos": 0,
+    "one_sided_reject": 0,
+    "s1_withheld": 82
+   },
+   "none": {
+    "n_panels": 513,
+    "n_verdict": 430,
+    "t_reject": 115,
+    "t_reject_neg": 115,
+    "t_reject_pos": 0,
+    "one_sided_reject": 1,
+    "s1_withheld": 87
+   }
+  },
+  {
+   "cell_id": 385,
+   "C": 8,
+   "skew_label": "414.36",
+   "rho": 94.0,
+   "block": "weight",
+   "n": 600,
+   "t_recompute_mismatches": 0,
+   "tail": {
+    "n_panels": 107,
+    "n_verdict": 87,
+    "t_reject": 0,
+    "t_reject_neg": 0,
+    "t_reject_pos": 0,
+    "one_sided_reject": 0,
+    "s1_withheld": 103
+   },
+   "none": {
+    "n_panels": 493,
+    "n_verdict": 413,
+    "t_reject": 218,
+    "t_reject_neg": 218,
+    "t_reject_pos": 0,
+    "one_sided_reject": 0,
+    "s1_withheld": 252
+   }
+  },
+  {
+   "cell_id": 388,
+   "C": 13,
+   "skew_label": "4",
+   "rho": 16.0,
+   "block": "weight",
+   "n": 600,
+   "t_recompute_mismatches": 0,
+   "tail": {
+    "n_panels": 570,
+    "n_verdict": 558,
+    "t_reject": 53,
+    "t_reject_neg": 51,
+    "t_reject_pos": 2,
+    "one_sided_reject": 7,
+    "s1_withheld": 318
+   },
+   "none": {
+    "n_panels": 30,
+    "n_verdict": 30,
+    "t_reject": 26,
+    "t_reject_neg": 26,
+    "t_reject_pos": 0,
+    "one_sided_reject": 0,
+    "s1_withheld": 6
+   }
+  },
+  {
+   "cell_id": 389,
+   "C": 13,
+   "skew_label": "4",
+   "rho": 94.0,
+   "block": "weight",
+   "n": 600,
+   "t_recompute_mismatches": 0,
+   "tail": {
+    "n_panels": 571,
+    "n_verdict": 559,
+    "t_reject": 56,
+    "t_reject_neg": 54,
+    "t_reject_pos": 2,
+    "one_sided_reject": 5,
+    "s1_withheld": 319
+   },
+   "none": {
+    "n_panels": 29,
+    "n_verdict": 29,
+    "t_reject": 21,
+    "t_reject_neg": 21,
+    "t_reject_pos": 0,
+    "one_sided_reject": 0,
+    "s1_withheld": 0
+   }
+  },
+  {
+   "cell_id": 390,
+   "C": 13,
+   "skew_label": "11.16",
+   "rho": 16.0,
+   "block": "weight",
+   "n": 600,
+   "t_recompute_mismatches": 0,
+   "tail": {
+    "n_panels": 467,
+    "n_verdict": 454,
+    "t_reject": 24,
+    "t_reject_neg": 24,
+    "t_reject_pos": 0,
+    "one_sided_reject": 2,
+    "s1_withheld": 382
+   },
+   "none": {
+    "n_panels": 133,
+    "n_verdict": 130,
+    "t_reject": 89,
+    "t_reject_neg": 89,
+    "t_reject_pos": 0,
+    "one_sided_reject": 0,
+    "s1_withheld": 28
+   }
+  },
+  {
+   "cell_id": 391,
+   "C": 13,
+   "skew_label": "11.16",
+   "rho": 94.0,
+   "block": "weight",
+   "n": 600,
+   "t_recompute_mismatches": 0,
+   "tail": {
+    "n_panels": 484,
+    "n_verdict": 472,
+    "t_reject": 36,
+    "t_reject_neg": 36,
+    "t_reject_pos": 0,
+    "one_sided_reject": 2,
+    "s1_withheld": 399
+   },
+   "none": {
+    "n_panels": 116,
+    "n_verdict": 114,
+    "t_reject": 81,
+    "t_reject_neg": 81,
+    "t_reject_pos": 0,
+    "one_sided_reject": 0,
+    "s1_withheld": 41
+   }
+  },
+  {
+   "cell_id": 392,
+   "C": 13,
+   "skew_label": "414.36",
+   "rho": 16.0,
+   "block": "weight",
+   "n": 600,
+   "t_recompute_mismatches": 0,
+   "tail": {
+    "n_panels": 177,
+    "n_verdict": 175,
+    "t_reject": 0,
+    "t_reject_neg": 0,
+    "t_reject_pos": 0,
+    "one_sided_reject": 0,
+    "s1_withheld": 176
+   },
+   "none": {
+    "n_panels": 423,
+    "n_verdict": 415,
+    "t_reject": 136,
+    "t_reject_neg": 136,
+    "t_reject_pos": 0,
+    "one_sided_reject": 0,
+    "s1_withheld": 139
+   }
+  },
+  {
+   "cell_id": 393,
+   "C": 13,
+   "skew_label": "414.36",
+   "rho": 94.0,
+   "block": "weight",
+   "n": 600,
+   "t_recompute_mismatches": 0,
+   "tail": {
+    "n_panels": 159,
+    "n_verdict": 159,
+    "t_reject": 0,
+    "t_reject_neg": 0,
+    "t_reject_pos": 0,
+    "one_sided_reject": 0,
+    "s1_withheld": 159
+   },
+   "none": {
+    "n_panels": 441,
+    "n_verdict": 435,
+    "t_reject": 246,
+    "t_reject_neg": 246,
+    "t_reject_pos": 0,
+    "one_sided_reject": 0,
+    "s1_withheld": 347
+   }
+  },
+  {
+   "cell_id": 397,
+   "C": 20,
+   "skew_label": "4",
+   "rho": 94.0,
+   "block": "weight",
+   "n": 600,
+   "t_recompute_mismatches": 0,
+   "tail": {
+    "n_panels": 595,
+    "n_verdict": 591,
+    "t_reject": 72,
+    "t_reject_neg": 66,
+    "t_reject_pos": 6,
+    "one_sided_reject": 15,
+    "s1_withheld": 484
+   },
+   "none": {
+    "n_panels": 5,
+    "n_verdict": 5,
+    "t_reject": 5,
+    "t_reject_neg": 5,
+    "t_reject_pos": 0,
+    "one_sided_reject": 0,
+    "s1_withheld": 0
+   }
+  },
+  {
+   "cell_id": 398,
+   "C": 20,
+   "skew_label": "11.16",
+   "rho": 16.0,
+   "block": "weight",
+   "n": 600,
+   "t_recompute_mismatches": 0,
+   "tail": {
+    "n_panels": 549,
+    "n_verdict": 547,
+    "t_reject": 64,
+    "t_reject_neg": 64,
+    "t_reject_pos": 0,
+    "one_sided_reject": 6,
+    "s1_withheld": 507
+   },
+   "none": {
+    "n_panels": 51,
+    "n_verdict": 51,
+    "t_reject": 41,
+    "t_reject_neg": 41,
+    "t_reject_pos": 0,
+    "one_sided_reject": 0,
+    "s1_withheld": 22
+   }
+  },
+  {
+   "cell_id": 399,
+   "C": 20,
+   "skew_label": "11.16",
+   "rho": 94.0,
+   "block": "weight",
+   "n": 600,
+   "t_recompute_mismatches": 0,
+   "tail": {
+    "n_panels": 561,
+    "n_verdict": 560,
+    "t_reject": 82,
+    "t_reject_neg": 82,
+    "t_reject_pos": 0,
+    "one_sided_reject": 0,
+    "s1_withheld": 540
+   },
+   "none": {
+    "n_panels": 39,
+    "n_verdict": 38,
+    "t_reject": 30,
+    "t_reject_neg": 30,
+    "t_reject_pos": 0,
+    "one_sided_reject": 0,
+    "s1_withheld": 26
+   }
+  },
+  {
+   "cell_id": 400,
+   "C": 20,
+   "skew_label": "414.36",
+   "rho": 16.0,
+   "block": "weight",
+   "n": 600,
+   "t_recompute_mismatches": 0,
+   "tail": {
+    "n_panels": 202,
+    "n_verdict": 201,
+    "t_reject": 1,
+    "t_reject_neg": 1,
+    "t_reject_pos": 0,
+    "one_sided_reject": 0,
+    "s1_withheld": 202
+   },
+   "none": {
+    "n_panels": 398,
+    "n_verdict": 395,
+    "t_reject": 152,
+    "t_reject_neg": 152,
+    "t_reject_pos": 0,
+    "one_sided_reject": 0,
+    "s1_withheld": 208
+   }
+  },
+  {
+   "cell_id": 401,
+   "C": 20,
+   "skew_label": "414.36",
+   "rho": 94.0,
+   "block": "weight",
+   "n": 600,
+   "t_recompute_mismatches": 0,
+   "tail": {
+    "n_panels": 212,
+    "n_verdict": 212,
+    "t_reject": 5,
+    "t_reject_neg": 5,
+    "t_reject_pos": 0,
+    "one_sided_reject": 0,
+    "s1_withheld": 212
+   },
+   "none": {
+    "n_panels": 388,
+    "n_verdict": 387,
+    "t_reject": 220,
+    "t_reject_neg": 220,
+    "t_reject_pos": 0,
+    "one_sided_reject": 0,
+    "s1_withheld": 364
+   }
+  },
+  {
+   "cell_id": 406,
+   "C": 50,
+   "skew_label": "11.16",
+   "rho": 16.0,
+   "block": "weight",
+   "n": 600,
+   "t_recompute_mismatches": 0,
+   "tail": {
+    "n_panels": 600,
+    "n_verdict": 600,
+    "t_reject": 85,
+    "t_reject_neg": 85,
+    "t_reject_pos": 0,
+    "one_sided_reject": 2,
+    "s1_withheld": 600
+   },
+   "none": {
+    "n_panels": 0,
+    "n_verdict": 0,
+    "t_reject": 0,
+    "t_reject_neg": 0,
+    "t_reject_pos": 0,
+    "one_sided_reject": 0,
+    "s1_withheld": 0
+   }
+  },
+  {
+   "cell_id": 407,
+   "C": 50,
+   "skew_label": "11.16",
+   "rho": 94.0,
+   "block": "weight",
+   "n": 600,
+   "t_recompute_mismatches": 0,
+   "tail": {
+    "n_panels": 600,
+    "n_verdict": 600,
+    "t_reject": 78,
+    "t_reject_neg": 77,
+    "t_reject_pos": 1,
+    "one_sided_reject": 4,
+    "s1_withheld": 600
+   },
+   "none": {
+    "n_panels": 0,
+    "n_verdict": 0,
+    "t_reject": 0,
+    "t_reject_neg": 0,
+    "t_reject_pos": 0,
+    "one_sided_reject": 0,
+    "s1_withheld": 0
+   }
+  },
+  {
+   "cell_id": 408,
+   "C": 50,
+   "skew_label": "414.36",
+   "rho": 16.0,
+   "block": "weight",
+   "n": 600,
+   "t_recompute_mismatches": 0,
+   "tail": {
+    "n_panels": 433,
+    "n_verdict": 433,
+    "t_reject": 44,
+    "t_reject_neg": 44,
+    "t_reject_pos": 0,
+    "one_sided_reject": 1,
+    "s1_withheld": 433
+   },
+   "none": {
+    "n_panels": 167,
+    "n_verdict": 167,
+    "t_reject": 91,
+    "t_reject_neg": 91,
+    "t_reject_pos": 0,
+    "one_sided_reject": 0,
+    "s1_withheld": 137
+   }
+  },
+  {
+   "cell_id": 409,
+   "C": 50,
+   "skew_label": "414.36",
+   "rho": 94.0,
+   "block": "weight",
+   "n": 600,
+   "t_recompute_mismatches": 0,
+   "tail": {
+    "n_panels": 424,
+    "n_verdict": 423,
+    "t_reject": 55,
+    "t_reject_neg": 55,
+    "t_reject_pos": 0,
+    "one_sided_reject": 0,
+    "s1_withheld": 424
+   },
+   "none": {
+    "n_panels": 176,
+    "n_verdict": 176,
+    "t_reject": 147,
+    "t_reject_neg": 147,
+    "t_reject_pos": 0,
+    "one_sided_reject": 0,
+    "s1_withheld": 175
+   }
+  },
+  {
+   "cell_id": 429,
+   "C": 20,
+   "skew_label": "4",
+   "rho": 94.0,
+   "block": "weight",
+   "n": 1800,
+   "t_recompute_mismatches": 0,
+   "tail": {
+    "n_panels": 1782,
+    "n_verdict": 1293,
+    "t_reject": 163,
+    "t_reject_neg": 160,
+    "t_reject_pos": 3,
+    "one_sided_reject": 18,
+    "s1_withheld": 1373
+   },
+   "none": {
+    "n_panels": 18,
+    "n_verdict": 12,
+    "t_reject": 9,
+    "t_reject_neg": 9,
+    "t_reject_pos": 0,
+    "one_sided_reject": 0,
+    "s1_withheld": 1
+   }
+  },
+  {
+   "cell_id": 430,
+   "C": 20,
+   "skew_label": "11.16",
+   "rho": 16.0,
+   "block": "weight",
+   "n": 1800,
+   "t_recompute_mismatches": 0,
+   "tail": {
+    "n_panels": 1642,
+    "n_verdict": 1224,
+    "t_reject": 184,
+    "t_reject_neg": 182,
+    "t_reject_pos": 2,
+    "one_sided_reject": 13,
+    "s1_withheld": 1482
+   },
+   "none": {
+    "n_panels": 158,
+    "n_verdict": 131,
+    "t_reject": 87,
+    "t_reject_neg": 87,
+    "t_reject_pos": 0,
+    "one_sided_reject": 0,
+    "s1_withheld": 33
+   }
+  },
+  {
+   "cell_id": 431,
+   "C": 20,
+   "skew_label": "11.16",
+   "rho": 94.0,
+   "block": "weight",
+   "n": 1800,
+   "t_recompute_mismatches": 0,
+   "tail": {
+    "n_panels": 1660,
+    "n_verdict": 1203,
+    "t_reject": 192,
+    "t_reject_neg": 188,
+    "t_reject_pos": 4,
+    "one_sided_reject": 8,
+    "s1_withheld": 1567
+   },
+   "none": {
+    "n_panels": 140,
+    "n_verdict": 105,
+    "t_reject": 76,
+    "t_reject_neg": 76,
+    "t_reject_pos": 0,
+    "one_sided_reject": 0,
+    "s1_withheld": 77
+   }
+  },
+  {
+   "cell_id": 432,
+   "C": 20,
+   "skew_label": "414.36",
+   "rho": 16.0,
+   "block": "weight",
+   "n": 1800,
+   "t_recompute_mismatches": 0,
+   "tail": {
+    "n_panels": 671,
+    "n_verdict": 503,
+    "t_reject": 18,
+    "t_reject_neg": 18,
+    "t_reject_pos": 0,
+    "one_sided_reject": 7,
+    "s1_withheld": 669
+   },
+   "none": {
+    "n_panels": 1129,
+    "n_verdict": 835,
+    "t_reject": 233,
+    "t_reject_neg": 230,
+    "t_reject_pos": 3,
+    "one_sided_reject": 3,
+    "s1_withheld": 379
+   }
+  },
+  {
+   "cell_id": 433,
+   "C": 20,
+   "skew_label": "414.36",
+   "rho": 94.0,
+   "block": "weight",
+   "n": 1800,
+   "t_recompute_mismatches": 0,
+   "tail": {
+    "n_panels": 640,
+    "n_verdict": 481,
+    "t_reject": 60,
+    "t_reject_neg": 59,
+    "t_reject_pos": 1,
+    "one_sided_reject": 2,
+    "s1_withheld": 640
+   },
+   "none": {
+    "n_panels": 1160,
+    "n_verdict": 854,
+    "t_reject": 495,
+    "t_reject_neg": 495,
+    "t_reject_pos": 0,
+    "one_sided_reject": 0,
+    "s1_withheld": 1072
+   }
+  },
+  {
+   "cell_id": 437,
+   "C": 50,
+   "skew_label": "4",
+   "rho": 94.0,
+   "block": "weight",
+   "n": 1800,
+   "t_recompute_mismatches": 0,
+   "tail": {
+    "n_panels": 1800,
+    "n_verdict": 1597,
+    "t_reject": 232,
+    "t_reject_neg": 226,
+    "t_reject_pos": 6,
+    "one_sided_reject": 29,
+    "s1_withheld": 1787
+   },
+   "none": {
+    "n_panels": 0,
+    "n_verdict": 0,
+    "t_reject": 0,
+    "t_reject_neg": 0,
+    "t_reject_pos": 0,
+    "one_sided_reject": 0,
+    "s1_withheld": 0
+   }
+  },
+  {
+   "cell_id": 438,
+   "C": 50,
+   "skew_label": "11.16",
+   "rho": 16.0,
+   "block": "weight",
+   "n": 1800,
+   "t_recompute_mismatches": 0,
+   "tail": {
+    "n_panels": 1792,
+    "n_verdict": 1593,
+    "t_reject": 267,
+    "t_reject_neg": 260,
+    "t_reject_pos": 7,
+    "one_sided_reject": 22,
+    "s1_withheld": 1788
+   },
+   "none": {
+    "n_panels": 8,
+    "n_verdict": 6,
+    "t_reject": 5,
+    "t_reject_neg": 5,
+    "t_reject_pos": 0,
+    "one_sided_reject": 0,
+    "s1_withheld": 4
+   }
+  },
+  {
+   "cell_id": 439,
+   "C": 50,
+   "skew_label": "11.16",
+   "rho": 94.0,
+   "block": "weight",
+   "n": 1800,
+   "t_recompute_mismatches": 0,
+   "tail": {
+    "n_panels": 1795,
+    "n_verdict": 1602,
+    "t_reject": 298,
+    "t_reject_neg": 293,
+    "t_reject_pos": 5,
+    "one_sided_reject": 20,
+    "s1_withheld": 1795
+   },
+   "none": {
+    "n_panels": 5,
+    "n_verdict": 4,
+    "t_reject": 3,
+    "t_reject_neg": 3,
+    "t_reject_pos": 0,
+    "one_sided_reject": 0,
+    "s1_withheld": 5
+   }
+  },
+  {
+   "cell_id": 440,
+   "C": 50,
+   "skew_label": "414.36",
+   "rho": 16.0,
+   "block": "weight",
+   "n": 1800,
+   "t_recompute_mismatches": 0,
+   "tail": {
+    "n_panels": 1235,
+    "n_verdict": 1080,
+    "t_reject": 136,
+    "t_reject_neg": 134,
+    "t_reject_pos": 2,
+    "one_sided_reject": 7,
+    "s1_withheld": 1235
+   },
+   "none": {
+    "n_panels": 565,
+    "n_verdict": 510,
+    "t_reject": 168,
+    "t_reject_neg": 167,
+    "t_reject_pos": 1,
+    "one_sided_reject": 2,
+    "s1_withheld": 372
+   }
+  },
+  {
+   "cell_id": 441,
+   "C": 50,
+   "skew_label": "414.36",
+   "rho": 94.0,
+   "block": "weight",
+   "n": 1800,
+   "t_recompute_mismatches": 0,
+   "tail": {
+    "n_panels": 1251,
+    "n_verdict": 1109,
+    "t_reject": 259,
+    "t_reject_neg": 259,
+    "t_reject_pos": 0,
+    "one_sided_reject": 3,
+    "s1_withheld": 1251
+   },
+   "none": {
+    "n_panels": 549,
+    "n_verdict": 487,
+    "t_reject": 328,
+    "t_reject_neg": 328,
+    "t_reject_pos": 0,
+    "one_sided_reject": 0,
+    "s1_withheld": 549
+   }
+  }
+ ]
+}
