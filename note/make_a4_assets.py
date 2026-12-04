@@ -224,7 +224,7 @@ def failing_marked():
         row = []
         for s in skews:
             n = sum(1 for c in main if c["rho"] == rho and c["skew_label"] == s and c["cell_id"] in ids)
-            m = marks.get((rho, s))
+            m = None  # real panels are marked on the heatmap (note/make_figs.py), not in this table
             row.append(f"{n}" + (r"$^{\mathrm{" + ",".join(m) + "}}$" if m else ""))
         tot = sum(1 for c in main if c["rho"] == rho and c["cell_id"] in ids)
         lines.append(f"{rho:g} & " + " & ".join(row) + f" & {tot}\\\\")

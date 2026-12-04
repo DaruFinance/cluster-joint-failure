@@ -27,7 +27,7 @@ python src/amendment5.py x1 --workers 24  # Amendment 5: weighted Johnson, stric
 python src/amendment5.py x2               # Amendment 5: slope split by treated tail draws
 python src/amendment5.py x3               # Amendment 5: fill-count subsets (~2 min)
 python src/amendment6.py                  # Amendment 6: returns-panel subsets (~5 min)
-python note/make_note_assets.py && python note/make_a4_assets.py && python note/make_a5_assets.py
+python note/make_note_assets.py && python note/make_a4_assets.py && python note/make_a5_assets.py && python note/make_figs.py
 ```
 Every replication is seeded with `SeedSequence([20, cell_id, rep])` and every calibration panel with `SeedSequence([10000, C, rho_index, rep])`, so the results do not depend on the worker count. The path to a checkout of `crypto-adverse-selection` is set by the `CAS_REPO` environment variable.
 
