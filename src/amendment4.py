@@ -11,6 +11,10 @@ replayed panels reproduce the stored m exactly before using the replayed lognorm
 
 Readings the code has to make explicit (fixed before any output exists):
 - Symmetric bootstrap p-value: share of |t*| >= |t| over the 999 draws; reject when p < 0.05.
+  Ties count as hits with the library's 1e-9 relative slack (draws giving every cluster the same
+  weight reproduce |t| exactly; without the slack rounding decided them; fixed 4 Dec after the check).
+- Johnson's t uses the cluster means m_c of B8 (weighted within a cluster), unweighted across clusters.
+- "A majority at skewness 4 to 11.16" pools the failing cells of those four levels.
 - Percentile-t: t* = (b* - b) / se*; resamples with se* = 0 are dropped; reject when
   b / se lies outside the 2.5% and 97.5% quantiles of t* (numpy default interpolation).
 - CR1 for a weighted mean has k = 1, so its factor is G/(G-1); for the slope k = 2.
@@ -205,7 +209,7 @@ def _wild_t(sc_m, W, v, b, se):
     ts = bs / ses
     tt = b / se
     ok = np.isfinite(ts)
-    return np.mean(np.abs(ts[ok]) >= abs(tt)) < 0.05
+    return np.mean(np.abs(ts[ok]) >= abs(tt) * (1.0 - 1e-9)) < 0.05
 
 
 def t3_cell(cid):
@@ -346,7 +350,7 @@ def t5_cell(cell):
         bs, s1s, _, _ = slope_stats(mstar, np.broadcast_to(Ws[r], mstar.shape).copy(), D)
         ts = bs / s1s
         ts = ts[np.isfinite(ts)]
-        wild[r] = np.mean(np.abs(ts) >= abs(beta[r] / se1[r])) < 0.05
+        wild[r] = np.mean(np.abs(ts) >= abs(beta[r] / se1[r]) * (1.0 - 1e-9)) < 0.05
     cr1 = np.abs(beta) > tdist.ppf(0.975, C - 1) * se1
     cr2 = np.abs(beta) > tdist.ppf(0.975, df2) * se2
     av, nt = note_t_reject(beta, se1, Ws)

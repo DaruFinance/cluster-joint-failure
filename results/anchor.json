@@ -1,0 +1,68 @@
+{
+ "bybit_perp": {
+  "venue": "Bybit perpetuals",
+  "coins": 13,
+  "coin_days": 3618,
+  "kish_coins": 5.957390613438363,
+  "noise_sd_bp": 0.3125037260985258,
+  "effect_sd_bp": 0.25808024929263745,
+  "rho": 2.860817755907062,
+  "sample_skewness": -1.1420180051291657,
+  "skewness_cap_at_C": 2.8161702269896245,
+  "lognormal_sigma": 0.31207765400824683,
+  "lognormal_sigma_ci95": [
+   2.437931651725046e-06,
+   15.178711263010758
+  ],
+  "implied_skewness": -0.9922144271442759,
+  "implied_skewness_ci95": [
+   -7.313768622294991e-06,
+   -1.2240309376977797e+150
+  ],
+  "tail_direction": "negative"
+ },
+ "binance_um": {
+  "venue": "Binance USD-M",
+  "coins": 15,
+  "coin_days": 4785,
+  "kish_coins": 10.728444752469857,
+  "noise_sd_bp": 0.1807185480072202,
+  "effect_sd_bp": 0.11262407075126273,
+  "rho": 2.1588333333513208,
+  "sample_skewness": 1.0193627987203924,
+  "skewness_cap_at_C": 3.1328131955988883,
+  "lognormal_sigma": 0.40869711387844104,
+  "lognormal_sigma_ci95": [
+   0.004770784825198485,
+   6.275568710047339
+  ],
+  "implied_skewness": 1.356629860376052,
+  "implied_skewness_ci95": [
+   0.014312544501422322,
+   4.5245432233324614e+25
+  ],
+  "tail_direction": "positive"
+ },
+ "hyperliquid": {
+  "venue": "Hyperliquid",
+  "coins": 20,
+  "coin_days": 1580,
+  "kish_coins": 5.430775527824393,
+  "noise_sd_bp": 1.2021045707737341,
+  "effect_sd_bp": 0.23141840499997318,
+  "rho": 0.6668778158101702,
+  "sample_skewness": -0.04420917144148953,
+  "skewness_cap_at_C": 3.82367624152464,
+  "lognormal_sigma": 0.036043991403173894,
+  "lognormal_sigma_ci95": [
+   0.002526288570475949,
+   0.7250030444101746
+  ],
+  "implied_skewness": -0.10821397705507523,
+  "implied_skewness_ci95": [
+   -0.00757889392701648,
+   -3.0697921559569488
+  ],
+  "tail_direction": "negative"
+ }
+}

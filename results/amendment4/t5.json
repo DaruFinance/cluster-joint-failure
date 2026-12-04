@@ -16,7 +16,7 @@
    "cluster_effect": 4.618802153517007,
    "cr1_g1": 0.095,
    "cr2_bm": 0.06,
-   "wild_rademacher": 0.065,
+   "wild_rademacher": 0.06333333333333334,
    "note_t": 0.07859531772575251,
    "note_t_n_verdict": 598,
    "bm_df_median": 5.444017617389289
@@ -50,7 +50,7 @@
    "cluster_effect": 4.618802153517007,
    "cr1_g1": 0.14,
    "cr2_bm": 0.01,
-   "wild_rademacher": 0.023333333333333334,
+   "wild_rademacher": 0.02,
    "note_t": 0.12897822445561138,
    "note_t_n_verdict": 597,
    "bm_df_median": 1.703329719273613
@@ -101,7 +101,7 @@
    "cluster_effect": 19.187651016796263,
    "cr1_g1": 0.06333333333333334,
    "cr2_bm": 0.04,
-   "wild_rademacher": 0.05,
+   "wild_rademacher": 0.045,
    "note_t": 0.051666666666666666,
    "note_t_n_verdict": 600,
    "bm_df_median": 5.4473437508729345
@@ -152,7 +152,7 @@
    "cluster_effect": 0.08538183726170248,
    "cr1_g1": 0.06,
    "cr2_bm": 0.03166666666666667,
-   "wild_rademacher": 0.05333333333333334,
+   "wild_rademacher": 0.04833333333333333,
    "note_t": 0.05,
    "note_t_n_verdict": 600,
    "bm_df_median": 5.429480206873203
@@ -186,7 +186,7 @@
    "cluster_effect": 0.08538183726170248,
    "cr1_g1": 0.12166666666666667,
    "cr2_bm": 0.013333333333333334,
-   "wild_rademacher": 0.03333333333333333,
+   "wild_rademacher": 0.03166666666666667,
    "note_t": 0.10869565217391304,
    "note_t_n_verdict": 598,
    "bm_df_median": 1.708411562621273
