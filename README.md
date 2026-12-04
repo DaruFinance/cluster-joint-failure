@@ -17,6 +17,13 @@ python src/sweep.py calibrate --workers 12
 python src/sweep.py gather
 python src/analyse.py                      # Part 2 tables
 python src/figures.py                      # size maps
+python src/exploratory_influence.py       # Amendment 3
+python src/amendment4.py t2               # Amendment 4: mechanism test (seconds)
+python src/amendment4.py t3 --workers 24  # Amendment 4: six alternative methods (~1 min)
+python src/amendment4.py t5 --workers 24  # Amendment 4: regression slope (~1.5 min)
+python src/precision.py --workers 24      # 2,400-replication extension (~2.3 CPU-hours)
+python src/anchor.py                      # real-panel anchor
+python note/make_note_assets.py && python note/make_a4_assets.py
 ```
 Every replication is seeded with `SeedSequence([20, cell_id, rep])` and every calibration panel with `SeedSequence([10000, C, rho_index, rep])`, so the results do not depend on the worker count. The path to a checkout of `crypto-adverse-selection` is set by the `CAS_REPO` environment variable.
 
@@ -63,10 +70,20 @@ Every replication is seeded with `SeedSequence([20, cell_id, rep])` and every ca
 - **Pooling across rho is approximate:** 43 (C, statistic, rho) entries fall outside 0.05 +/- 0.02: 34 from S3 (mostly its discreteness), 4 S1, 3 S4, 2 S2. At large C the S1 and S2 thresholds over-withhold at rho 0.5 (0.083 and 0.092 at C = 50) and under-withhold at rho 94 (0.025 and 0.027 at C = 50; near nominal at C = 20 and 30). Since failing cells sit at high rho, false-withhold there runs at or below nominal.
 - **Four candidates were compared,** so the best one's numbers carry a selection effect. It is small here, because the bar is missed anyway.
 
+### Amendment 4 (4 Dec 2026; locked, pushed to GitHub and OpenTimestamped before any of its code ran)
+Spec `decisions/amendment_4.md`, proof `decisions/timestamps/`, code `src/amendment4.py`, results `results/amendment4/`.
+- **T2, mechanism (all three predictions hold).** In the 94 failing cells, panels with no cluster draw above sigma are 24% of panels but carry 64% of the t interval's false rejections: t rejects 53.6% of them against 9.4% of tail-draw panels (higher in 68 of 68 eligible cells). S1 withholds 82.7% of tail-draw panels against 48.4% of no-draw panels (66 of 68 cells), and 84.6% of withheld panels are tail draws. The one-sided 5% test of a positive mean has size 0.007 (max cell 0.025).
+- **T3, repairs (both predictions hold).** Repair = null rate <= 0.10 and mean power >= 0.50 at +/-3 SD. Johnson's skewness-adjusted t repairs 52 of 70 failing cells at skewness 4-11.16 and 4 of 24 at 414.36; percentile-t 35 and 0; Mammen wild 22 and 0; CR1 (G-1), CR2 + Bell-McCaffrey and Webb wild none. Johnson's power is 0.996 for effects in the tail direction but 0.523 in the other. A tie bug in the bootstrap p-value (rounding decided exact ties at C <= 8) was found by the checker and fixed with the library's 1e-9 slack; no verdict changed.
+- **T5, regression slope ((a) holds, (b) fails).** With half the clusters treated, CR1 (G-1) stays at or below 0.063 at skewness 4 and 414. With a fifth treated it over-rejects already under Gaussian effects (0.080-0.167) and skewness 414 lowers that rate by 0.013-0.097 instead of raising it.
+
+### Descriptive additions (not hashed)
+- **Precision (`src/precision.py`, `results/precision/`).** 290 cells with any joint-method rate in [0.07, 0.15] extended to 2,400 replications (500,400 new); percentile recomputed with 999 resamples everywhere. Every recomputed verdict matched all 418,800 stored replications. The failing set stays at 94 cells (4 out, 4 in, all near 0.10); the 999-resample percentile moves rates by -0.003 on average, at most 0.020.
+- **Real-panel anchor (`src/anchor.py`, `results/anchor.json`).** The three per-symbol markout panels of `crypto-adverse-selection` sit at rho 0.67-2.9 with |sample skewness| <= 1.14 (a lower bound); the fitted lognormal sigma is 0.04-0.41 but its 95% interval reaches 6.3 and 15 for two panels, so shape is not identified at 13-20 clusters.
+
 ## What these results do not show
 - Everything is synthetic: one DGP family (centred lognormal effects, right skew only, independent row-level weights, no date shock), at one panel size (12 x 12). Effects correlated with weights, left skew, date shocks and other panel sizes are untested.
 - C = 5 is outside both parts by construction (no verdicts for four methods, wild cannot reject), so the size map and the detection rates cover C = 8 to 50.
-- The withheld-vs-let-through finding in Part 2 was not pre-registered; the explanation offered for it is an interpretation.
+- The withheld-vs-let-through finding in Part 2 was first seen after the results; its explanation was then tested under Amendment 4 (T2) and held.
 - rho = 94 matches the note's 0.42 cell in cluster-effect SD only (Amendment 2a item 1); the note's cell has equal weights and a 40-row x 10-date panel.
 - rho is nominal. With row weights the noise in a weighted 12-row cluster mean is about 1.4 times the equal-weight value at weight skew 1.0 (1.65 = sqrt(e) is the many-row limit quoted in Amendment 2).
 - Rates are among verdicts for percentile, t, two-way and CGM, and over all panels for wild. Read the verdict rates alongside them, above all in the weight block.
