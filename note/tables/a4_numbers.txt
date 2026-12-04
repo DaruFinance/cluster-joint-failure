@@ -34,7 +34,8 @@ anchor {"venue": "Binance USD-M", "coins": 15, "coin_days": 4785, "kish_coins": 
 anchor {"venue": "Hyperliquid", "coins": 20, "coin_days": 1580, "kish_coins": 5.430775527824393, "noise_sd": 1.2021045707737341, "effect_sd": 0.23141840499997318, "rho": 1.102140310592003, "rho_row_scale": 0.6668778158101702, "sample_skewness": -0.04420917144148953, "skewness_cap_at_C": 3.82367624152464, "lognormal_sigma": 0.036043991403173894, "lognormal_sigma_ci95": [0.002526288570475949, 0.7250030444101746], "implied_skewness": -0.10821397705507523, "implied_skewness_ci95": [-0.00757889392701648, -3.0697921559569488], "tail_direction": "negative"}
 anchor {"venue": "Daily fill counts, three venues", "coins": 48, "coin_days": 9983, "kish_coins": 36.95670226727191, "noise_sd": 14216.19730850704, "effect_sd": 11274.254801723779, "rho": 16.69146018606683, "rho_row_scale": 2.7472300377228955, "sample_skewness": 1.9822320565360714, "skewness_cap_at_C": 6.501204593687349, "lognormal_sigma": 1.899684234546017, "lognormal_sigma_ci95": [1.5914926584815696, 2.115490399159124], "implied_skewness": 233.27634907702708, "implied_skewness_ci95": [49.66655712700669, 836.9309308690401], "tail_direction": "positive"}
 anchor returns {"clusters": 50, "rows": 115948, "full_mean": 0.0016884906128507996, "rho": 0.29160354889257134, "realised_skewness": 0.9541032183406087, "kish": 46.62079695682019, "cap": 6.652460597403039}
-anchor marks {(4.0, '1'): ['a', 'b'], (1.0, '0'): ['c'], (16.0, '2'): ['d'], (0.5, '1'): ['e']}
+anchor miss8 {'fills': 0.25320922148794706, 'returns': 0.07191200469603326}
+anchor marks {(4.0, '1'): ['a', 'b'], (1.0, '0'): ['c'], (16.0, '6'): ['d'], (0.5, '2'): ['e']}
 precision: extended 290 cells, 500400 new replications; fence mismatches {'percentile': 0, 't': 0, 'two_way': 0, 'wild': 0}
 precision: failing at the longer runs 94 lost [87, 153, 309, 369] gained [136, 244, 305, 436]
 precision: percentile 999 minus 400, mean -0.0026, max abs 0.0202

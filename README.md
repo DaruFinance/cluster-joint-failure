@@ -95,6 +95,9 @@ Spec `decisions/amendment_5.md`, code `src/amendment5.py`, results `results/amen
 Spec `decisions/amendment_6.md`, data `data/top50_logret.parquet` (hash in `data/top50_logret.sha256`), code `src/amendment6.py`, results `results/amendment6/r1.json`.
 - **R1, returns panel.** Daily simple returns of 50 Binance spot coins, 2017-2026 (115,948 coin-days): rho 0.29, realised skewness 0.95, far from the failing region. On 2,000 coin subsets per C, t rejects the full-panel mean 0.029 / 0.022 / 0.015 at C = 8 / 13 / 20 without replacement and 0.033 / 0.048 / 0.044 with replacement; only the percentile bootstrap exceeds 5% (0.092 at C = 8). The locked expectation (t at most 10% at every C) held.
 
+### Placing real panels by the chance of missing the heavy clusters (descriptive)
+Within the lognormal family, skewness indexes the chance that a panel draws none of the clusters carrying half the mean (U_c > sigma: one in 5 / 9 / 44 at skewness 4 / 11.16 / 414.36). For the whole-population panels the same chance is computed directly: the 7 of 48 fill-count markets carrying half of all fills are missed by a subset of 8 with probability 0.25 without replacement (0.28 with), as for a lognormal at skewness 6, where the map's t rate at rho 16 is 0.17-0.19 against 0.15-0.18 observed. The returns panel (13 heavy coins, 0.07 at C = 8) matches skewness 2 and sits at rho 0.29. Computed in `note/make_a5_assets.py` (`heavy_miss`).
+
 ## Lock timing
 For Amendments 4, 5 and 6 the amendment was committed, pushed and submitted to OpenTimestamps first; the code was written after that and run only after it. The computations take minutes, which is why results follow the locks by minutes (Amendment 5: lock 17:17, results 17:28). The fill-count panel for Amendment 5 was chosen after its rho and skewness (and those of other activity measures) had been computed, but before any test on it.
 

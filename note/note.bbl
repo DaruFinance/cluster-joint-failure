@@ -1,9 +1,14 @@
-\begin{thebibliography}{49}
+\begin{thebibliography}{53}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
   \providecommand{\doi}[1]{doi: #1}\else
   \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Axtell(2001)]{Axtell2001}
+Robert~L. Axtell.
+\newblock Zipf distribution of {U.S.} firm sizes.
+\newblock \emph{Science}, 293\penalty0 (5536):\penalty0 1818--1820, 2001.
 
 \bibitem[Bahadur and Savage(1956)]{BahadurSavage1956}
 R.~R. Bahadur and Leonard~J. Savage.
@@ -177,6 +182,13 @@ Peter Hall.
 \newblock Springer Series in Statistics. Springer, New York, 1992.
 \newblock \doi{10.1007/978-1-4612-4384-7}.
 
+\bibitem[Hidiroglou(1986)]{Hidiroglou1986}
+M.~A. Hidiroglou.
+\newblock The construction of a self-representing stratum of large units in
+  survey design.
+\newblock \emph{The American Statistician}, 40\penalty0 (1):\penalty0 27--31,
+  1986.
+
 \bibitem[Ibragimov et~al.(2015)Ibragimov, Ibragimov, and
   Walden]{IbragimovIbragimovWalden2015}
 Marat Ibragimov, Rustam Ibragimov, and Johan Walden.
@@ -208,6 +220,11 @@ Elizabeth Koehler, Elizabeth Brown, and Sebastien J.-P.~A. Haneuse.
 \newblock \emph{The American Statistician}, 63\penalty0 (2):\penalty0 155--162,
   2009.
 \newblock \doi{10.1198/tast.2009.0030}.
+
+\bibitem[Lavall{\'e}e and Hidiroglou(1988)]{LavalleeHidiroglou1988}
+Pierre Lavall{\'e}e and M.~A. Hidiroglou.
+\newblock On the stratification of skewed populations.
+\newblock \emph{Survey Methodology}, 14\penalty0 (1):\penalty0 33--43, 1988.
 
 \bibitem[Lee and Steigerwald(2018)]{LeeSteigerwald2018}
 Chang~Hyung Lee and Douglas~G. Steigerwald.
@@ -314,6 +331,12 @@ Joseph~P. Romano.
 \newblock \emph{Scandinavian Journal of Statistics}, 31\penalty0 (4):\penalty0
   567--584, 2004.
 \newblock \doi{10.1111/j.1467-9469.2004.00407.x}.
+
+\bibitem[S{\"a}rndal et~al.(1992)S{\"a}rndal, Swensson, and
+  Wretman]{SarndalSwenssonWretman1992}
+Carl-Erik S{\"a}rndal, Bengt Swensson, and Jan Wretman.
+\newblock \emph{Model Assisted Survey Sampling}.
+\newblock Springer, New York, 1992.
 
 \bibitem[Schucany and Ng(2006)]{SchucanyNg2006}
 William~R. Schucany and H.~K.~Tony Ng.

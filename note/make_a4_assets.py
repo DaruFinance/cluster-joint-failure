@@ -196,14 +196,26 @@ def failing_marked():
     ids = set(json.loads((RES / "failing_cells.json").read_text())["primary_0.10"])
     an = json.loads((RES / "anchor.json").read_text())
     marks = {}
+    import amendment5 as a5
+    import amendment6 as a6
+    sys.path.insert(0, str(ROOT / "note"))
+    from make_a5_assets import heavy_miss
+    from scipy.stats import norm
+    _, FM, FW = a5.load_real()
+    _, RM, RW, _ = a6.load_returns()
+    miss8 = {"fills": heavy_miss(FM, FW, 8)[1], "returns": heavy_miss(RM, RW, 8)[1]}
+    say("anchor miss8", miss8)
     rr = returns_row()
     an["returns"] = dict(rho=rr["rho"], sample_skewness=rr["realised_skewness"])
     for v, sym in (("bybit_perp", "a"), ("binance_um", "b"), ("hyperliquid", "c"), ("fills", "d"), ("returns", "e")):
         rho = an[v]["rho"]
         row = min(core.RHOS, key=lambda r: abs(math.log(r / rho)))
-        # |sample skewness|: a lower bound for the markouts, the realised value for the 48 and 50 whole populations
-        sk = abs(an[v]["sample_skewness"])
-        col = min([lab for lab, _, _ in core.SKEWS[:5]], key=lambda lab: abs(float(lab) - sk))
+        if v in ("fills", "returns"):
+            # whole populations: the lognormal skewness with the same chance that 8 clusters miss the half-total set
+            col = min([(lab, sg) for lab, _, sg in core.SKEWS[1:]], key=lambda x: abs(norm.cdf(x[1]) ** 8 - miss8[v]))[0]
+        else:  # |sample skewness|, a lower bound for the markouts
+            sk = abs(an[v]["sample_skewness"])
+            col = min([lab for lab, _, _ in core.SKEWS[:5]], key=lambda lab: abs(float(lab) - sk))
         marks.setdefault((row, col), []).append(sym)
     main = [c for c in cells if c["block"] == "main"]
     skews = [lab for lab, _, _ in core.SKEWS]

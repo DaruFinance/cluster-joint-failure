@@ -80,22 +80,41 @@ def slope_split():
     say("X2 treated-tail rates (TT, TN):", allt)
 
 
+def heavy_miss(M, W, C):
+    """Smallest set of clusters carrying half the weighted total; chance a C-subset without replacement misses it all."""
+    from math import comb
+    tot = M * W
+    o = np.argsort(-tot)
+    k = int(np.searchsorted(np.cumsum(tot[o]) / tot.sum(), 0.5)) + 1
+    return k, comb(len(M) - k, C) / comb(len(M), C), (1 - k / len(M)) ** C
+
+
 def real():
+    import sys
+    sys.path.insert(0, str(ROOT / "src"))
+    import amendment5 as a5
+    import amendment6 as a6
+    _, FM, FW = a5.load_real()
+    _, RM, RW, _ = a6.load_returns()
     x = json.loads((RES / "amendment5" / "x3.json").read_text())
     r6 = json.loads((RES / "amendment6" / "r1.json").read_text())
-    lines = [r"\multicolumn{11}{l}{\emph{daily fill counts, 48 markets}}\\"]
+    lines = [r"\multicolumn{12}{l}{\emph{daily fill counts, 48 markets}}\\"]
     for C in (8, 13, 20):
         r = x[f"C{C}"]
         w = r6["fills_descriptive"][f"C{C}_with"]["note_t"]
-        lines.append(f"\\quad $C={C}$ & {r['note_t']:.3f} & {w:.3f} & {r['percentile']:.3f} & {r['sign_flip']:.3f} & {r['cr2_bm']:.3f} & "
+        k, mw, mr = heavy_miss(FM, FW, C)
+        say("MISS", C, "k", k, "without", round(mw, 3), "with", round(mr, 3))
+        lines.append(f"\\quad $C={C}$ & {mw:.3f} & {r['note_t']:.3f} & {w:.3f} & {r['percentile']:.3f} & {r['sign_flip']:.3f} & {r['cr2_bm']:.3f} & "
                      f"{r['pct_t']:.3f} & {r['johnson_w']:.3f} & {r['s1_withhold_rate']:.2f} & "
                      f"{r['t_rate_withheld']:.3f} & {r['t_rate_let_through']:.3f}\\\\")
         say("X3", C, json.dumps(r), "with replacement t", w)
-    lines.append(r"\multicolumn{11}{l}{\emph{daily returns, 50 coins}}\\")
+    lines.append(r"\multicolumn{12}{l}{\emph{daily returns, 50 coins}}\\")
     for C in (8, 13, 20):
         r = r6["returns"][f"C{C}_without"]
         w = r6["returns"][f"C{C}_with"]["note_t"]
-        lines.append(f"\\quad $C={C}$ & {r['note_t']:.3f} & {w:.3f} & {r['percentile']:.3f} & {r['sign_flip']:.3f} & {r['cr2_bm']:.3f} & "
+        k, mw, mr = heavy_miss(RM, RW, C)
+        say("MISS", C, "k", k, "without", round(mw, 3), "with", round(mr, 3))
+        lines.append(f"\\quad $C={C}$ & {mw:.3f} & {r['note_t']:.3f} & {w:.3f} & {r['percentile']:.3f} & {r['sign_flip']:.3f} & {r['cr2_bm']:.3f} & "
                      f"{r['pct_t']:.3f} & {r['johnson_w']:.3f} & {r['s1_withhold_rate']:.2f} & "
                      f"{r['t_rate_withheld']:.3f} & {r['t_rate_let_through']:.3f}\\\\")
         say("R1", C, json.dumps(r), "with replacement", json.dumps(r6["returns"][f"C{C}_with"]))
