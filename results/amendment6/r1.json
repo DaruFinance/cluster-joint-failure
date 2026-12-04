@@ -1,0 +1,140 @@
+{
+ "returns": {
+  "panel": {
+   "clusters": 50,
+   "rows": 115948,
+   "full_mean": 0.0016884906128507996,
+   "rho": 0.29160354889257134,
+   "realised_skewness": 0.9541032183406087
+  },
+  "C8_without": {
+   "percentile": 0.092,
+   "note_t": 0.029,
+   "sign_flip": 0.0365,
+   "cr2_bm": 0.0315,
+   "pct_t": 0.043,
+   "johnson_w": 0.0295,
+   "note_t_verdict_rate": 1.0,
+   "s1_withhold_rate": 0.1155,
+   "t_rate_withheld": 0.030303030303030304,
+   "t_rate_let_through": 0.02882984737139627
+  },
+  "C8_with": {
+   "percentile": 0.1085,
+   "note_t": 0.0325,
+   "sign_flip": 0.044,
+   "cr2_bm": 0.038,
+   "pct_t": 0.049,
+   "johnson_w": 0.0345,
+   "note_t_verdict_rate": 1.0,
+   "s1_withhold_rate": 0.1175,
+   "t_rate_withheld": 0.0425531914893617,
+   "t_rate_let_through": 0.031161473087818695
+  },
+  "C13_without": {
+   "percentile": 0.052,
+   "note_t": 0.0225,
+   "sign_flip": 0.03,
+   "cr2_bm": 0.0235,
+   "pct_t": 0.032,
+   "johnson_w": 0.025,
+   "note_t_verdict_rate": 1.0,
+   "s1_withhold_rate": 0.2285,
+   "t_rate_withheld": 0.01312910284463895,
+   "t_rate_let_through": 0.025275437459494492
+  },
+  "C13_with": {
+   "percentile": 0.096,
+   "note_t": 0.0475,
+   "sign_flip": 0.053,
+   "cr2_bm": 0.0485,
+   "pct_t": 0.057,
+   "johnson_w": 0.0475,
+   "note_t_verdict_rate": 1.0,
+   "s1_withhold_rate": 0.215,
+   "t_rate_withheld": 0.023255813953488372,
+   "t_rate_let_through": 0.054140127388535034
+  },
+  "C20_without": {
+   "percentile": 0.0275,
+   "note_t": 0.0145,
+   "sign_flip": 0.0155,
+   "cr2_bm": 0.0145,
+   "pct_t": 0.0185,
+   "johnson_w": 0.013,
+   "note_t_verdict_rate": 1.0,
+   "s1_withhold_rate": 0.3665,
+   "t_rate_withheld": 0.009549795361527967,
+   "t_rate_let_through": 0.017363851617995266
+  },
+  "C20_with": {
+   "percentile": 0.081,
+   "note_t": 0.0445,
+   "sign_flip": 0.0495,
+   "cr2_bm": 0.0455,
+   "pct_t": 0.0545,
+   "johnson_w": 0.0465,
+   "note_t_verdict_rate": 1.0,
+   "s1_withhold_rate": 0.3265,
+   "t_rate_withheld": 0.03215926493108729,
+   "t_rate_let_through": 0.050482553823311065
+  }
+ },
+ "fills_descriptive": {
+  "markets_carrying_half": 7,
+  "top_markets": [
+   "bybit_perp:BTC",
+   "binance_um:BTCUSDT",
+   "binance_um:SOLUSDT",
+   "binance_um:1000PEPEUSDT",
+   "binance_um:ETHUSDT",
+   "bybit_perp:ETH",
+   "binance_um:OPUSDT"
+  ],
+  "top_shares": [
+   0.12213095841620247,
+   0.09884759645998631,
+   0.06785287720821168,
+   0.06505660742673523,
+   0.059844549120830405,
+   0.0489621986741483,
+   0.03907706440293595
+  ],
+  "C8_with": {
+   "percentile": 0.3,
+   "note_t": 0.1775,
+   "sign_flip": 0.237,
+   "cr2_bm": 0.179,
+   "pct_t": 0.1195,
+   "johnson_w": 0.0705,
+   "note_t_verdict_rate": 1.0,
+   "s1_withhold_rate": 0.3195,
+   "t_rate_withheld": 0.0406885758998435,
+   "t_rate_let_through": 0.2417340191036003
+  },
+  "C13_with": {
+   "percentile": 0.2115,
+   "note_t": 0.1665,
+   "sign_flip": 0.1895,
+   "cr2_bm": 0.1645,
+   "pct_t": 0.111,
+   "johnson_w": 0.0605,
+   "note_t_verdict_rate": 1.0,
+   "s1_withhold_rate": 0.5715,
+   "t_rate_withheld": 0.03762029746281715,
+   "t_rate_let_through": 0.338389731621937
+  },
+  "C20_with": {
+   "percentile": 0.139,
+   "note_t": 0.1125,
+   "sign_flip": 0.1375,
+   "cr2_bm": 0.1105,
+   "pct_t": 0.0835,
+   "johnson_w": 0.0655,
+   "note_t_verdict_rate": 1.0,
+   "s1_withhold_rate": 0.8085,
+   "t_rate_withheld": 0.04700061842918986,
+   "t_rate_let_through": 0.38903394255874674
+  }
+ }
+}

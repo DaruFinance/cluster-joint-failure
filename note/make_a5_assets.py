@@ -28,19 +28,30 @@ def say(*a):
 
 
 def bars():
+    """One table for every alternative: the pre-specified repair count and the stricter power bars."""
     x = json.loads((RES / "amendment5" / "x1.json").read_text())
+    t3 = json.loads((RES / "amendment4" / "t3.json").read_text())["cells"]
+    fc = set(json.loads((RES / "failing_cells.json").read_text())["primary_0.10"])
+    F = [r for r in t3 if r["cell_id"] in fc]
+    ctrl = [r for r in t3 if r["block"] == "main" and r["skew_label"] == "0" and r["C"] >= 8]
+    mid = [r for r in F if r["skew_label"] != "414.36"]
+    top = [r for r in F if r["skew_label"] == "414.36"]
+    mean = lambda rs, k: float(np.mean([r[k] for r in rs if r[k] is not None]))  # noqa: E731
+    g = [r["note_t_null"] for r in ctrl if r["note_t_null"] is not None]
+    lines = [f"$t$ (Section~\\ref{{sec:fail}}) & {min(g):.3f}--{max(g):.3f} & {mean(mid, 'note_t_null'):.3f} & "
+             f"{mean(top, 'note_t_null'):.3f} & {mean(F, 'note_t_plus'):.2f} & {mean(F, 'note_t_minus'):.2f} & -- & -- & -- & --\\\\"]
     names = [("cr1_g1", "CR1, $G-1$"), ("cr2_bm", "CR2, Bell--McCaffrey"), ("wild_webb", "Wild, Webb"),
              ("wild_mammen", "Wild, Mammen"), ("pct_t", "Percentile-$t$"), ("johnson", "Johnson, unweighted"),
-             ("johnson_w", "Johnson, weighted"), ("johnson_w_gated", "Johnson, weighted, abstaining")]
-    lines = []
+             ("johnson_w", "Johnson, weighted$^*$"), ("johnson_w_gated", "Johnson, weighted, abstaining$^*$")]
     for k, name in names:
         t = x["repairs"][k]
-        cells = [f"{t[f'{d}_{b}']['4-11.16'][0]}/{t[f'{d}_{b}']['414.36'][0]}" for d in ("avg", "weak") for b in (0.5, 0.6, 0.7)]
         sm = x["summary"][k]
-        lines.append(f"{name} & {sm['gauss_min']:.3f}--{sm['gauss_max']:.3f} & {sm['null_mid']:.3f} & "
-                     f"{sm['power_minus']:.2f} & " + " & ".join(cells) + r"\\")
+        cells = [f"{t[f'avg_0.5']['4-11.16'][0]}/{t[f'avg_0.5']['414.36'][0]}"] + \
+                [f"{t[f'weak_{b}']['4-11.16'][0]}/{t[f'weak_{b}']['414.36'][0]}" for b in (0.5, 0.6, 0.7)]
+        lines.append(f"{name} & {sm['gauss_min']:.3f}--{sm['gauss_max']:.3f} & {sm['null_mid']:.3f} & {sm['null_top']:.3f} & "
+                     f"{sm['power_plus']:.2f} & {sm['power_minus']:.2f} & " + " & ".join(cells) + "\\\\")
         say("X1", k, json.dumps(sm), json.dumps(t))
-    (TAB / "tab_bars.tex").write_text("\n".join(lines) + "\n")
+    (TAB / "tab_repair_all.tex").write_text("\n".join(lines) + "\n")
 
 
 def slope_split():
@@ -71,14 +82,24 @@ def slope_split():
 
 def real():
     x = json.loads((RES / "amendment5" / "x3.json").read_text())
-    lines = []
+    r6 = json.loads((RES / "amendment6" / "r1.json").read_text())
+    lines = [r"\multicolumn{11}{l}{\emph{daily fill counts, 48 markets}}\\"]
     for C in (8, 13, 20):
         r = x[f"C{C}"]
-        lines.append(f"$C={C}$ & {r['note_t']:.3f} & {r['percentile']:.3f} & {r['sign_flip']:.3f} & {r['cr2_bm']:.3f} & "
+        w = r6["fills_descriptive"][f"C{C}_with"]["note_t"]
+        lines.append(f"\\quad $C={C}$ & {r['note_t']:.3f} & {w:.3f} & {r['percentile']:.3f} & {r['sign_flip']:.3f} & {r['cr2_bm']:.3f} & "
                      f"{r['pct_t']:.3f} & {r['johnson_w']:.3f} & {r['s1_withhold_rate']:.2f} & "
                      f"{r['t_rate_withheld']:.3f} & {r['t_rate_let_through']:.3f}\\\\")
-        say("X3", C, json.dumps(r))
-    say("X3 panel", {k: v for k, v in x.items() if not k.startswith("C")})
+        say("X3", C, json.dumps(r), "with replacement t", w)
+    lines.append(r"\multicolumn{11}{l}{\emph{daily returns, 50 coins}}\\")
+    for C in (8, 13, 20):
+        r = r6["returns"][f"C{C}_without"]
+        w = r6["returns"][f"C{C}_with"]["note_t"]
+        lines.append(f"\\quad $C={C}$ & {r['note_t']:.3f} & {w:.3f} & {r['percentile']:.3f} & {r['sign_flip']:.3f} & {r['cr2_bm']:.3f} & "
+                     f"{r['pct_t']:.3f} & {r['johnson_w']:.3f} & {r['s1_withhold_rate']:.2f} & "
+                     f"{r['t_rate_withheld']:.3f} & {r['t_rate_let_through']:.3f}\\\\")
+        say("R1", C, json.dumps(r), "with replacement", json.dumps(r6["returns"][f"C{C}_with"]))
+    say("R1 panel", json.dumps(r6["returns"]["panel"]), "fills top", json.dumps({k: v for k, v in r6["fills_descriptive"].items() if not k.startswith("C")}))
     (TAB / "tab_real.tex").write_text("\n".join(lines) + "\n")
 
 
@@ -102,15 +123,33 @@ def prop():
             ob = f"{o['t_reject'] / n:.2f} ({n})" if n >= 20 else "--"
             pre = f"{lab} & {kappa:+.2f} & " if first else " & & "
             first = False
-            lines.append(f"{pre}{C} & {pa:.3f} & {pr:.2f} & {ob}\\\\")
+            pp = "--" if lab == "414.36" else f"{pr:.2f}"
+            lines.append(f"{pre}{C} & {pa:.3f} & {pp} & {ob}\\\\")
             say("PROP", lab, C, "P(A)", round(pa, 3), "kappa", round(kappa, 3), "pred", round(pr, 3), "obs", ob)
         lines.append(r"\addlinespace")
     (TAB / "tab_prop.tex").write_text("\n".join(lines[:-1]) + "\n")
 
 
+def fills_bound():
+    """Proposition 1's split on the empirical fill-count distribution (descriptive)."""
+    import sys
+    sys.path.insert(0, str(ROOT / "src"))
+    import amendment5 as a5
+    _, M, _ = a5.load_real()
+    o = np.argsort(-M)
+    k = int(np.searchsorted(np.cumsum(M[o]) / M.sum(), 0.5)) + 1
+    rest = M[o[k:]]
+    kappa = (rest.mean() - M.mean()) / rest.std()
+    for C in (8, 13, 20):
+        pa = (1 - k / len(M)) ** C
+        pr = nct.cdf(-tdist.ppf(0.975, C - 1), C - 1, math.sqrt(C) * kappa)
+        say("FILLS-PROP", "k", k, "kappa", round(kappa, 3), "C", C, "P(A) with replacement", round(pa, 3),
+            "pred rej|A", round(pr, 3), "lower bound", round(pa * pr, 3))
+
+
 def main():
     TAB.mkdir(parents=True, exist_ok=True)
-    bars(); slope_split(); real(); prop()
+    bars(); slope_split(); real(); prop(); fills_bound()
     (TAB / "a5_numbers.txt").write_text("\n".join(OUT) + "\n")
     print("\n".join(OUT))
 

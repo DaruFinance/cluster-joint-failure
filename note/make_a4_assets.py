@@ -174,7 +174,20 @@ def anchor():
         lines.append(f"{a['venue']} & {a['coins']} & {a['kish_coins']:.1f} & {a['rho']:.1f} & {a['sample_skewness']:+.2f} & "
                      f"{a['skewness_cap_at_C']:.2f} & {a['lognormal_sigma']:.2f} & {a['implied_skewness']:+.1f}\\\\")
         say("anchor", json.dumps(a))
+    r = returns_row()
+    lines.append(f"Daily returns, 50 coins & {r['clusters']} & {r['kish']:.1f} & {r['rho']:.2f} & {r['realised_skewness']:+.2f} & "
+                 f"{r['cap']:.2f} & -- & --\\\\")
+    say("anchor returns", json.dumps(r))
     (TAB / "tab_anchor.tex").write_text("\n".join(lines) + "\n")
+
+
+def returns_row():
+    import amendment6 as a6
+    _, m, W, within = a6.load_returns()
+    r = json.loads((RES / "amendment6" / "r1.json").read_text())["returns"]["panel"]
+    C = len(m)
+    r.update(kish=float(core.effective_clusters(W)), cap=(C - 2) * (C - 1) / C ** 1.5)
+    return r
 
 
 def failing_marked():
@@ -183,14 +196,14 @@ def failing_marked():
     ids = set(json.loads((RES / "failing_cells.json").read_text())["primary_0.10"])
     an = json.loads((RES / "anchor.json").read_text())
     marks = {}
-    for v, sym in (("bybit_perp", "a"), ("binance_um", "b"), ("hyperliquid", "c"), ("fills", "d")):
+    rr = returns_row()
+    an["returns"] = dict(rho=rr["rho"], sample_skewness=rr["realised_skewness"])
+    for v, sym in (("bybit_perp", "a"), ("binance_um", "b"), ("hyperliquid", "c"), ("fills", "d"), ("returns", "e")):
         rho = an[v]["rho"]
         row = min(core.RHOS, key=lambda r: abs(math.log(r / rho)))
-        if v == "fills":  # shape identified at 48 clusters: nearest fitted lognormal sigma
-            col = min([(lab, sg) for lab, _, sg in core.SKEWS[1:]], key=lambda x: abs(x[1] - an[v]["lognormal_sigma"]))[0]
-        else:  # |sample skewness|, a lower bound
-            sk = abs(an[v]["sample_skewness"])
-            col = min([lab for lab, _, _ in core.SKEWS[:5]], key=lambda lab: abs(float(lab) - sk))
+        # |sample skewness|: a lower bound for the markouts, the realised value for the 48 and 50 whole populations
+        sk = abs(an[v]["sample_skewness"])
+        col = min([lab for lab, _, _ in core.SKEWS[:5]], key=lambda lab: abs(float(lab) - sk))
         marks.setdefault((row, col), []).append(sym)
     main = [c for c in cells if c["block"] == "main"]
     skews = [lab for lab, _, _ in core.SKEWS]
