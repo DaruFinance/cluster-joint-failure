@@ -1,0 +1,48 @@
+S1 t-rate withheld: pooled 0.162 (cell-clustered SE 0.012); cell mean 0.137 (SE 0.009) over 94 cells; counts 7756/47809
+S1 t-rate let through: pooled 0.300 (cell-clustered SE 0.018); cell mean 0.392 (SE 0.026) over 84 cells; counts 4970/16573
+S1 t-rate all: pooled 0.198 (cell-clustered SE 0.010); cell mean 0.195 (SE 0.009) over 94 cells; counts 12726/64382
+S1 per-cell difference (let through minus withheld): mean 0.260 (SE 0.019), positive in 83 of 84 cells
+T2 none: panels 16196 verdicts 15100 t 8088 rate pooled 0.5356 se 0.0241 cellmean 0.6792 se 0.0215; neg share 0.9995; one-sided 0.0004; S1 withheld 0.4838 se 0.0514 cellmean 0.3629
+T2 tail: panels 52204 verdicts 49282 t 4638 rate pooled 0.0941 se 0.0070 cellmean 0.0709 se 0.0056; neg share 0.9776; one-sided 0.0090; S1 withheld 0.8265 se 0.0223 cellmean 0.8114
+T2 eligible (a) cells 68 none higher in 68 | (b) eligible 68 tail higher in 66 | withheld share tail 0.8463 | one-sided pooled 0.007 max cell 0.0252 | verdicts {'a': True, 'b': True, 'c': True} | t recompute mismatches 0
+T2 share of false rejections on no-draw panels 0.6355 of 12726 ; no-draw share of panels 0.2368
+T2 by C (no-draw rate, tail rate): {8: (0.478, 0.021), 11: (0.555, 0.042), 13: (0.559, 0.061), 20: (0.52, 0.109), 30: (0.671, 0.113), 50: (0.596, 0.143)}
+T3 note_t: gauss C>=8 0.037-0.070 mean 0.052; null mean 4-11 0.150; 414 0.325; power 0.909; repairs --/70 --/24
+T3 cr1_g1: gauss C>=8 0.037-0.073 mean 0.056; null mean 4-11 0.163; 414 0.345; power 0.915; repairs 0/70 0/24
+T3 cr2_bm: gauss C>=8 0.037-0.070 mean 0.052; null mean 4-11 0.149; 414 0.320; power 0.905; repairs 0/70 0/24
+T3 pct_t: gauss C>=8 0.038-0.082 mean 0.059; null mean 4-11 0.105; 414 0.227; power 0.819; repairs 35/70 0/24
+T3 wild_mammen: gauss C>=8 0.000-0.050 mean 0.023; null mean 4-11 0.088; 414 0.243; power 0.733; repairs 22/70 0/24
+T3 wild_webb: gauss C>=8 0.035-0.067 mean 0.051; null mean 4-11 0.143; 414 0.317; power 0.919; repairs 0/70 0/24
+T3 johnson: gauss C>=8 0.037-0.065 mean 0.049; null mean 4-11 0.088; 414 0.178; power 0.760; repairs 52/70 4/24
+T3 verdict {'some_method_repairs_majority_4_to_11': True, 'no_method_repairs_majority_414': True, 'best_share_4_to_11': 0.7428571428571429, 'best_share_414': 0.16666666666666666}
+T3 johnson null by C at skew 4: {8: 0.087, 11: 0.075, 13: 0.078, 20: 0.075, 30: 0.062, 50: 0.059}
+T3 johnson null by C at skew 11.16: {8: 0.131, 11: 0.106, 13: 0.099, 20: 0.085, 30: 0.07, 50: 0.077}
+T3 johnson null by C at skew 414.36: {8: 0.239, 11: 0.23, 13: 0.206, 20: 0.169, 30: 0.167, 50: 0.115}
+T3 johnson repaired 414 cells: [(323, 30, 94.0, 1.0, 0.098), (377, 50, 94.0, 1.0, 0.072), (409, 50, 94.0, 1.5, 0.055), (441, 50, 94.0, 2.5, 0.077)]
+T3 johnson power plus/minus mean: 0.996 0.523 | note_t: 0.968 0.849
+T3 johnson main grid null at skew 0.5: 0.030-0.077
+T3 johnson main grid null at skew 1: 0.038-0.080
+T3 johnson main grid null at skew 2: 0.035-0.072
+T3 johnson main grid null at skew 4: 0.037-0.092
+T5 verdict {'a': True, 'b': False}
+T5 (b) differences 414 minus 0 at pi 0.2: [-0.018, -0.097, -0.057, -0.053, -0.027, -0.013]
+T5 (a) max CR1 at pi 0.5 skew>=4: 0.063
+T5 gauss pi 0.2 CR1 range: 0.08 0.167
+T5 wild range: 0.02 0.082
+anchor {"venue": "Bybit perpetuals", "coins": 13, "coin_days": 3618, "kish_coins": 5.957390613438363, "noise_sd_bp": 0.3125037260985258, "effect_sd_bp": 0.25808024929263745, "rho": 2.860817755907062, "sample_skewness": -1.1420180051291657, "skewness_cap_at_C": 2.8161702269896245, "lognormal_sigma": 0.31207765400824683, "lognormal_sigma_ci95": [2.437931651725046e-06, 15.178711263010758], "implied_skewness": -0.9922144271442759, "implied_skewness_ci95": [-7.313768622294991e-06, -1.2240309376977797e+150], "tail_direction": "negative"}
+anchor {"venue": "Binance USD-M", "coins": 15, "coin_days": 4785, "kish_coins": 10.728444752469857, "noise_sd_bp": 0.1807185480072202, "effect_sd_bp": 0.11262407075126273, "rho": 2.1588333333513208, "sample_skewness": 1.0193627987203924, "skewness_cap_at_C": 3.1328131955988883, "lognormal_sigma": 0.40869711387844104, "lognormal_sigma_ci95": [0.004770784825198485, 6.275568710047339], "implied_skewness": 1.356629860376052, "implied_skewness_ci95": [0.014312544501422322, 4.5245432233324614e+25], "tail_direction": "positive"}
+anchor {"venue": "Hyperliquid", "coins": 20, "coin_days": 1580, "kish_coins": 5.430775527824393, "noise_sd_bp": 1.2021045707737341, "effect_sd_bp": 0.23141840499997318, "rho": 0.6668778158101702, "sample_skewness": -0.04420917144148953, "skewness_cap_at_C": 3.82367624152464, "lognormal_sigma": 0.036043991403173894, "lognormal_sigma_ci95": [0.002526288570475949, 0.7250030444101746], "implied_skewness": -0.10821397705507523, "implied_skewness_ci95": [-0.00757889392701648, -3.0697921559569488], "tail_direction": "negative"}
+anchor marks {(4.0, '1'): ['a'], (2.0, '1'): ['b'], (0.5, '0'): ['c']}
+precision: extended 290 cells, 500400 new replications; fence mismatches {'percentile': 0, 't': 0, 'two_way': 0, 'wild': 0}
+precision: failing at the longer runs 94 lost [87, 153, 309, 369] gained [136, 244, 305, 436]
+precision: percentile 999 minus 400, mean -0.0026, max abs 0.0202
+precision: |t rate at 2,400 minus at 600| over extended cells, mean 0.0072, max 0.0438
+  swap 87 main C 8 skew 6 rho 4.0 ws 1.0 {'percentile': 0.17, 't': 0.095, 'two_way': 0.086, 'wild': 0.093} reps 2400
+  swap 136 main C 11 skew 4 rho 16.0 ws 1.0 {'percentile': 0.17, 't': 0.128, 'two_way': 0.127, 'wild': 0.124} reps 2400
+  swap 153 main C 11 skew 11.16 rho 4.0 ws 1.0 {'percentile': 0.168, 't': 0.11, 'two_way': 0.099, 'wild': 0.107} reps 2400
+  swap 244 main C 20 skew 4 rho 16.0 ws 1.0 {'percentile': 0.126, 't': 0.107, 'two_way': 0.105, 'wild': 0.105} reps 2400
+  swap 305 main C 30 skew 6 rho 94.0 ws 1.0 {'percentile': 0.12, 't': 0.111, 'two_way': 0.11, 'wild': 0.113} reps 2400
+  swap 309 main C 30 skew 8 rho 4.0 ws 1.0 {'percentile': 0.132, 't': 0.105, 'two_way': 0.096, 'wild': 0.105} reps 2400
+  swap 369 main C 50 skew 11.16 rho 4.0 ws 1.0 {'percentile': 0.109, 't': 0.098, 'two_way': 0.088, 'wild': 0.101} reps 2400
+  swap 436 weight C 50 skew 4 rho 16.0 ws 2.5 {'percentile': 0.133, 't': 0.124, 'two_way': 0.108, 'wild': 0.101} reps 2400
+precision: total replications including the extension 919200

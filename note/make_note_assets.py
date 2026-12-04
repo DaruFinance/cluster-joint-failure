@@ -174,15 +174,17 @@ def tab_shape(shape, thr):
     det, fw = shape["detection"], shape["false_withhold"]
     names = {"s1_abs_skew": r"S1 $|$sample skewness$|$", "s2_max_median": "S2 max / median abs.\\ deviation",
              "s3_median_side": "S3 median-side share", "s4_heavy_weight": "S4 heavy-side weight share"}
-    lines = []
+    lines, s4 = [], []
     for s in core.STATS:
         d = det["primary_0.10"][s]
         by = d["by"]["skew_label"]
         sk = " & ".join(f3(by[k]["detection"]) for k in ["4", "6", "8", "11.16", "414.36"])
         th = f"{thr['thresholds']['13'][s]['threshold']:.2f}"
         bar = "yes" if d["meets_spec_bar"] else "no"
-        lines.append(f"{names[s]} & {th} & {fw[s]['main']['rate']:.3f} & {d['detection']:.3f} ({d['detection_se']:.3f}) & {sk} & {bar}\\\\")
+        (s4 if s == "s4_heavy_weight" else lines).append(
+            f"{names[s]} & {th} & {fw[s]['main']['rate']:.3f} & {d['detection']:.3f} ({d['detection_se']:.3f}) & {sk} & {bar}\\\\")
     (TAB / "tab_shape.tex").write_text("\n".join(lines) + "\n")
+    (TAB / "tab_shape_s4.tex").write_text("\n".join(s4) + "\n")
     lines = []
     for s in core.STATS:
         lines.append(f"{names[s]} & " + " & ".join(f"{thr['thresholds'][str(C)][s]['threshold']:.3f}"
