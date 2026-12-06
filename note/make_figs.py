@@ -6,8 +6,8 @@ fig3_mechanism.pdf  each panel of two failing cells: |sample skewness| of the cl
                     statistic over its 5 percent critical value, coloured by whether any cluster drew U_c > sigma
                     (replayed from the sweep's seeds, as in the Amendment 4 mechanism test).
 fig0_heatmap.pdf    the t interval's rejection rate over rho x skewness at C = 8, 20 and 50, failing cells
-                    outlined, real panels marked.
-fig4_repair.pdf     mean null rate against mean power at -3s for each alternative in the failing cells.
+                    outlined, and a fourth panel placing the real panels on the same grid.
+fig4_repair.pdf     mean null rate against mean power at -3s for each alternative, one path per method from C = 8 to 50.
 """
 
 from __future__ import annotations
@@ -92,6 +92,7 @@ def fig_mechanism():
 
 
 def fig_heatmap():
+    """Three heatmaps of the t rate (C = 8, 20, 50) and a fourth panel that places the real panels on the same grid."""
     cc = [c for c in cells() if c["block"] == "main"]
     fail = set(json.loads((RES / "failing_cells.json").read_text())["primary_0.10"])
     skews = [lab for lab, _, _ in core.SKEWS]
@@ -99,38 +100,58 @@ def fig_heatmap():
     an = json.loads((RES / "anchor.json").read_text())
     ret = json.loads((RES / "amendment6" / "r1.json").read_text())["returns"]["panel"]
     lr = np.log(rhos)
-    ypos = lambda r: float(np.clip(np.interp(math.log(r), lr, np.arange(len(rhos)), left=-0.5), -0.42, 5))  # noqa: E731
-    marks = [("a", 2 - 0.12, ypos(an["bybit_perp"]["rho"])), ("b", 2 + 0.12, ypos(an["binance_um"]["rho"])),
-             ("c", 0, ypos(an["hyperliquid"]["rho"])), ("d", skews.index("6"), ypos(an["fills"]["rho"])),
-             ("e", skews.index("2"), ypos(ret["rho"]) if ret["rho"] >= 0.5 else -0.42)]
-    fig, axes = plt.subplots(1, 3, figsize=(6.8, 2.9), sharey=True)
-    for ax, C in zip(axes, (8, 20, 50)):
+    ypos = lambda r: float(np.clip(np.interp(math.log(r), lr, np.arange(len(rhos)), left=-0.5), -0.75, 5))  # noqa: E731
+    marks = [("1", 2 - 0.3, ypos(an["bybit_perp"]["rho"]), "Bybit perpetual markouts"),
+             ("2", 2 + 0.3, ypos(an["binance_um"]["rho"]), "Binance USD-M markouts"),
+             ("3", 0, ypos(an["hyperliquid"]["rho"]), "Hyperliquid markouts"),
+             ("4", skews.index("6"), ypos(an["fills"]["rho"]), "daily fill counts"),
+             ("5", skews.index("2"), ypos(ret["rho"]) if ret["rho"] >= 0.5 else -0.75, "daily returns ($\\rho$ below grid)")]
+    fig, axes = plt.subplots(2, 2, figsize=(6.6, 6.0), layout="constrained")
+    axes = axes.ravel()
+    anyfail = set()
+    for ax, C in zip(axes[:3], (8, 20, 50)):
         g = np.full((len(rhos), len(skews)), np.nan)
         for c in cc:
             if c["C"] == C:
                 g[rhos.index(c["rho"]), skews.index(c["skew_label"])] = c["t_rate"]
         im = ax.imshow(g, origin="lower", cmap="magma_r", vmin=0, vmax=0.45, aspect="auto")
         for c in cc:
+            if c["cell_id"] in fail:
+                anyfail.add((skews.index(c["skew_label"]), rhos.index(c["rho"])))
             if c["C"] == C and c["cell_id"] in fail:
                 ax.add_patch(Rectangle((skews.index(c["skew_label"]) - 0.5, rhos.index(c["rho"]) - 0.5), 1, 1,
-                                       fill=False, ec="#1f77b4", lw=1.2))
+                                       fill=False, ec="#1f77b4", lw=1.3))
         for i in range(len(rhos)):
             for j in range(len(skews)):
                 v = g[i, j]
-                ax.text(j, i, f"{v:.2f}"[1:], ha="center", va="center", fontsize=5.2,
+                ax.text(j, i, f"{v:.2f}"[1:], ha="center", va="center", fontsize=6.5,
                         color="white" if v > 0.25 else "black")
-        for lab, x, y in marks:
-            ax.plot(x, y, "o", ms=6.5, mfc="white", mec="#1f77b4", mew=1.0)
-            ax.text(x, y, lab, ha="center", va="center", fontsize=6, color="#1f77b4")
-        ax.set_title(f"$C={C}$")
+        ax.set_title(f"$t$ rejection rate, $C={C}$")
+    ax = axes[3]
+    ax.set_xlim(-0.5, len(skews) - 0.5)
+    for j, i in anyfail:
+        ax.add_patch(Rectangle((j - 0.5, i - 0.5), 1, 1, color="#1f77b4", alpha=0.15, lw=0))
+    for k in range(len(skews) + 1):
+        ax.axvline(k - 0.5, color="0.85", lw=0.5)
+    for k in range(len(rhos) + 1):
+        ax.axhline(k - 0.5, color="0.85", lw=0.5)
+    for lab, x, y, _ in marks:
+        ax.plot(x, y, "o", ms=10, mfc="white", mec="k", mew=0.9, clip_on=False)
+        ax.text(x, y, lab, ha="center", va="center", fontsize=7.5, clip_on=False)
+    key = "\n".join(f"{lab}  {name}" for lab, _, _, name in marks)
+    ax.text(0.98, 0.12, key, transform=ax.transAxes, ha="right", va="bottom", multialignment="left", fontsize=6.8,
+            bbox=dict(fc="white", ec="0.7", lw=0.5, pad=2.5))
+    ax.set_title("real panels (shaded: fails at some $C$)")
+    for ax in axes:
         ax.set_xticks(range(len(skews)))
-        ax.set_xticklabels([f"{float(s):g}" for s in skews], rotation=90, fontsize=7)
-        ax.set_ylim(-0.6, len(rhos) - 0.5)
-    axes[0].set_yticks(range(len(rhos)))
-    axes[0].set_yticklabels([f"{r:g}" for r in rhos])
-    axes[0].set_ylabel(r"scale $\rho$")
-    fig.supxlabel("population skewness of the cluster effects", fontsize=9, y=-0.08)
-    cb = fig.colorbar(im, ax=axes, fraction=0.025, pad=0.02)
+        ax.set_xticklabels([f"{float(s):g}" for s in skews], fontsize=7.5, rotation=90)
+        ax.set_ylim(-0.95 if ax is axes[3] else -0.5, len(rhos) - 0.5)
+        ax.set_yticks(range(len(rhos)))
+        ax.set_yticklabels([f"{r:g}" for r in rhos])
+    fig.supxlabel("population skewness of the cluster effects", fontsize=9)
+    for ax in axes[::2]:
+        ax.set_ylabel(r"scale $\rho$")
+    cb = fig.colorbar(im, ax=axes[:3], fraction=0.04, pad=0.02, shrink=0.8)
     cb.set_label("$t$ rejection rate of a true null", fontsize=8)
     fig.savefig(FIG / "fig0_heatmap.pdf", bbox_inches="tight")
     plt.close(fig)
@@ -156,12 +177,14 @@ def fig_repair():
             rs = [r for r in F if r["C"] == C and r.get(f"{k}_null") is not None and r.get(f"{k}_minus") is not None]
             xs.append(np.mean([r[f"{k}_null"] for r in rs]))
             ys.append(np.mean([r[f"{k}_minus"] for r in rs]))
-        ax.plot(xs, ys, "-o", color=col, ms=3.5, lw=1.0, label=name)
-        for C, x, y in zip(Cs, xs, ys):
-            if C in (8, 50):
-                ax.annotate(f"{C}", (x, y), xytext=(3, -8 if C == 8 else 3), textcoords="offset points", fontsize=6.5, color=col)
+        ax.plot(xs, ys, "-o", color=col, ms=3, lw=1.0, label=name)
+        ax.plot(xs[0], ys[0], "s", ms=6.5, mfc="white", mec=col, mew=1.3)
+        ax.plot(xs[-1], ys[-1], "^", ms=7, color=col)
         print(k, [(C, round(x, 3), round(y, 3)) for C, x, y in zip(Cs, xs, ys)])
-    ax.legend(loc="lower right", frameon=False, fontsize=7)
+    h, lab = ax.get_legend_handles_labels()
+    h += [plt.Line2D([], [], ls="", marker="s", ms=6.5, mfc="white", mec="k"), plt.Line2D([], [], ls="", marker="^", ms=7, color="k")]
+    lab += ["$C=8$ (start of each path)", "$C=50$ (end of each path)"]
+    ax.legend(h, lab, loc="lower right", frameon=False, fontsize=7)
     ax.set_xlim(-0.005, 0.25)
     ax.set_ylim(-0.03, 1.0)
     ax.set_xlabel("mean rejection rate of a true null")

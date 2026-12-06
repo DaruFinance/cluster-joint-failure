@@ -20,7 +20,7 @@
 {\large Skewed Cluster Effects, and Why Screening on the Panel's Shape\\[2pt]
 Makes the Reported Verdicts Worse}}
 \author[1]{Daniel Gatto\thanks{Correspondence: \texttt{daniel@daru.finance}. Code, decision record, timestamps and result files: \url{https://github.com/DaruFinance/cluster-joint-failure}.}}
-\author[2]{Abisa Rajasekar}
+\author[2]{Abisa Rajasekar\thanks{\texttt{6abisaa@gmail.com}}}
 \affil[1]{Universidade Paulista (UNIP)}
 \affil[2]{Queen Mary University of London}
 \date{December 2026}
@@ -131,9 +131,9 @@ With Gaussian cluster effects on the main grid, the $t$ interval, the two-way in
 
 Figure~\ref{fig:heat} shades the $t$ interval's rejection rate over the whole main grid at three cluster counts and outlines the failing cells, which Appendix Table~\ref{tab:failing} counts; none has a skewness of 2 or less or a scale of $\rho\le 2$.
 
-\begin{figure}[t]\centering
-\includegraphics[width=\linewidth]{fig0_heatmap.pdf}
-\caption{Rejection rate of a true null by the $t$ interval over scale $\rho$ and skewness of the cluster effects at $C=8$, 20 and 50 (main grid, weight skew 1.0, 600 panels per cell); outlined cells fail jointly at that $C$. Circles mark the real panels of Section~\ref{sec:anchor} by $\rho$, interpolated on a log scale, and by skewness: the markout panels by $|$sample skewness$|$, a lower bound on the population value, at (a) Bybit perpetuals, (b) Binance USD-M and (c) Hyperliquid; the two whole-population panels by the lognormal skewness with the same chance that 8 clusters miss all of those carrying half the total, at (d) daily fill counts and (e) daily returns, whose $\rho=0.29$ lies below the grid. Source: \file{results/cells.json}, \file{results/anchor.json}, \file{results/amendment6/r1.json}.}\label{fig:heat}
+\begin{figure}[tbp]\centering
+\includegraphics[width=0.9\linewidth]{fig0_heatmap.pdf}
+\caption{Rejection rate of a true null by the $t$ interval over scale $\rho$ and skewness of the cluster effects at $C=8$, 20 and 50 (main grid, weight skew 1.0, 600 panels per cell); outlined cells fail jointly at that $C$. The fourth panel places the real panels of Section~\ref{sec:anchor} on the same grid, shading every cell that fails at some cluster count. They are placed by $\rho$, interpolated on a log scale, and by skewness: the markout panels (1 to 3) by $|$sample skewness$|$, a lower bound on the population value; the two whole-population panels (4 and 5) by the lognormal skewness with the same chance that 8 clusters miss all of those carrying half the total. The returns have $\rho=0.29$, below the grid. Source: \file{results/cells.json}, \file{results/anchor.json}, \file{results/amendment6/r1.json}.}\label{fig:heat}
 \end{figure}
 
 Failing cells appear only at $\rho=4$ (9 cells), 16 (26) and 94 (28), because at small $\rho$ the cluster means consist mostly of row noise and the rare large effects that drive the failure are small against it. Including the weight block, 94 cells fail under the primary definition, against 51 and 24 at cutoffs of 0.15 and 0.20 and 61 under the strict version.\footnote{At $C=5$ the Kish count is below 5 on every panel (it equals $C$ only under exactly equal weights; the largest observed was 4.9997), so the abstention rule withholds every verdict from the percentile, $t$ and two-way methods. The exact sign-flip test cannot reject at 5 percent with a smallest $p$-value of $2/32$ \citep[see][]{Webb2023,MacKinnonWebb2018}, so no $C=5$ cell can fail or be detected.}
@@ -277,7 +277,7 @@ So that no method passes by widening its interval, a power arm adds $\pm3s$ to e
 
 \begin{figure}[t]\centering
 \includegraphics[width=0.78\linewidth]{fig4_repair.pdf}
-\caption{Each alternative traced through the cluster counts $C=8$ to 50 (end points labelled) in the failing cells at skewness 4 to 11.16: mean rejection rate of a true null against mean power against $-3s$, the direction opposite the tail. The shaded corner holds rates of at most 0.10 with power of at least 0.50. Per-cell repair counts, including skewness 414.36, are in Appendix Table~\ref{tab:repair}. Source: \file{results/amendment4/t3.json}, \file{results/amendment5/x1.json}.}\label{fig:repair}
+\caption{Each alternative traced through the cluster counts $C=8$ to 50 (open square at $C=8$, filled triangle at $C=50$) in the failing cells at skewness 4 to 11.16: mean rejection rate of a true null against mean power against $-3s$, the direction opposite the tail. The shaded corner holds rates of at most 0.10 with power of at least 0.50. Per-cell repair counts, including skewness 414.36, are in Appendix Table~\ref{tab:repair}. Source: \file{results/amendment4/t3.json}, \file{results/amendment5/x1.json}.}\label{fig:repair}
 \end{figure}
 
 Both pre-specified predictions hold (Figure~\ref{fig:repair}, Appendix Table~\ref{tab:repair}). Johnson's $t$ on the unweighted cluster means repairs 52 of the 70 failing cells at skewness 4 to 11.16 and keeps its size on Gaussian cells, the percentile-$t$ bootstrap repairs 35 and the Mammen wild bootstrap 22, while CR1, CR2 with Bell--McCaffrey degrees of freedom and the Webb wild bootstrap repair none. Degrees-of-freedom corrections and symmetric weights leave the one-sided error in place; only methods that let the reference distribution be skewed move it.
@@ -310,7 +310,7 @@ panel & $C$ & Kish & $\rho$ & skewness & cap & lognormal $\sigma$ & implied skew
 
 On scale the Bybit and Binance markout panels sit at $\rho$ of 7 to 8, between rows of the map where 9 and 26 cells fail, and the Hyperliquid panel at 1.1, where none does (Table~\ref{tab:anchor}, Figure~\ref{fig:heat}). The observed skewness of the markouts is at most 1.14 in absolute value against caps near 3, and a lognormal fit to 13 to 20 symbol means cannot narrow the shape further, so these panels are undetermined on shape, the situation the screens of Section~\ref{sec:warn} were meant to resolve and cannot.
 
-The fill counts sit at $\rho=16.7$ and the returns at 0.29. Each of these two panels is a whole population, so both are placed by the chance that 8 clusters drawn from it miss all of those carrying half its total, matched to the lognormal skewness with the same chance: 0.25 for the counts (7 heavy markets), as at skewness 6, and 0.07 for the returns (13 heavy coins), as at skewness 2 (d and e in Figure~\ref{fig:heat}). Their realised skewness, 1.98 and 0.95, would place both lower. A lognormal fitted to the counts has $\sigma=1.90$ (95 percent interval 1.59 to 2.12 from 2,000 resamples of markets), which would place them in the most skewed column if the 48 markets were a sample from such a law and the target were its mean.
+The fill counts sit at $\rho=16.7$ and the returns at 0.29. Each of these two panels is a whole population, so both are placed by the chance that 8 clusters drawn from it miss all of those carrying half its total, matched to the lognormal skewness with the same chance: 0.25 for the counts (7 heavy markets), as at skewness 6, and 0.07 for the returns (13 heavy coins), as at skewness 2 (panels 4 and 5 in Figure~\ref{fig:heat}). Their realised skewness, 1.98 and 0.95, would place both lower. A lognormal fitted to the counts has $\sigma=1.90$ (95 percent interval 1.59 to 2.12 from 2,000 resamples of markets), which would place them in the most skewed column if the 48 markets were a sample from such a law and the target were its mean.
 
 \subsection{Two real panels tested directly}\label{sec:real}
 

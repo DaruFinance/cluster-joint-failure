@@ -104,7 +104,7 @@ def mechanism_by_C(cells, failing, thr):
 
 def fig_part2(shape, mech):
     det = shape["detection"]["primary_0.10"]
-    fig, (a, b) = plt.subplots(1, 2, figsize=(6.3, 2.7))
+    fig, (a, b) = plt.subplots(1, 2, figsize=(6.3, 3.2))
     names = {"s1_abs_skew": "S1 |skewness|", "s2_max_median": "S2 max/median",
              "s3_median_side": "S3 median-side share", "s4_heavy_weight": "S4 heavy-side weight"}
     marks = {"s1_abs_skew": "o", "s2_max_median": "s", "s3_median_side": "^", "s4_heavy_weight": "x"}
@@ -114,7 +114,7 @@ def fig_part2(shape, mech):
         a.errorbar(xs, [by[str(x)]["detection"] for x in xs], yerr=[Z * by[str(x)]["se"] for x in xs],
                    marker=marks[s], ms=3, lw=1.0, capsize=1.5, label=names[s], color="k" if s == "s1_abs_skew" else None)
     a.axhline(0.80, ls="--", color="k", lw=0.7)
-    a.set_ylim(0, 1.3)
+    a.set_ylim(0, 1.05)
     a.set_yticks([0, 0.2, 0.4, 0.6, 0.8, 1.0])
     a.set_title("(a) Detection in failing cells, by $C$")
     a.set_ylabel("share of panels withheld")
@@ -135,7 +135,7 @@ def fig_part2(shape, mech):
         ax.minorticks_off()
         ax.set_xlabel("clusters $C$ (log scale)")
         ax.grid(alpha=0.2, lw=0.5)
-        ax.legend(frameon=False, fontsize=7, ncol=2 if ax is a else 1, loc="upper left")
+        ax.legend(frameon=False, fontsize=7, ncol=2, loc="upper center", bbox_to_anchor=(0.5, -0.24))
     fig.tight_layout()
     fig.savefig(FIG / "fig2_part2.pdf")
     plt.close(fig)
