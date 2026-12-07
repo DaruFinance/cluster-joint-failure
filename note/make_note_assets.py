@@ -67,7 +67,7 @@ def fig_size_map(cells):
         ax.set_title(name)
         ax.set_xscale("log")
         ax.set_xticks(core.CS)
-        ax.set_xticklabels([str(c) for c in core.CS], fontsize=7.5)
+        ax.set_xticklabels(["" if c == 11 else str(c) for c in core.CS], fontsize=7.5)
         ax.set_xlim(4.5, 56)
         ax.minorticks_off()
         ax.set_ylim(0, 0.52)
@@ -131,7 +131,7 @@ def fig_part2(shape, mech):
     for ax in (a, b):
         ax.set_xscale("log")
         ax.set_xticks([8, 11, 13, 20, 30, 50])
-        ax.set_xticklabels(["8", "11", "13", "20", "30", "50"])
+        ax.set_xticklabels(["8", "", "13", "20", "30", "50"])
         ax.minorticks_off()
         ax.set_xlabel("clusters $C$ (log scale)")
         ax.grid(alpha=0.2, lw=0.5)
