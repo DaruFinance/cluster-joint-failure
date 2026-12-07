@@ -8,3 +8,4 @@
 | 2026-12-04 16:32 | decisions/amendment_4.md | 6a48949442b6a4bdb1a293f2118b2c82a1ac1ef609594125197a5de3d06e8f92 | tests T2 (mechanism), T3 (repair methods with power arm), T5 (regression slope); before any of their code runs |
 | 2026-12-04 17:17 | decisions/amendment_5.md | 2c243166ae5cb85a206f3705d2a8ec95a19a66595436addbc95c54f69164188f | exploratory after the Amendment 4 results: weighted Johnson and power-bar sensitivity, slope tail split, real-panel subsampling; before they are computed |
 | 2026-12-04 17:35 | decisions/amendment_6.md | eef510162d15272be5cb05128c15e363f22ff7c3bdec94fadae3678e3d994fb3 | exploratory after the Amendment 5 results: returns-panel subset test; before any statistic of the panel is computed |
+| 2026-12-07 15:07 | decisions/amendment_7.md | b5569f11b165e4bc0e5349b413066886bb8f05f223ae0784bac4fb950944599c | exploratory after the Amendment 6 results: the cluster jackknife (CR3) as a repair method; before its code is written |
