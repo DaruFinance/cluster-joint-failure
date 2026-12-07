@@ -12,6 +12,16 @@
    at alpha = 1.5 / 2.0, read to about +-0.003; the check passes when each of our four coverages is within
    2 Monte Carlo standard errors plus 0.003 of the read-off value.
 Writes checks/csb_reproduction.json.
+
+    python checks/csb_reproduction.py --precise [--workers N]
+
+3. Precise rerun (added 7 Dec 2026 after the first run, because the alpha = 2 CSB gap of 0.010 was about 2.1
+   combined standard errors). Fresh seeds (SeedSequence([97, ...]) for data, [98, ...] for the bootstrap),
+   10,000 iterations per alpha as in their study. Their curves were re-read by pixel from the embedded
+   Figure 2 image, calibrated on the five y-axis ticks (read error under 0.001): CSB 0.961 / 0.970,
+   CR1 0.860 / 0.881 at alpha = 1.5 / 2.0. Fixed before running: passes when each of our four coverages is
+   within 2 * sqrt(se_ours^2 + se_theirs^2) + 0.001 of the pixel value, se_theirs from their 10,000 iterations.
+   Writes checks/csb_reproduction_precise.json. Whatever the outcome, both runs are reported.
 """
 
 from __future__ import annotations
@@ -85,10 +95,15 @@ def draw(alpha, K, G, rng):
     return np.array(A), np.array(c), int(N.sum())
 
 
+PIXEL = {1.5: dict(csb=0.961, cr1=0.860), 2.0: dict(csb=0.970, cr1=0.881)}
+SEEDS = [95, 96]
+
+
 def one_iter(args):
-    alpha, it = args
+    alpha, it = args[:2]
+    seeds = args[2] if len(args) > 2 else SEEDS
     G, K = 50, 5
-    rng = np.random.default_rng(np.random.SeedSequence([95, int(alpha * 10), it]))
+    rng = np.random.default_rng(np.random.SeedSequence([seeds[0], int(alpha * 10), it]))
     A, c, Nt = draw(alpha, K, G, rng)
     k = A.shape[1]
     H = np.linalg.inv(A.sum(0))
@@ -101,7 +116,7 @@ def one_iter(args):
     t = (th[1] - 1.0) / se
     cr1 = abs(t) <= norm.ppf(0.975)
     cands = a8.csb_candidates(G)
-    dist = [csb_general_stats(A, c, h, th[1], bc, np.random.default_rng(np.random.SeedSequence([96, int(alpha * 10), it, j])), G)
+    dist = [csb_general_stats(A, c, h, th[1], bc, np.random.default_rng(np.random.SeedSequence([seeds[1], int(alpha * 10), it, j])), G)
             for j, bc in enumerate(cands)]
     dd = [a8.ks(dist[i], dist[i + 1]) for i in range(len(cands) - 1)]
     j = dd.index(min(dd))
@@ -132,5 +147,30 @@ def main(workers):
     print("PASS" if out["pass"] else "FAIL")
 
 
+def precise(workers, iters=10000):
+    from multiprocessing import Pool
+    jobs = [(a, i, [97, 98]) for a in PIXEL for i in range(iters)]
+    with Pool(workers) as p:
+        res = p.map(one_iter, jobs, chunksize=50)
+    out = {}
+    for a in PIXEL:
+        rs = [r for r in res if r[0] == a]
+        row = {}
+        for k, idx in (("csb", 1), ("cr1", 2)):
+            v = float(np.mean([r[idx] for r in rs]))
+            se_o = math.sqrt(v * (1 - v) / len(rs))
+            ref = PIXEL[a][k]
+            se_t = math.sqrt(ref * (1 - ref) / 10000)
+            tol = 2 * math.sqrt(se_o ** 2 + se_t ** 2) + 0.001
+            row[k] = dict(ours=v, mc_se=se_o, pixel=ref, their_se=se_t, z=(v - ref) / math.sqrt(se_o ** 2 + se_t ** 2),
+                          within=bool(abs(v - ref) <= tol))
+        out[f"alpha_{a}"] = row
+        print(a, json.dumps(row), flush=True)
+    out["pass"] = bool(all(out[f"alpha_{a}"][k]["within"] for a in PIXEL for k in ("csb", "cr1")))
+    (ROOT / "checks" / "csb_reproduction_precise.json").write_text(json.dumps(out, indent=1))
+    print("PASS" if out["pass"] else "FAIL")
+
+
 if __name__ == "__main__":
-    main(int(sys.argv[2]) if len(sys.argv) > 2 else 16)
+    w = int(sys.argv[sys.argv.index("--workers") + 1]) if "--workers" in sys.argv else 16
+    precise(w) if "--precise" in sys.argv else main(w)
