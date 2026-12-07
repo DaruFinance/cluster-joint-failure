@@ -119,6 +119,7 @@ Both procedures are our own implementations.
   - First run, 2,000 iterations, targets read by eye: PASS under its rule (CSB 0.958 / 0.960, CR1 0.842 / 0.887 at alpha = 1.5 / 2).
   - `--precise`, 10,000 iterations, fresh seeds, targets read by pixel (CSB 0.961 / 0.970, CR1 0.860 / 0.881), rule committed before running: **FAIL**. CSB 0.948 / 0.959 (z = -4.6 / -4.1); CR1 0.845 / 0.876 (z = -3.1 / -1.0). CR1 has no bootstrap, so part of the gap is in rebuilding their design.
   - Post-hoc diagnostic `CSB_SIZES=lomax` (cluster sizes from 0 instead of 1): much worse (CSB 0.931 / 0.946), so the original reading of the design is the closer one. The gap is unexplained.
+  - Direction: our version covers about one point less, so it rejects slightly more often; on the null side the mismatch likely works against the repair result (inferred, not measured; a matching version might also lose power).
 - Neither paper's current arXiv version (Chiang et al. v8, 5 Oct 2025; Gafarov-Ura v3, 7 Aug 2026) links to code; checked 7 Dec 2026. Re-check on the day of posting.
 
 ### Amendment 9 (7 Dec 2026, 15:59; exploratory, locked, pushed and OpenTimestamped before its code was written)
