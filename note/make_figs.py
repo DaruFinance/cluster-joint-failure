@@ -168,7 +168,7 @@ def fig_repair():
              ("johnson_w", "Johnson, weighted", "#9467bd")]
     k8 = {r["cell_id"]: r for r in json.loads((RES / "amendment8" / "k.json").read_text())["cells"]}
     F = [dict(r, **{f"csb_{a}": k8[r["cell_id"]][f"csb_{a}"] for a in ("null", "plus", "minus")}) for r in F]
-    names.append(("csb", "Cluster score bootstrap (tested afterwards)", "#d62728"))
+    names.append(("csb", "Cluster score bootstrap (tested afterwards)", "#000000"))
     Cs = sorted({r["C"] for r in F})
     fig, ax = plt.subplots(figsize=(5.6, 3.9))
     ax.add_patch(Rectangle((0, 0.5), 0.10, 0.52, color="#2ca02c", alpha=0.08, lw=0))

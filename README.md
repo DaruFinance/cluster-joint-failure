@@ -30,6 +30,9 @@ python src/amendment6.py                  # Amendment 6: returns-panel subsets (
 python src/amendment7.py                  # Amendment 7: cluster jackknife (CR3) (~20 s)
 python src/amendment8.py run --workers 16  # Amendment 8: three recent procedures (~10 min on 16 cores)
 python src/amendment8.py report
+python src/amendment9.py --workers 16     # Amendment 9: score bootstrap on the real-panel subsets (~1 min)
+python checks/csb_reproduction.py         # our cluster score bootstrap against Chiang, Sasaki and Wang's Figure 2
+python checks/gu_reproduction.py          # our Gafarov-Ura critical value against their Design 2 tables
 python note/make_note_assets.py && python note/make_a4_assets.py && python note/make_a5_assets.py && python note/make_figs.py
 ```
 Every replication is seeded with `SeedSequence([20, cell_id, rep])` and every calibration panel with `SeedSequence([10000, C, rho_index, rep])`, so the results do not depend on the worker count. The path to a checkout of `crypto-adverse-selection` is set by the `CAS_REPO` environment variable.
@@ -108,6 +111,16 @@ Spec `decisions/amendment_8.md`, code `src/amendment8.py`, results `results/amen
 - **K2, cluster score bootstrap (Chiang, Sasaki and Wang), first 600 panels per cell:** repairs 52/70 at 4-11.16 (weaker direction: 45 at 0.50, 15 at 0.60, 2 at 0.70), 0/24 at 414.36. Gaussian size 0.018-0.048; null rate 0.086 at 4-11.16 (about 0.15 for t), 0.209 at 414.36; power 0.99 / 0.64 at +3s / -3s.
 - **K1, Gafarov-Ura analytic critical value:** repairs 8/70 and 0/24; null 0.142 / 0.298.
 - **K3, WCR-V and WCU-B (MacKinnon, Nielsen and Webb):** repair 0/70 and 0/24. Their recommended WCR-S equals the Amendment 4 restricted wild bootstrap for a mean.
+
+### Implementation checks for Amendment 8
+Neither paper links to code, so both procedures are our own implementations.
+- `checks/gu_reproduction.py`: Gafarov and Ura's Design 2 (demeaned exponential, G = 10 to 200). Median critical values match their Table 4 to within 0.003 and rejection rates are within 1.5 Monte Carlo standard errors of their Table 3 at every G.
+- `checks/csb_reproduction.py`: a general-regression version of our cluster score bootstrap gives the same bootstrap statistics as `src/amendment8.py` on a weighted mean (max difference 2e-14). On Chiang, Sasaki and Wang's Section 5 design (K = 5, G = 50) it gives 95% coverage 0.958 and 0.960 at alpha = 1.5 and 2, against about 0.961 and 0.970 read from their Figure 2 (CR1: 0.842 and 0.887 against about 0.860 and 0.880). The pass rule was committed before the run: PASS.
+
+### Amendment 9 (7 Dec 2026, 15:59; exploratory, locked, pushed and OpenTimestamped before its code was written)
+Spec `decisions/amendment_9.md`, code `src/amendment9.py`, results `results/amendment9/s1.json`. The cluster score bootstrap on the Amendment 5 and 6 subsets (without replacement, 2,000 per C).
+- **Locked expectation: at most 10% rejections on fill-count subsets and 5% on return subsets at every C. HELD.**
+- Fills: 0.034, 0.020, 0.009 at C = 8, 13, 20 (the t interval: 0.149, 0.110, 0.059). Returns: 0.025, 0.015, 0.005. Below nominal on both panels; power on the subsets was not measured.
 
 ### Placing real panels by the chance of missing the heavy clusters (descriptive)
 Within the lognormal family, skewness indexes the chance that a panel draws none of the clusters carrying half the mean (U_c > sigma: one in 5 / 9 / 44 at skewness 4 / 11.16 / 414.36). For the whole-population panels the same chance is computed directly: the 7 of 48 fill-count markets carrying half of all fills are missed by a subset of 8 with probability 0.25 without replacement (0.28 with), as for a lognormal at skewness 6, where the map's t rate at rho 16 is 0.17-0.19 against 0.15-0.18 observed. The returns panel (13 heavy coins, 0.07 at C = 8) matches skewness 2 and sits at rho 0.29. Computed in `note/make_a5_assets.py` (`heavy_miss`).

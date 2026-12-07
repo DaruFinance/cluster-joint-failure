@@ -115,24 +115,25 @@ def real():
     _, RM, RW, _ = a6.load_returns()
     x = json.loads((RES / "amendment5" / "x3.json").read_text())
     r6 = json.loads((RES / "amendment6" / "r1.json").read_text())
-    lines = [r"\multicolumn{12}{l}{\emph{daily fill counts, 48 markets}}\\"]
+    s9 = json.loads((RES / "amendment9" / "s1.json").read_text())
+    lines = [r"\multicolumn{13}{l}{\emph{daily fill counts, 48 markets}}\\"]
     for C in (8, 13, 20):
         r = x[f"C{C}"]
         w = r6["fills_descriptive"][f"C{C}_with"]["note_t"]
         k, mw, mr = heavy_miss(FM, FW, C)
         say("MISS", C, "k", k, "without", round(mw, 3), "with", round(mr, 3))
         lines.append(f"\\quad $C={C}$ & {mw:.3f} & {r['note_t']:.3f} & {w:.3f} & {r['percentile']:.3f} & {r['sign_flip']:.3f} & {r['cr2_bm']:.3f} & "
-                     f"{r['pct_t']:.3f} & {r['johnson_w']:.3f} & {r['s1_withhold_rate']:.2f} & "
+                     f"{r['pct_t']:.3f} & {r['johnson_w']:.3f} & {s9['fills'][str(C)]['reject']:.3f} & {r['s1_withhold_rate']:.2f} & "
                      f"{r['t_rate_withheld']:.3f} & {r['t_rate_let_through']:.3f}\\\\")
         say("X3", C, json.dumps(r), "with replacement t", w)
-    lines.append(r"\multicolumn{12}{l}{\emph{daily returns, 50 coins}}\\")
+    lines.append(r"\multicolumn{13}{l}{\emph{daily returns, 50 coins}}\\")
     for C in (8, 13, 20):
         r = r6["returns"][f"C{C}_without"]
         w = r6["returns"][f"C{C}_with"]["note_t"]
         k, mw, mr = heavy_miss(RM, RW, C)
         say("MISS", C, "k", k, "without", round(mw, 3), "with", round(mr, 3))
         lines.append(f"\\quad $C={C}$ & {mw:.3f} & {r['note_t']:.3f} & {w:.3f} & {r['percentile']:.3f} & {r['sign_flip']:.3f} & {r['cr2_bm']:.3f} & "
-                     f"{r['pct_t']:.3f} & {r['johnson_w']:.3f} & {r['s1_withhold_rate']:.2f} & "
+                     f"{r['pct_t']:.3f} & {r['johnson_w']:.3f} & {s9['returns'][str(C)]['reject']:.3f} & {r['s1_withhold_rate']:.2f} & "
                      f"{r['t_rate_withheld']:.3f} & {r['t_rate_let_through']:.3f}\\\\")
         say("R1", C, json.dumps(r), "with replacement", json.dumps(r6["returns"][f"C{C}_with"]))
     say("R1 panel", json.dumps(r6["returns"]["panel"]), "fills top", json.dumps({k: v for k, v in r6["fills_descriptive"].items() if not k.startswith("C")}))
