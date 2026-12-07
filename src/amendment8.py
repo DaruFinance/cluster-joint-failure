@@ -1,6 +1,6 @@
 """Amendment 8 (exploratory, after the Amendment 7 results): three recent procedures.
 
-    python src/amendment8.py run      # K1, K2, K3 on the failing and Gaussian-control cells, one cell at a time
+    python src/amendment8.py run [--workers N]   # K1, K2, K3 on the failing and Gaussian-control cells
     python src/amendment8.py report   # pool per-cell files into results/amendment8/k.json
 
 K1  Gafarov and Ura (2026) analytic critical value on the CR0 t statistic.
@@ -239,12 +239,21 @@ def report():
                           verdict=out["verdict"]), indent=1))
 
 
-def run():
-    sc = scope()
-    for i, c in enumerate(sc):
-        k_cell(c)
-        print(f"[{i + 1}/{len(sc)}] cell {c}", flush=True)
+def run(workers=1):
+    cs = a4.cells()
+    sc = sorted(scope(), key=lambda c: -min(cs[c]["reps"], K2_REPS) * cs[c]["C"] ** 2)
+    if workers == 1:
+        done = map(k_cell, sc)
+    else:
+        from multiprocessing import Pool
+        pool = Pool(workers)
+        done = pool.imap_unordered(k_cell, sc)
+    for i, row in enumerate(done):
+        print(f"[{i + 1}/{len(sc)}] cell {row['cell_id']}", flush=True)
 
 
 if __name__ == "__main__":
-    {"run": run, "report": report}[sys.argv[1]]()
+    if sys.argv[1] == "run":
+        run(int(sys.argv[3]) if len(sys.argv) > 3 and sys.argv[2] == "--workers" else 1)
+    else:
+        report()
