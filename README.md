@@ -1,11 +1,11 @@
 # When do cluster-robust intervals fail together, and can a panel tell before it happens?
 
-Code, results and checks for the project specified on 21 Sep 2026 (`decisions/spec.txt`), started by Abisa Rajasekar (Queen Mary University of London) and finished on 24 Nov 2026. The research note is in `note/` (`note/note.tex`).
+Reproducibility package for the paper "When Cluster-Robust Intervals Fail Together" by Daniel Gatto and Abisa Rajasekar: code, results, decision record and checks. The paper is in `note/` (`note/note.tex`).
 
 ## How it was run
 - Estimators and panel generator: `crypto-adverse-selection` (https://github.com/DaruFinance/crypto-adverse-selection) at commit `64334ea`, imported unchanged and hash-checked on import (`src/pinned_files.json`).
 - Gate: the note's Table 1 reproduces exactly (all 95 entries) from commit `7050557`, and HEAD's shipped sweep rebuilds byte-identically (`checks/step1_table1/`).
-- Decisions: Abisa's `decisions/decisions_v2_abisa.md` (with Amendment 1), then `decisions/amendment_2.md` and `decisions/amendment_2a.md`, both hashed and committed before any sweep cell ran (`decisions/HASHES.md`, git log). One deviation, which cannot change any number, is in `decisions/DEVIATIONS.md`.
+- Decisions: the design in `decisions/decisions_v2_abisa.md` (with Amendment 1), then `decisions/amendment_2.md` and `decisions/amendment_2a.md`, both hashed and committed before any sweep cell ran (`decisions/HASHES.md`, git log). One deviation, which cannot change any number, is in `decisions/DEVIATIONS.md`.
 - Grid: 474 cells. The main grid is 9 skewness levels {0, 0.5, 1, 2, 4, 6, 8, 11.16, 414.36} x 6 effect-size ratios rho {0.5, 1, 2, 4, 16, 94} x 7 cluster counts {5, 8, 11, 13, 20, 30, 50}, at weight skew 1.0 with 600 replications per cell. A weight block adds 96 cells: weight skew {1.5, 2.5, 3.5} x skewness {0, 4, 11.16, 414.36} x rho {16, 94} x C {8, 13, 20, 50}, at 600 / 1,800 / 3,600 replications. Panels are 12 dates x 12 rows per cluster, true effect zero, no date shock, row-level lognormal weights. rho = SD of cluster effects / (1/sqrt 12), a nominal ratio.
 - Joint failure (fixed before the run): percentile, t, two-way and wild each return a verdict on at least half the panels, and each rejects a true null more than 10% of the time among its verdicts.
 
@@ -42,7 +42,7 @@ Every replication is seeded with `SeedSequence([20, cell_id, rep])` and every ca
 | `results/shape_table.{md,csv,json}`, `results/failing_cells.json` | Part 2 table, sensitivity to the failure definition, per-cell detection |
 | `figures/size_map_rho94.{pdf,png}` | the size map (rho 94 = same cluster-effect SD as the note's 0.42 cell) |
 | `figures/supplement/` | the same map at every other rho, and the weight block |
-| `checks/` | step 0 review of the handover; step 1 Table 1 gate; code fence; timing; step 4 sweep check; step 5 mechanism check; run logs |
+| `checks/` | Table 1 reproduction gate; code fence; timing; mechanism check; run logs |
 
 ## Results
 
