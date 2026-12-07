@@ -1,0 +1,41 @@
+{
+ "fills": {
+  "8": {
+   "reject": 0.0335,
+   "n": 2000,
+   "b_median": 8.0
+  },
+  "13": {
+   "reject": 0.02,
+   "n": 2000,
+   "b_median": 11.0
+  },
+  "20": {
+   "reject": 0.0095,
+   "n": 2000,
+   "b_median": 15.0
+  }
+ },
+ "returns": {
+  "8": {
+   "reject": 0.0245,
+   "n": 2000,
+   "b_median": 7.0
+  },
+  "13": {
+   "reject": 0.0145,
+   "n": 2000,
+   "b_median": 10.0
+  },
+  "20": {
+   "reject": 0.0055,
+   "n": 2000,
+   "b_median": 13.0
+  }
+ },
+ "verdict": {
+  "expected": "fills: at most 0.10 at every C; returns: at most 0.05 at every C",
+  "fills": true,
+  "returns": true
+ }
+}
