@@ -22,6 +22,9 @@ Writes checks/csb_reproduction.json.
    CR1 0.860 / 0.881 at alpha = 1.5 / 2.0. Fixed before running: passes when each of our four coverages is
    within 2 * sqrt(se_ours^2 + se_theirs^2) + 0.001 of the pixel value, se_theirs from their 10,000 iterations.
    Writes checks/csb_reproduction_precise.json. Whatever the outcome, both runs are reported.
+   Result: FAIL (CSB 0.948 / 0.959; CR1 0.845 / 0.876). CR1 involves no bootstrap and is also low at 1.5,
+   so the design reading is suspect. Post-hoc diagnostic, not a pass rule: CSB_SIZES=lomax reruns with
+   cluster sizes ceil(Lomax(alpha)) (support from 0, as R's actuar::rpareto), writing *_lomax.json.
 """
 
 from __future__ import annotations
@@ -79,8 +82,11 @@ def equivalence():
     return worst
 
 
+SIZES = os.environ.get("CSB_SIZES", "pareto")  # "lomax": post-hoc diagnostic, N_g = max(1, ceil(Lomax(alpha)))
+
+
 def draw(alpha, K, G, rng):
-    N = np.ceil(1.0 + rng.pareto(alpha, G)).astype(int)
+    N = np.ceil(1.0 + rng.pareto(alpha, G)).astype(int) if SIZES == "pareto" else np.maximum(1, np.ceil(rng.pareto(alpha, G))).astype(int)
     T = np.zeros(G)
     T[: math.ceil(0.2 * G)] = 1.0
     A, c = [], []
@@ -167,7 +173,8 @@ def precise(workers, iters=10000):
         out[f"alpha_{a}"] = row
         print(a, json.dumps(row), flush=True)
     out["pass"] = bool(all(out[f"alpha_{a}"][k]["within"] for a in PIXEL for k in ("csb", "cr1")))
-    (ROOT / "checks" / "csb_reproduction_precise.json").write_text(json.dumps(out, indent=1))
+    out["sizes"] = SIZES
+    (ROOT / "checks" / ("csb_reproduction_precise.json" if SIZES == "pareto" else f"csb_reproduction_precise_{SIZES}.json")).write_text(json.dumps(out, indent=1))
     print("PASS" if out["pass"] else "FAIL")
 
 
