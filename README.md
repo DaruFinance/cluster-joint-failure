@@ -113,9 +113,13 @@ Spec `decisions/amendment_8.md`, code `src/amendment8.py`, results `results/amen
 - **K3, WCR-V and WCU-B (MacKinnon, Nielsen and Webb):** repair 0/70 and 0/24. Their recommended WCR-S equals the Amendment 4 restricted wild bootstrap for a mean.
 
 ### Implementation checks for Amendment 8
-Neither paper links to code, so both procedures are our own implementations.
+Both procedures are our own implementations.
 - `checks/gu_reproduction.py`: Gafarov and Ura's Design 2 (demeaned exponential, G = 10 to 200). Median critical values match their Table 4 to within 0.003 and rejection rates are within 1.5 Monte Carlo standard errors of their Table 3 at every G.
-- `checks/csb_reproduction.py`: a general-regression version of our cluster score bootstrap gives the same bootstrap statistics as `src/amendment8.py` on a weighted mean (max difference 2e-14). On Chiang, Sasaki and Wang's Section 5 design (K = 5, G = 50) it gives 95% coverage 0.958 and 0.960 at alpha = 1.5 and 2, against about 0.961 and 0.970 read from their Figure 2 (CR1: 0.842 and 0.887 against about 0.860 and 0.880). The pass rule was committed before the run: PASS.
+- `checks/csb_reproduction.py`: a general-regression version of our cluster score bootstrap gives the same bootstrap statistics as `src/amendment8.py` on a weighted mean (max difference 2e-14). Against Chiang, Sasaki and Wang's Section 5 design (K = 5, G = 50) the match is only approximate:
+  - First run, 2,000 iterations, targets read by eye: PASS under its rule (CSB 0.958 / 0.960, CR1 0.842 / 0.887 at alpha = 1.5 / 2).
+  - `--precise`, 10,000 iterations, fresh seeds, targets read by pixel (CSB 0.961 / 0.970, CR1 0.860 / 0.881), rule committed before running: **FAIL**. CSB 0.948 / 0.959 (z = -4.6 / -4.1); CR1 0.845 / 0.876 (z = -3.1 / -1.0). CR1 has no bootstrap, so part of the gap is in rebuilding their design.
+  - Post-hoc diagnostic `CSB_SIZES=lomax` (cluster sizes from 0 instead of 1): much worse (CSB 0.931 / 0.946), so the original reading of the design is the closer one. The gap is unexplained.
+- Neither paper's current arXiv version (Chiang et al. v8, 5 Oct 2025; Gafarov-Ura v3, 7 Aug 2026) links to code; checked 7 Dec 2026. Re-check on the day of posting.
 
 ### Amendment 9 (7 Dec 2026, 15:59; exploratory, locked, pushed and OpenTimestamped before its code was written)
 Spec `decisions/amendment_9.md`, code `src/amendment9.py`, results `results/amendment9/s1.json`. The cluster score bootstrap on the Amendment 5 and 6 subsets (without replacement, 2,000 per C).
