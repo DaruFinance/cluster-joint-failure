@@ -27,6 +27,7 @@ python src/amendment5.py x1 --workers 24  # Amendment 5: weighted Johnson, stric
 python src/amendment5.py x2               # Amendment 5: slope split by treated tail draws
 python src/amendment5.py x3               # Amendment 5: fill-count subsets (~2 min)
 python src/amendment6.py                  # Amendment 6: returns-panel subsets (~5 min)
+python src/amendment7.py                  # Amendment 7: cluster jackknife (CR3) (~20 s)
 python note/make_note_assets.py && python note/make_a4_assets.py && python note/make_a5_assets.py && python note/make_figs.py
 ```
 Every replication is seeded with `SeedSequence([20, cell_id, rep])` and every calibration panel with `SeedSequence([10000, C, rho_index, rep])`, so the results do not depend on the worker count. The path to a checkout of `crypto-adverse-selection` is set by the `CAS_REPO` environment variable.
@@ -94,6 +95,10 @@ Spec `decisions/amendment_5.md`, code `src/amendment5.py`, results `results/amen
 ### Amendment 6 (4 Dec 2026, 17:35; exploratory, locked, pushed and OpenTimestamped before anything about the panel was computed)
 Spec `decisions/amendment_6.md`, data `data/top50_logret.parquet` (hash in `data/top50_logret.sha256`), code `src/amendment6.py`, results `results/amendment6/r1.json`.
 - **R1, returns panel.** Daily simple returns of 50 Binance spot coins, 2017-2026 (115,948 coin-days): rho 0.29, realised skewness 0.95, far from the failing region. On 2,000 coin subsets per C, t rejects the full-panel mean 0.029 / 0.022 / 0.015 at C = 8 / 13 / 20 without replacement and 0.033 / 0.048 / 0.044 with replacement; only the percentile bootstrap exceeds 5% (0.092 at C = 8). The locked expectation (t at most 10% at every C) held.
+
+### Amendment 7 (7 Dec 2026, 15:07; exploratory, locked, pushed and OpenTimestamped before its code was written)
+Spec `decisions/amendment_7.md`, code `src/amendment7.py`, results `results/amendment7/j1.json`.
+- **J1, cluster jackknife (CR3).** CV3 standard error with t(G-1), on the Amendment 4 null and +-3s arms. Gaussian size 0.037-0.070; in the failing cells the null rate is 0.154 at skewness 4-11.16 and 0.328 at 414.36, and it repairs 0 of 70 and 0 of 24 at every power bar. Its standard error is a median 1.01 times CR1's in failing panels, which drew no cluster whose removal moves the estimate. The locked expectation (fewer than half repaired at 4-11.16, none at 414.36) held.
 
 ### Placing real panels by the chance of missing the heavy clusters (descriptive)
 Within the lognormal family, skewness indexes the chance that a panel draws none of the clusters carrying half the mean (U_c > sigma: one in 5 / 9 / 44 at skewness 4 / 11.16 / 414.36). For the whole-population panels the same chance is computed directly: the 7 of 48 fill-count markets carrying half of all fills are missed by a subset of 8 with probability 0.25 without replacement (0.28 with), as for a lognormal at skewness 6, where the map's t rate at rho 16 is 0.17-0.19 against 0.15-0.18 observed. The returns panel (13 heavy coins, 0.07 at C = 8) matches skewness 2 and sits at rho 0.29. Computed in `note/make_a5_assets.py` (`heavy_miss`).

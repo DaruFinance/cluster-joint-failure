@@ -163,7 +163,7 @@ def fig_repair():
     x1 = {r["cell_id"]: r for r in json.loads((RES / "amendment5" / "x1.json").read_text())["cells"]}
     fc = set(json.loads((RES / "failing_cells.json").read_text())["primary_0.10"])
     F = [dict(r, **x1[r["cell_id"]]) for r in t3 if r["cell_id"] in fc and r["skew_label"] != "414.36"]
-    names = [("note_t", "$t$ (CR1, CR2-BM and Webb lie close to it)", "0.45"), ("wild_mammen", "Wild, Mammen", "#1f77b4"),
+    names = [("note_t", "$t$ (CR1, CR2-BM, CR3 and Webb lie close to it)", "0.45"), ("wild_mammen", "Wild, Mammen", "#1f77b4"),
              ("pct_t", "Percentile-$t$", "#ff7f0e"), ("johnson", "Johnson, unweighted", "#2ca02c"),
              ("johnson_w", "Johnson, weighted", "#9467bd")]
     Cs = sorted({r["C"] for r in F})

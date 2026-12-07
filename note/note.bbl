@@ -1,4 +1,4 @@
-\begin{thebibliography}{60}
+\begin{thebibliography}{64}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -142,6 +142,13 @@ R.~G. Easterling and H.~E. Anderson.
   (1):\penalty0 1--11, 1978.
 \newblock \doi{10.1080/00949657808810243}.
 
+\bibitem[Esarey and Menger(2019)]{EsareyMenger2019}
+Justin Esarey and Andrew Menger.
+\newblock Practical and effective approaches to dealing with clustered data.
+\newblock \emph{Political Science Research and Methods}, 7\penalty0
+  (3):\penalty0 541--559, 2019.
+\newblock \doi{10.1017/psrm.2017.42}.
+
 \bibitem[Ferman(2025)]{Ferman2025Assessing}
 Bruno Ferman.
 \newblock Assessing inference methods.
@@ -184,11 +191,26 @@ Peter Hall.
   1988.
 \newblock \doi{10.1214/aos/1176350933}.
 
-\bibitem[Hall(1992)]{Hall1992book}
+\bibitem[Hall(1992{\natexlab{a}})]{Hall1992book}
 Peter Hall.
 \newblock \emph{The Bootstrap and Edgeworth Expansion}.
-\newblock Springer Series in Statistics. Springer, New York, 1992.
+\newblock Springer Series in Statistics. Springer, New York,
+  1992{\natexlab{a}}.
 \newblock \doi{10.1007/978-1-4612-4384-7}.
+
+\bibitem[Hall(1992{\natexlab{b}})]{Hall1992transform}
+Peter Hall.
+\newblock On the removal of skewness by transformation.
+\newblock \emph{Journal of the Royal Statistical Society: Series B
+  (Methodological)}, 54\penalty0 (1):\penalty0 221--228, 1992{\natexlab{b}}.
+\newblock \doi{10.1111/j.2517-6161.1992.tb01876.x}.
+
+\bibitem[Hansen and Lee(2019)]{HansenLee2019}
+Bruce~E. Hansen and Seojeong Lee.
+\newblock Asymptotic theory for clustered samples.
+\newblock \emph{Journal of Econometrics}, 210\penalty0 (2):\penalty0 268--290,
+  2019.
+\newblock \doi{10.1016/j.jeconom.2019.02.001}.
 
 \bibitem[Hidiroglou(1986)]{Hidiroglou1986}
 M.~A. Hidiroglou.
@@ -302,12 +324,21 @@ James~G. MacKinnon, Morten~{\O}rregaard Nielsen, and Matthew~D. Webb.
 \newblock \doi{10.1016/j.jeconom.2022.04.001}.
 
 \bibitem[MacKinnon et~al.(2023{\natexlab{b}})MacKinnon, Nielsen, and
+  Webb]{MacKinnonNielsenWebb2023Jackknife}
+James~G. MacKinnon, Morten~{\O}rregaard Nielsen, and Matthew~D. Webb.
+\newblock Fast and reliable jackknife and bootstrap methods for cluster-robust
+  inference.
+\newblock \emph{Journal of Applied Econometrics}, 38\penalty0 (5):\penalty0
+  671--694, 2023{\natexlab{b}}.
+\newblock \doi{10.1002/jae.2969}.
+
+\bibitem[MacKinnon et~al.(2023{\natexlab{c}})MacKinnon, Nielsen, and
   Webb]{MacKinnonNielsenWebb2023Summclust}
 James~G. MacKinnon, Morten~{\O}rregaard Nielsen, and Matthew~D. Webb.
 \newblock Leverage, influence, and the jackknife in clustered regression
   models: Reliable inference using summclust.
 \newblock \emph{The Stata Journal}, 23\penalty0 (4):\penalty0 942--982,
-  2023{\natexlab{b}}.
+  2023{\natexlab{c}}.
 \newblock \doi{10.1177/1536867X231212433}.
 
 \bibitem[Mammen(1993)]{Mammen1993}
