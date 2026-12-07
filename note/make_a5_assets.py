@@ -2,7 +2,7 @@
 
     python note/make_a5_assets.py
 
-Reads results/amendment5/{x1,x2,x3}.json, results/amendment4/{t2,t3,t5}.json, results/amendment7/j1.json.
+Reads results/amendment5/{x1,x2,x3}.json, results/amendment4/{t2,t3,t5}.json, results/amendment7/j1.json, results/amendment8/k.json.
 Writes note/tables/tab_{bars,slope_split,real,prop}.tex and note/tables/a5_numbers.txt.
 """
 
@@ -59,6 +59,15 @@ def bars():
             lines.append(f"CR3, jackknife$^*$ & {sm['gauss_min']:.3f}--{sm['gauss_max']:.3f} & {sm['null_mid']:.3f} & {sm['null_top']:.3f} & "
                          f"{sm['power_plus']:.2f} & {sm['power_minus']:.2f} & " + " & ".join(cells) + "\\\\")
             say("J1", json.dumps(sm), json.dumps(t))
+    k8 = json.loads((RES / "amendment8" / "k.json").read_text())
+    for k, name in (("gu", "Gafarov--Ura critical value$^*$"), ("csb", "Cluster score bootstrap$^{*\\dagger}$"),
+                    ("wcr_v", "Wild, WCR-V (jackknife)$^*$"), ("wcu_b", "Wild, WCU-B (jackknife)$^*$")):
+        t, sm = k8["repairs"][k], k8["summary"][k]
+        cells = [f"{t['avg_0.5']['4-11.16'][0]}/{t['avg_0.5']['414.36'][0]}"] + \
+                [f"{t[f'weak_{b}']['4-11.16'][0]}/{t[f'weak_{b}']['414.36'][0]}" for b in (0.5, 0.6, 0.7)]
+        lines.append(f"{name} & {sm['gauss_min']:.3f}--{sm['gauss_max']:.3f} & {sm['null_mid']:.3f} & {sm['null_top']:.3f} & "
+                     f"{sm['power_plus']:.2f} & {sm['power_minus']:.2f} & " + " & ".join(cells) + "\\\\")
+        say("K8", k, json.dumps(sm), json.dumps(t))
     (TAB / "tab_repair_all.tex").write_text("\n".join(lines) + "\n")
 
 

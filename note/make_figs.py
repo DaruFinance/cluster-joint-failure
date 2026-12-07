@@ -7,7 +7,7 @@ fig3_mechanism.pdf  each panel of two failing cells: |sample skewness| of the cl
                     (replayed from the sweep's seeds, as in the Amendment 4 mechanism test).
 fig0_heatmap.pdf    the t interval's rejection rate over rho x skewness at C = 8, 20 and 50, failing cells
                     outlined, and a fourth panel placing the real panels on the same grid.
-fig4_repair.pdf     mean null rate against mean power at -3s for each alternative, one path per method from C = 8 to 50.
+fig4_repair.pdf     mean null rate against mean power at -3s for each alternative (Amendment 8 cluster score bootstrap included), one path per method from C = 8 to 50.
 """
 
 from __future__ import annotations
@@ -166,6 +166,9 @@ def fig_repair():
     names = [("note_t", "$t$ (CR1, CR2-BM, CR3 and Webb lie close to it)", "0.45"), ("wild_mammen", "Wild, Mammen", "#1f77b4"),
              ("pct_t", "Percentile-$t$", "#ff7f0e"), ("johnson", "Johnson, unweighted", "#2ca02c"),
              ("johnson_w", "Johnson, weighted", "#9467bd")]
+    k8 = {r["cell_id"]: r for r in json.loads((RES / "amendment8" / "k.json").read_text())["cells"]}
+    F = [dict(r, **{f"csb_{a}": k8[r["cell_id"]][f"csb_{a}"] for a in ("null", "plus", "minus")}) for r in F]
+    names.append(("csb", "Cluster score bootstrap (tested afterwards)", "#d62728"))
     Cs = sorted({r["C"] for r in F})
     fig, ax = plt.subplots(figsize=(5.6, 3.9))
     ax.add_patch(Rectangle((0, 0.5), 0.10, 0.52, color="#2ca02c", alpha=0.08, lw=0))
