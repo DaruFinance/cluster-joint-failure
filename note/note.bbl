@@ -1,4 +1,4 @@
-\begin{thebibliography}{53}
+\begin{thebibliography}{60}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -9,6 +9,7 @@
 Robert~L. Axtell.
 \newblock Zipf distribution of {U.S.} firm sizes.
 \newblock \emph{Science}, 293\penalty0 (5536):\penalty0 1818--1820, 2001.
+\newblock \doi{10.1126/science.1062081}.
 
 \bibitem[Bahadur and Savage(1956)]{BahadurSavage1956}
 R.~R. Bahadur and Leonard~J. Savage.
@@ -30,6 +31,13 @@ Hendrik Bessembinder.
 \newblock \emph{Journal of Financial Economics}, 129\penalty0 (3):\penalty0
   440--457, 2018.
 \newblock \doi{10.1016/j.jfineco.2018.06.004}.
+
+\bibitem[Bester et~al.(2011)Bester, Conley, and Hansen]{BesterConleyHansen2011}
+C.~Alan Bester, Timothy~G. Conley, and Christian~B. Hansen.
+\newblock Inference with dependent data using cluster covariance estimators.
+\newblock \emph{Journal of Econometrics}, 165\penalty0 (2):\penalty0 137--151,
+  2011.
+\newblock \doi{10.1016/j.jeconom.2011.01.007}.
 
 \bibitem[Boos and Hughes-Oliver(2000)]{BoosHughesOliver2000}
 Dennis~D. Boos and Jacqueline~M. Hughes-Oliver.
@@ -188,6 +196,7 @@ M.~A. Hidiroglou.
   survey design.
 \newblock \emph{The American Statistician}, 40\penalty0 (1):\penalty0 27--31,
   1986.
+\newblock \doi{10.1080/00031305.1986.10475350}.
 
 \bibitem[Ibragimov et~al.(2015)Ibragimov, Ibragimov, and
   Walden]{IbragimovIbragimovWalden2015}
@@ -196,6 +205,20 @@ Marat Ibragimov, Rustam Ibragimov, and Johan Walden.
   Finance}, volume 214 of \emph{Lecture Notes in Statistics}.
 \newblock Springer, Cham, 2015.
 \newblock \doi{10.1007/978-3-319-16877-7}.
+
+\bibitem[Ibragimov and M{\"u}ller(2010)]{IbragimovMuller2010}
+Rustam Ibragimov and Ulrich~K. M{\"u}ller.
+\newblock t-statistic based correlation and heterogeneity robust inference.
+\newblock \emph{Journal of Business \& Economic Statistics}, 28\penalty0
+  (4):\penalty0 453--468, 2010.
+\newblock \doi{10.1198/jbes.2009.08046}.
+
+\bibitem[Ibragimov and M{\"u}ller(2016)]{IbragimovMuller2016}
+Rustam Ibragimov and Ulrich~K. M{\"u}ller.
+\newblock Inference with few heterogeneous clusters.
+\newblock \emph{Review of Economics and Statistics}, 98\penalty0 (1):\penalty0
+  83--96, 2016.
+\newblock \doi{10.1162/REST_a_00545}.
 
 \bibitem[Imbens and Koles{\'a}r(2016)]{ImbensKolesar2016}
 Guido~W. Imbens and Michal Koles{\'a}r.
@@ -211,6 +234,17 @@ Norman~J. Johnson.
 \newblock \emph{Journal of the American Statistical Association}, 73\penalty0
   (363):\penalty0 536--544, 1978.
 \newblock \doi{10.1080/01621459.1978.10480051}.
+
+\bibitem[Kish(1965)]{Kish1965}
+Leslie Kish.
+\newblock \emph{Survey Sampling}.
+\newblock John Wiley \& Sons, New York, 1965.
+
+\bibitem[Kish(1992)]{Kish1992}
+Leslie Kish.
+\newblock Weighting for unequal {$P_i$}.
+\newblock \emph{Journal of Official Statistics}, 8\penalty0 (2):\penalty0
+  183--200, 1992.
 
 \bibitem[Koehler et~al.(2009)Koehler, Brown, and
   Haneuse]{KoehlerBrownHaneuse2009}
@@ -353,6 +387,14 @@ R.~A. Sugden, T.~M.~F. Smith, and R.~P. Jones.
   Methodology)}, 62\penalty0 (4):\penalty0 787--793, 2000.
 \newblock \doi{10.1111/1467-9868.00264}.
 
+\bibitem[Sutton(1993)]{Sutton1993}
+Clifton~D. Sutton.
+\newblock Computer-intensive methods for tests about the mean of an
+  asymmetrical distribution.
+\newblock \emph{Journal of the American Statistical Association}, 88\penalty0
+  (423):\penalty0 802--810, 1993.
+\newblock \doi{10.1080/01621459.1993.10476345}.
+
 \bibitem[Thompson(2011)]{Thompson2011}
 Samuel~B. Thompson.
 \newblock Simple formulas for standard errors that cluster by both firm and
@@ -381,5 +423,13 @@ Edwin~B. Wilson.
 \newblock \emph{Journal of the American Statistical Association}, 22\penalty0
   (158):\penalty0 209--212, 1927.
 \newblock \doi{10.1080/01621459.1927.10502953}.
+
+\bibitem[Wu(1986)]{Wu1986}
+C.~F.~Jeff Wu.
+\newblock Jackknife, bootstrap and other resampling methods in regression
+  analysis.
+\newblock \emph{The Annals of Statistics}, 14\penalty0 (4):\penalty0
+  1261--1295, 1986.
+\newblock \doi{10.1214/aos/1176350142}.
 
 \end{thebibliography}
