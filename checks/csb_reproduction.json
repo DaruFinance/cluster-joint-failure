@@ -1,0 +1,32 @@
+{
+ "equivalence_max_abs_diff": 2.1316282072803006e-14,
+ "alpha_1.5": {
+  "csb": {
+   "ours": 0.958,
+   "mc_se": 0.00448530935387962,
+   "read_off": 0.961,
+   "within": true
+  },
+  "cr1": {
+   "ours": 0.842,
+   "mc_se": 0.008155856791288087,
+   "read_off": 0.86,
+   "within": true
+  }
+ },
+ "alpha_2.0": {
+  "csb": {
+   "ours": 0.96,
+   "mc_se": 0.004381780460041331,
+   "read_off": 0.97,
+   "within": true
+  },
+  "cr1": {
+   "ours": 0.8865,
+   "mc_se": 0.007092874946028586,
+   "read_off": 0.88,
+   "within": true
+  }
+ },
+ "pass": true
+}
