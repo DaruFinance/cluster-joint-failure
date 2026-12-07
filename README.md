@@ -109,3 +109,6 @@ For Amendments 4, 5 and 6 the amendment was committed, pushed and submitted to O
 - rho is nominal. With row weights the noise in a weighted 12-row cluster mean is about 1.4 times the equal-weight value at weight skew 1.0 (1.65 = sqrt(e) is the many-row limit quoted in Amendment 2).
 - Rates are among verdicts for percentile, t, two-way and CGM, and over all panels for wild. Read the verdict rates alongside them, above all in the weight block.
 - The note's Table 1 is stale at two two-way entries (weight skew 2.5: 0.051 -> 0.052; 3.5: 0.061 -> 0.049, after the 15 Sep guard fix). Its rows labelled "right-skewed coin effects 0.8 / 1.2 / 2.0" are lognormal sigmas, which correspond to skewness 3.7 / 11.2 / 414.
+
+## License
+MIT, see `LICENSE`.
