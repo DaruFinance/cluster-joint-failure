@@ -11,3 +11,10 @@ note/*.fls
 note/*.log
 note/*.out
 note/*.toc
+
+# the paper itself is published on SSRN, not in this repo
+note/note.pdf
+note/note.tex
+note/references.bib
+note/note.bbl
+*.ots.bak

@@ -1,6 +1,6 @@
 # When do cluster-robust intervals fail together, and can a panel tell before it happens?
 
-Reproducibility package for the paper "When Cluster-Robust Intervals Fail Together" by Daniel Gatto and Abisa Rajasekar: code, results, decision record and checks. The paper is in `note/` (`note/note.tex`).
+Reproducibility package for the paper "When Cluster-Robust Intervals Fail Together" by Daniel Gatto and Abisa Rajasekar: code, results, decision record and checks. The paper is on SSRN: https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7797860
 
 ## How it was run
 - Estimators and panel generator: `crypto-adverse-selection` (https://github.com/DaruFinance/crypto-adverse-selection) at commit `64334ea`, imported unchanged and hash-checked on import (`src/pinned_files.json`).
