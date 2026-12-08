@@ -142,5 +142,8 @@ For Amendments 4, 5 and 6 the amendment was committed, pushed and submitted to O
 - Rates are among verdicts for percentile, t, two-way and CGM, and over all panels for wild. Read the verdict rates alongside them, above all in the weight block.
 - The note's Table 1 is stale at two two-way entries (weight skew 2.5: 0.051 -> 0.052; 3.5: 0.061 -> 0.049, after the 15 Sep guard fix). Its rows labelled "right-skewed coin effects 0.8 / 1.2 / 2.0" are lognormal sigmas, which correspond to skewness 3.7 / 11.2 / 414.
 
+## Companion note
+`docs/withholding-a-verdict.pdf` is the earlier note cited in the paper (Gatto, August 2026): *Withholding a Verdict When the Panel Will Not Support One*. Its code and result files are in https://github.com/DaruFinance/crypto-adverse-selection.
+
 ## License
 MIT, see `LICENSE`.
